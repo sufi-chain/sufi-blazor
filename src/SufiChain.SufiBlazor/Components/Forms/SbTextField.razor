@@ -42,6 +42,7 @@
                value="@VisibleValue"
                @oninput="HandleInputAsync"
                @onchange="HandleChangeAsync"
+               @onkeydown="OnKeyDown"
                @attributes="AdditionalAttributes" />
 
         @if (Clearable && !Disabled && !ReadOnly && !string.IsNullOrEmpty(_sync.Draft))
