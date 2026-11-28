@@ -11220,3 +11220,26 @@ body.sb-resizing {
         forced-color-adjust: none;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --sb-duration-fast: 0ms;
+        --sb-duration-normal: 0ms;
+        --sb-duration-slow: 0ms;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .sb-motion-essential,
+    .sb-motion-essential::before,
+    .sb-motion-essential::after {
+        animation-duration: 1s !important;
+        animation-iteration-count: infinite !important;
+        transition-duration: 0ms !important;
+    }
+}
