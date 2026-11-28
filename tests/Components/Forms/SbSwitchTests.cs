@@ -194,7 +194,8 @@ public class SbSwitchTests : BunitContext
 
         // Assert
         var input = cut.Find("input");
-        Assert.Equal("true", input.GetAttribute("aria-checked"));
+        Assert.Null(input.GetAttribute("aria-checked"));
+        Assert.NotNull(input.GetAttribute("checked"));
     }
 
     [Fact]
@@ -205,7 +206,8 @@ public class SbSwitchTests : BunitContext
 
         // Assert
         var input = cut.Find("input");
-        Assert.Equal("false", input.GetAttribute("aria-checked"));
+        Assert.Null(input.GetAttribute("aria-checked"));
+        Assert.Null(input.GetAttribute("checked"));
     }
 
     [Fact]
@@ -282,5 +284,15 @@ public class SbSwitchTests : BunitContext
         var input = cut.Find("input");
         Assert.Equal("notify-switch", input.GetAttribute("data-testid"));
         Assert.Equal("Enable email notifications", input.GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void SbSwitch_NativeInput_HasNoAriaChecked()
+    {
+        var cut = RenderSwitch(p => p.Add(x => x.Value, true));
+        var input = cut.Find("input");
+        Assert.Equal("switch", input.GetAttribute("role"));
+        Assert.Null(input.GetAttribute("aria-checked"));
+        Assert.NotNull(input.GetAttribute("checked"));
     }
 }

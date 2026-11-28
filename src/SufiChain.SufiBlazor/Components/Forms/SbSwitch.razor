@@ -9,7 +9,6 @@
                checked="@Value"
                disabled="@Disabled"
                role="switch"
-               aria-checked="@(Value ? "true" : "false")"
                @onchange="HandleChange"
                @attributes="InputAttributes" />
     </span>
@@ -173,10 +172,16 @@
 
     private async Task HandleChange(ChangeEventArgs e)
     {
-        if (!Disabled)
+        if (Disabled)
         {
-            Value = (bool)(e.Value ?? false);
-            await ValueChanged.InvokeAsync(Value);
+            return;
+        }
+
+        var next = e.Value is bool value && value;
+        await ValueChanged.InvokeAsync(next);
+        if (Value != next)
+        {
+            StateHasChanged();
         }
     }
 }

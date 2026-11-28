@@ -186,7 +186,8 @@ public class SbCheckboxTests : BunitContext
 
         // Assert
         var input = cut.Find("input");
-        Assert.Equal("true", input.GetAttribute("aria-checked"));
+        Assert.Null(input.GetAttribute("aria-checked"));
+        Assert.NotNull(input.GetAttribute("checked"));
     }
 
     [Fact]
@@ -197,7 +198,8 @@ public class SbCheckboxTests : BunitContext
 
         // Assert
         var input = cut.Find("input");
-        Assert.Equal("false", input.GetAttribute("aria-checked"));
+        Assert.Null(input.GetAttribute("aria-checked"));
+        Assert.Null(input.GetAttribute("checked"));
     }
 
     [Fact]
@@ -210,7 +212,8 @@ public class SbCheckboxTests : BunitContext
 
         // Assert
         var input = cut.Find("input");
-        Assert.Equal("mixed", input.GetAttribute("aria-checked"));
+        Assert.Null(input.GetAttribute("aria-checked"));
+        Assert.Contains("sb-checkbox--indeterminate", cut.Markup);
     }
 
     [Fact]
@@ -260,5 +263,34 @@ public class SbCheckboxTests : BunitContext
         var input = cut.Find("input");
         Assert.Equal("accept-checkbox", input.GetAttribute("data-testid"));
         Assert.Equal("Accept terms and conditions", input.GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void SbCheckbox_NativeInput_HasNoAriaChecked()
+    {
+        var cut = RenderCheckbox(p => p.Add(x => x.Value, true));
+        var input = cut.Find("input");
+        Assert.Null(input.GetAttribute("aria-checked"));
+        Assert.NotNull(input.GetAttribute("checked"));
+    }
+
+    [Fact]
+    public void SbCheckbox_Indeterminate_SetsDomIndeterminate()
+    {
+        JSInterop.SetupVoid("SufiBlazor.checkbox.setIndeterminate");
+        var cut = RenderCheckbox(p => p.Add(x => x.Indeterminate, true));
+        var invocation = JSInterop.VerifyInvoke("SufiBlazor.checkbox.setIndeterminate");
+        Assert.Equal(true, invocation.Arguments[1]);
+        Assert.Null(cut.Find("input").GetAttribute("aria-checked"));
+    }
+
+    [Fact]
+    public async Task SbCheckbox_ParentRejectsChange_CheckedRevertsToBoundValue()
+    {
+        var cut = RenderCheckbox(p => p
+            .Add(x => x.Value, false)
+            .Add(x => x.ValueChanged, (bool _) => { }));
+        await cut.InvokeAsync(() => cut.Find("input").Change(true));
+        Assert.Null(cut.Find("input").GetAttribute("checked"));
     }
 }
