@@ -98,6 +98,7 @@
   <data name="NextPage" xml:space="preserve"><value>Next page</value></data>
   <data name="LastPage" xml:space="preserve"><value>Last page</value></data>
   <data name="ItemsPerPage" xml:space="preserve"><value>Items per page:</value></data>
+  <data name="Pagination" xml:space="preserve"><value>Pagination</value></data>
   <data name="NoItems" xml:space="preserve"><value>No items</value></data>
   <data name="PageAriaLabelFormat" xml:space="preserve"><value>Page {0}</value></data>
   <data name="PageInfoFormat" xml:space="preserve"><value>{0}-{1} of {2}</value></data>

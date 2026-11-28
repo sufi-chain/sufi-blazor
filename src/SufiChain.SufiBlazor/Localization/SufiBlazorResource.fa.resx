@@ -98,6 +98,7 @@
   <data name="NextPage" xml:space="preserve"><value>صفحه بعد</value></data>
   <data name="LastPage" xml:space="preserve"><value>صفحه آخر</value></data>
   <data name="ItemsPerPage" xml:space="preserve"><value>آیتم در صفحه:</value></data>
+  <data name="Pagination" xml:space="preserve"><value>صفحه‌بندی</value></data>
   <data name="NoItems" xml:space="preserve"><value>آیتمی وجود ندارد</value></data>
   <data name="PageAriaLabelFormat" xml:space="preserve"><value>صفحه {0}</value></data>
   <data name="PageInfoFormat" xml:space="preserve"><value>{0}-{1} از {2}</value></data>

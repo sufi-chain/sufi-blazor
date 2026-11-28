@@ -6,7 +6,7 @@
 @inject IStringLocalizer<SufiBlazorResource> L
 @implements IAsyncDisposable
 
-<nav class="sb-pagination @Class" aria-label="Pagination">
+<nav class="sb-pagination @Class" aria-label="@(AriaLabel ?? L["Pagination"])">
     <div class="sb-pagination__container">
         @if (ShowPageSizeSelector)
         {
@@ -198,6 +198,12 @@
     [Parameter]
     public string? LastPageLabel { get; set; }
     
+    /// <summary>
+    /// Accessible name for the pagination landmark. When null, uses the localized Pagination text.
+    /// </summary>
+    [Parameter]
+    public string? AriaLabel { get; set; }
+
     /// <summary>
     /// Aria label format for page buttons. Use {0} for page number. When null, uses localized default.
     /// </summary>
