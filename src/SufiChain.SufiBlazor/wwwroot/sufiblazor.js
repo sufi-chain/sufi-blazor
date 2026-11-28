@@ -236,9 +236,17 @@ window.SufiBlazor = window.SufiBlazor || {};
     register: function (element, dotNetRef, methodName) {
       if (!element) return;
 
+      // One listener per anchor. A second register used to leave the old listener in place.
+      sb.clickAway.unregister(element);
+
       function handler(e) {
         if (!element.contains(e.target)) {
-          dotNetRef.invokeMethodAsync(methodName);
+          const pending = dotNetRef.invokeMethodAsync(methodName);
+          if (pending && typeof pending.catch === "function") {
+            pending.catch(function () {
+              sb.clickAway.unregister(element);
+            });
+          }
         }
       }
 
