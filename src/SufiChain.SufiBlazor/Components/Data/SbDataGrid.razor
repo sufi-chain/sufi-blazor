@@ -682,11 +682,12 @@
     RenderFragment RenderFilterEditor(SbColumn<TItem> column, bool compact) => @<text>
         @{
             var field = column.Field!;
+            var editorKey = compact ? field + "|compact" : field;
             var kind = GetEffectiveFilterKind(column);
             var current = GetColumnFilter(field);
             var currentText = GetFilterRowText(field, current);
             var options = GetFilterOptions(column);
-            var inputId = $"sb-dg-filter-{field}";
+            var inputId = compact ? $"sb-dg-filter-{field}-compact" : $"sb-dg-filter-{field}";
         }
         @if (kind is SbColumnFilterKind.Select or SbColumnFilterKind.Boolean)
         {
@@ -713,10 +714,10 @@
             <input id="@inputId"
                    type="@inputType"
                    class="sb-datagrid__filter-input"
-                   value="@FilterRowDomValue(field, current)"
+                   value="@FilterRowDomValue(editorKey, current)"
                    placeholder="@L["Search_Placeholder"]"
                    aria-label="@L["FilterBy", column.Title]"
-                   @oninput="e => OnFilterRowTextInputAsync(field, e.Value?.ToString(), column)" />
+                   @oninput="e => OnFilterRowTextInputAsync(editorKey, field, e.Value?.ToString(), column)" />
         }
     </text>;
 
@@ -2627,10 +2628,19 @@
     /// Value written into the filter input. Typing updates the draft only, so a slow
     /// circuit re-render cannot put an older keystroke back into the DOM (sufi-chain#533).
     /// </summary>
-    private string FilterRowDomValue(string field, SbFilter? filter)
+    private string FilterRowDomValue(string editorKey, SbFilter? filter)
     {
-        var sync = FilterSync(field);
-        sync.ObserveParent(filter?.Value?.ToString());
+        var sync = FilterSync(editorKey);
+        var parent = filter?.Value?.ToString();
+        // A debounced apply of an earlier keystroke must not replace a newer draft.
+        if (!string.IsNullOrEmpty(parent)
+            && sync.Draft.Length > parent.Length
+            && sync.Draft.StartsWith(parent, StringComparison.Ordinal))
+        {
+            return sync.DomValue;
+        }
+
+        sync.ObserveParent(parent);
         return sync.DomValue;
     }
 
@@ -2657,17 +2667,17 @@
             value is null ? null : new SbFilter(field, SbFilterOperator.Equals, text));
     }
 
-    private async Task OnFilterRowTextInputAsync(string field, string? value, SbColumn<TItem> column)
+    private async Task OnFilterRowTextInputAsync(string editorKey, string field, string? value, SbColumn<TItem> column)
     {
-        var sync = FilterSync(field);
+        var sync = FilterSync(editorKey);
         if (!sync.WriteInput(value))
         {
             return;
         }
 
-        CancelFilterDebounce(field);
+        CancelFilterDebounce(editorKey);
         var cts = new CancellationTokenSource();
-        _filterDebounce[field] = cts;
+        _filterDebounce[editorKey] = cts;
         var token = cts.Token;
 
         try
