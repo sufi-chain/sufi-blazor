@@ -40,6 +40,13 @@ public class SbTextFieldTests : BunitContext
     }
 
     [Fact]
+    public void SbTextField_AriaLabel_RenderedOnInput()
+    {
+        var cut = RenderTextField(parameters => parameters.Add(p => p.AriaLabel, "Search users"));
+        Assert.Equal("Search users", cut.Find("input").GetAttribute("aria-label"));
+    }
+
+    [Fact]
     public void PasswordField_DefaultsToNewPassword_Autocomplete()
     {
         // Arrange & Act - password field without explicit AutoComplete

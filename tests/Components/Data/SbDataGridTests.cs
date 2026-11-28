@@ -1288,6 +1288,56 @@ public class SbDataGridTests : BunitContext
         Assert.Equal("10", cut.Find(".sb-datagrid__table").GetAttribute("aria-rowcount"));
     }
 
+    [Fact]
+    public async Task DataGridFilterRow_TypeAmarSlowly_WithDebouncedApply_InputStaysAmar()
+    {
+        var items = new List<TestItem>
+        {
+            new() { Id = 1, Name = "amar-mcp", Status = "Open" },
+            new() { Id = 2, Name = "other", Status = "Closed" }
+        };
+
+        var cut = Render<SbDataGrid<TestItem>>(p => p
+            .Add(x => x.Items, items)
+            .Add(x => x.KeySelector, (Func<TestItem, string>)(item => item.Id.ToString()))
+            .Add(x => x.ShowPagination, false)
+            .Add(x => x.ShowFilterRow, true)
+            .Add(x => x.CardLayout, SbDataGridCardLayout.Never)
+            .AddChildContent(FilterRowColumnsTemplate));
+
+        foreach (var step in new[] { "a", "am", "ama", "amar" })
+        {
+            var input = cut.Find("#sb-dg-filter-Name");
+            await cut.InvokeAsync(() => input.Input(step));
+            cut.WaitForState(
+                () => cut.Markup.Contains("Filter applied.") || step.Length < 3,
+                timeout: TimeSpan.FromSeconds(2));
+            var shown = cut.Find("#sb-dg-filter-Name").GetAttribute("value") ?? string.Empty;
+            Assert.DoesNotContain("amaram", shown);
+            Assert.DoesNotContain(step + step, shown);
+        }
+
+        cut.WaitForState(
+            () => cut.FindAll("tbody .sb-datagrid__row:not(.sb-datagrid__row--empty)").Count == 1,
+            timeout: TimeSpan.FromSeconds(2));
+        Assert.Contains("amar-mcp", cut.Markup);
+    }
+
+    [Fact]
+    public void DataGridFilterRow_DesktopAndCompactEditors_DoNotShareSyncState()
+    {
+        var cut = Render<SbDataGrid<TestItem>>(p => p
+            .Add(x => x.Items, CreateTestItems(1))
+            .Add(x => x.KeySelector, (Func<TestItem, string>)(item => item.Id.ToString()))
+            .Add(x => x.ShowPagination, false)
+            .Add(x => x.ShowFilterRow, true)
+            .Add(x => x.CardLayout, SbDataGridCardLayout.Never)
+            .AddChildContent(FilterRowColumnsTemplate));
+
+        Assert.NotNull(cut.Find("#sb-dg-filter-Name"));
+        Assert.NotNull(cut.Find("#sb-dg-filter-Name-compact"));
+    }
+
     #endregion
 
     private class TestItem

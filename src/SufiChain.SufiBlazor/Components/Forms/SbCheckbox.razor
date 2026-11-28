@@ -1,14 +1,15 @@
 @namespace SufiChain.SufiBlazor.Components.Forms
 @using System.Linq.Expressions
+@inject IJSRuntime JSRuntime
 
 <label class="@CssClass" style="@Style">
     <input type="checkbox"
            class="sb-checkbox__input"
            id="@EffectiveId"
                aria-describedby="@FormFieldContext?.DescriptionId"
+           @ref="_input"
            checked="@Value"
            disabled="@Disabled"
-           aria-checked="@GetAriaChecked()"
            aria-invalid="@(HasSaveError ? "true" : null)"
            aria-label="@(string.IsNullOrWhiteSpace(AriaLabel) ? null : AriaLabel)"
            @onchange="HandleChange"
@@ -154,18 +155,38 @@
         }
     }
 
-    private string GetAriaChecked()
+    private ElementReference _input;
+    private bool? _renderedIndeterminate;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (Indeterminate) return "mixed";
-        return Value ? "true" : "false";
+        if (_renderedIndeterminate == Indeterminate || (!Indeterminate && _renderedIndeterminate != true))
+        {
+            return;
+        }
+
+        _renderedIndeterminate = Indeterminate;
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("SufiBlazor.checkbox.setIndeterminate", _input, Indeterminate);
+        }
+        catch (Exception)
+        {
+        }
     }
 
     private async Task HandleChange(ChangeEventArgs e)
     {
-        if (!Disabled)
+        if (Disabled)
         {
-            Value = (bool)(e.Value ?? false);
-            await ValueChanged.InvokeAsync(Value);
+            return;
+        }
+
+        var next = e.Value is bool value && value;
+        await ValueChanged.InvokeAsync(next);
+        if (Value != next)
+        {
+            StateHasChanged();
         }
     }
 }

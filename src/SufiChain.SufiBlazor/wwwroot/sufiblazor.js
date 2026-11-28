@@ -1114,4 +1114,11 @@ window.SufiBlazor = window.SufiBlazor || {};
     }, true);
     sb._historyBackBound = true;
   }
+
+  sb.checkbox = sb.checkbox || {};
+  sb.checkbox.setIndeterminate = function (element, indeterminate) {
+    if (element) {
+      element.indeterminate = !!indeterminate;
+    }
+  };
 })(window.SufiBlazor);

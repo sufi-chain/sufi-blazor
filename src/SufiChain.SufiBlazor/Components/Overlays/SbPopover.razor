@@ -1,5 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Overlays
-@implements IDisposable
+@implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
 
 <div class="sb-popover-anchor" @ref="_anchorRef">
@@ -23,6 +23,8 @@
     private bool _flipUp;
     private int _constrainShiftX;
     private int _constrainShiftY;
+    private bool _disposed;
+    private bool _clickAwayRegistered;
 
     /// <summary>
     /// Whether the popover is open.
@@ -157,6 +159,11 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (_disposed)
+        {
+            return;
+        }
+
         if (firstRender)
         {
             _dotNetRef = DotNetObjectReference.Create(this);
@@ -164,51 +171,78 @@
 
         if (Open)
         {
+            var flip = false;
             if (FlipBehavior && IsBottomPlacement(Placement))
             {
-                _flipUp = await JSRuntime.InvokeAsync<bool>("SufiBlazor.select.shouldFlipUp", _anchorRef, FlipPreferredHeight);
-            }
-            else
-            {
-                _flipUp = false;
+                flip = await JSRuntime.InvokeAsync<bool>("SufiBlazor.select.shouldFlipUp", _anchorRef, FlipPreferredHeight);
+                if (_disposed)
+                {
+                    return;
+                }
             }
 
+            var shiftX = 0;
+            var shiftY = 0;
             if (ConstrainToViewport)
             {
                 try
                 {
                     var result = await JSRuntime.InvokeAsync<PopoverConstraintResult>("SufiBlazor.popover.constrainToViewport", _anchorRef, _popoverRef, Offset);
-                    _constrainShiftX = result?.ShiftX ?? 0;
-                    _constrainShiftY = result?.ShiftY ?? 0;
+                    if (_disposed)
+                    {
+                        return;
+                    }
+
+                    shiftX = result?.ShiftX ?? 0;
+                    shiftY = result?.ShiftY ?? 0;
+                }
+                catch (JSDisconnectedException)
+                {
+                    return;
                 }
                 catch
                 {
-                    _constrainShiftX = 0;
-                    _constrainShiftY = 0;
+                    shiftX = 0;
+                    shiftY = 0;
                 }
             }
-            else
+
+            if (CloseOnClickAway && !_clickAwayRegistered && _dotNetRef != null)
             {
-                _constrainShiftX = 0;
-                _constrainShiftY = 0;
+                try
+                {
+                    await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.register", _anchorRef, _dotNetRef, "OnClickAway");
+                    if (_disposed)
+                    {
+                        return;
+                    }
+
+                    _clickAwayRegistered = true;
+                }
+                catch (ObjectDisposedException)
+                {
+                    return;
+                }
+                catch (JSDisconnectedException)
+                {
+                    return;
+                }
             }
 
-            if (CloseOnClickAway)
+            if (flip != _flipUp || shiftX != _constrainShiftX || shiftY != _constrainShiftY)
             {
-                await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.register", _anchorRef, _dotNetRef, "OnClickAway");
+                _flipUp = flip;
+                _constrainShiftX = shiftX;
+                _constrainShiftY = shiftY;
+                StateHasChanged();
             }
-
-            StateHasChanged();
         }
-        else
+        else if (_flipUp || _constrainShiftX != 0 || _constrainShiftY != 0 || _clickAwayRegistered)
         {
             _flipUp = false;
             _constrainShiftX = 0;
             _constrainShiftY = 0;
-            if (!firstRender)
-            {
-                await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.unregister", _anchorRef);
-            }
+            await UnregisterClickAwayAsync();
         }
     }
 
@@ -224,8 +258,39 @@
         }
     }
 
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        await UnregisterClickAwayAsync();
         _dotNetRef?.Dispose();
+    }
+
+    private async Task UnregisterClickAwayAsync()
+    {
+        if (!_clickAwayRegistered)
+        {
+            return;
+        }
+
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.unregister", _anchorRef);
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+        catch (JSException)
+        {
+        }
+        catch (ObjectDisposedException)
+        {
+        }
+
+        _clickAwayRegistered = false;
     }
 }

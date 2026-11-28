@@ -61,6 +61,29 @@ public class SbPopoverTests : BunitContext
     }
 
     [Fact]
+    public async Task Popover_DisposedDuringOpenRender_DoesNotThrow()
+    {
+        var cut = RenderPopover(p => p.Add(x => x.Open, true));
+        var exception = await Record.ExceptionAsync(() => ((IAsyncDisposable)cut.Instance).DisposeAsync().AsTask());
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public void Popover_Open_RendersBoundedTimes()
+    {
+        var cut = RenderPopover(p => p.Add(x => x.Open, true));
+        Assert.True(cut.RenderCount < 5);
+    }
+
+    [Fact]
+    public async Task Popover_Dispose_UnregistersClickAway()
+    {
+        var cut = RenderPopover(p => p.Add(x => x.Open, true));
+        await ((IAsyncDisposable)cut.Instance).DisposeAsync();
+        Assert.Contains(JSInterop.Invocations, call => call.Identifier == "SufiBlazor.clickAway.unregister");
+    }
+
+    [Fact]
     public void AcceptsCloseOnClickAwayAndCloseOnEscapeParameters()
     {
         var cut = RenderPopover(p => p

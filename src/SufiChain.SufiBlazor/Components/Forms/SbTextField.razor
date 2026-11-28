@@ -33,6 +33,7 @@
                placeholder="@Placeholder"
                disabled="@Disabled"
                readonly="@ReadOnly"
+               aria-label="@(string.IsNullOrWhiteSpace(AriaLabel) ? null : AriaLabel)"
                aria-invalid="@(HasError ? "true" : null)"
                aria-required="@(Required || FormFieldContext?.Required == true ? "true" : null)"
                aria-describedby="@EffectiveAriaDescribedBy"
@@ -41,6 +42,7 @@
                value="@VisibleValue"
                @oninput="HandleInputAsync"
                @onchange="HandleChangeAsync"
+               @onkeydown="OnKeyDown"
                @attributes="AdditionalAttributes" />
 
         @if (Clearable && !Disabled && !ReadOnly && !string.IsNullOrEmpty(_sync.Draft))
@@ -185,6 +187,12 @@
     public string? AriaDescribedBy { get; set; }
     
     /// <summary>
+    /// Accessible name for the input when there is no visible label.
+    /// </summary>
+    [Parameter]
+    public string? AriaLabel { get; set; }
+
+    /// <summary>
     /// Aria label for the clear button. When null, uses localized default.
     /// </summary>
     [Parameter]
@@ -307,6 +315,8 @@
 
         return _sync.Draft;
     }
+
+    public ValueTask FocusAsync() => _inputRef.FocusAsync();
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
