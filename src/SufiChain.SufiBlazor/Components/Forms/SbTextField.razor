@@ -33,6 +33,7 @@
                placeholder="@Placeholder"
                disabled="@Disabled"
                readonly="@ReadOnly"
+               aria-label="@(string.IsNullOrWhiteSpace(AriaLabel) ? null : AriaLabel)"
                aria-invalid="@(HasError ? "true" : null)"
                aria-required="@(Required || FormFieldContext?.Required == true ? "true" : null)"
                aria-describedby="@EffectiveAriaDescribedBy"
@@ -184,6 +185,12 @@
     [Parameter]
     public string? AriaDescribedBy { get; set; }
     
+    /// <summary>
+    /// Accessible name for the input when there is no visible label.
+    /// </summary>
+    [Parameter]
+    public string? AriaLabel { get; set; }
+
     /// <summary>
     /// Aria label for the clear button. When null, uses localized default.
     /// </summary>
