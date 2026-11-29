@@ -9,6 +9,7 @@
                checked="@Value"
                disabled="@Disabled"
                role="switch"
+               aria-checked="@(Value ? "true" : "false")"
                @onchange="HandleChange"
                @attributes="InputAttributes" />
     </span>
