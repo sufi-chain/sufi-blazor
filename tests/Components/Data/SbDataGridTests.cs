@@ -1324,10 +1324,16 @@ public class SbDataGridTests : BunitContext
 
         foreach (var step in new[] { "a", "am", "ama", "amar" })
         {
-            var input = cut.Find("#sb-dg-filter-Name");
-            await cut.InvokeAsync(() => input.Input(step));
+            // Find and dispatch together. The input element stays put; each debounce apply
+            // and the announcement clear 100ms later still re-render it and replace the
+            // oninput handler. Holding the element across either render makes bunit throw
+            // UnknownEventHandlerIdException.
+            await cut.InvokeAsync(() => cut.Find("#sb-dg-filter-Name").Input(step));
             cut.WaitForState(
-                () => cut.Markup.Contains("Filter applied.") || step.Length < 3,
+                () => cut.Markup.Contains("Filter applied."),
+                timeout: TimeSpan.FromSeconds(2));
+            cut.WaitForState(
+                () => !cut.Markup.Contains("Filter applied."),
                 timeout: TimeSpan.FromSeconds(2));
             var shown = cut.Find("#sb-dg-filter-Name").GetAttribute("value") ?? string.Empty;
             Assert.DoesNotContain("amaram", shown);
