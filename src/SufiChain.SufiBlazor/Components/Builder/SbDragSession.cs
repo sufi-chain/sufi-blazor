@@ -22,6 +22,12 @@ public sealed class SbDragSession
     public string? ItemType { get; private set; }
 
     /// <summary>
+    /// Insertion index reported by the item or zone currently under the pointer.
+    /// Null when the active zone does not track an index.
+    /// </summary>
+    public int? DropIndex { get; private set; }
+
+    /// <summary>
     /// Raised when drag begins or ends so drop affordances can refresh.
     /// </summary>
     public event Action? Changed;
@@ -34,6 +40,21 @@ public sealed class SbDragSession
         IsDragging = true;
         Data = data;
         ItemType = itemType;
+        DropIndex = null;
+        Changed?.Invoke();
+    }
+
+    /// <summary>
+    /// Records where the current drag would be inserted. An index of <c>0</c> means before the first item.
+    /// </summary>
+    public void SetDropIndex(int? index)
+    {
+        if (DropIndex == index)
+        {
+            return;
+        }
+
+        DropIndex = index;
         Changed?.Invoke();
     }
 
@@ -42,7 +63,7 @@ public sealed class SbDragSession
     /// </summary>
     public void End()
     {
-        if (!IsDragging && Data is null && ItemType is null)
+        if (!IsDragging && Data is null && ItemType is null && DropIndex is null)
         {
             return;
         }
@@ -50,6 +71,7 @@ public sealed class SbDragSession
         IsDragging = false;
         Data = null;
         ItemType = null;
+        DropIndex = null;
         Changed?.Invoke();
     }
 

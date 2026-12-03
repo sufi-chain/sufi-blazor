@@ -91,6 +91,13 @@
     public EventCallback OnDragExit { get; set; }
 
     /// <summary>
+    /// Insertion index used while the pointer is over this zone and not over an indexed child.
+    /// Children that set <see cref="SbDragSession.DropIndex"/> stop propagation so they win.
+    /// </summary>
+    [Parameter]
+    public int? DropIndex { get; set; }
+
+    /// <summary>
     /// Additional CSS classes.
     /// </summary>
     [Parameter]
@@ -117,6 +124,8 @@
         {
             return;
         }
+
+        DragSession?.SetDropIndex(DropIndex);
 
         if (!_isDragOver)
         {
@@ -147,7 +156,8 @@
             ClientX = e.ClientX,
             ClientY = e.ClientY,
             Data = DragSession?.Data,
-            DataType = DragSession?.ItemType
+            DataType = DragSession?.ItemType,
+            DropIndex = DragSession?.DropIndex ?? DropIndex
         };
 
         await OnItemDropped.InvokeAsync(args);

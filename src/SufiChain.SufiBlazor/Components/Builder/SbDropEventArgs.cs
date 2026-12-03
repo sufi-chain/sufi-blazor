@@ -24,4 +24,10 @@ public class SbDropEventArgs : EventArgs
     /// The data type being dropped.
     /// </summary>
     public string? DataType { get; set; }
+
+    /// <summary>
+    /// Insertion index under the pointer. <c>0</c> is before the first item.
+    /// Null when the zone does not track an index.
+    /// </summary>
+    public int? DropIndex { get; set; }
 }

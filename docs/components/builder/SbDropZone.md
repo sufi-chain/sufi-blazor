@@ -10,7 +10,8 @@ A designated area that accepts dragged items. Provides visual feedback during dr
 | DropText | string | "Drop here" | Text shown during drag over |
 | AcceptedTypes | string[]? | null | Array of accepted item types (null accepts all) |
 | Disabled | bool | false | Whether the zone accepts drops |
-| Class | string? | null | Additional CSS classes |
+| DropIndex | int? | null | Insertion index while the pointer is over the zone itself |
+| Class | string? | null | Additional CSS classes. `sb-dropzone--plain` removes the dashed chrome |
 
 ## Events
 
@@ -33,6 +34,7 @@ A designated area that accepts dragged items. Provides visual feedback during dr
 | ClientX | double | X coordinate of drop |
 | ClientY | double | Y coordinate of drop |
 | Data | object? | Dropped data |
+| DropIndex | int? | Insertion index under the pointer. `0` is before the first item |
 
 ## CSS Classes
 
