@@ -315,26 +315,17 @@
         var hasMatchingOption = _options.Any(o =>
             EqualityComparer<TValue>.Default.Equals(o.Value, Value));
 
-        if (hasMatchingOption && _selectedLabelStale)
+        if (hasMatchingOption && (_selectedLabelStale || firstRender))
         {
+            // Refresh once so a label that registered during ChildContent replaces Value.ToString().
+            // default(TValue) is a real selection for enums, so it cannot be the "already refreshed" sentinel.
             _selectedLabelStale = false;
-            _lastRecoveredValue = default;
             _ = InvokeAsync(StateHasChanged);
             return;
         }
 
         if (hasMatchingOption)
         {
-            // Options can register during ChildContent after the trigger already painted
-            // Value.ToString() (e.g. a Guid). Refresh once so the label updates.
-            if (firstRender || EqualityComparer<TValue>.Default.Equals(Value, _lastRecoveredValue))
-            {
-                _lastRecoveredValue = default;
-                _ = InvokeAsync(StateHasChanged);
-                return;
-            }
-
-            _lastRecoveredValue = default;
             return;
         }
 

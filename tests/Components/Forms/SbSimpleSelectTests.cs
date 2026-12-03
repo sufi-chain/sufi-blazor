@@ -404,4 +404,32 @@ public class SbSimpleSelectTests : BunitContext
         var anchor = cut.Find(".sb-select-anchor");
         Assert.Contains("max-width: 300px", anchor.GetAttribute("style"));
     }
+
+    [Fact]
+    public void DefaultEnumValue_RendersTheOptionLabel()
+    {
+        var options = (RenderFragment)(builder =>
+        {
+            builder.OpenComponent<SbSelectOption<SampleKind>>(0);
+            builder.AddAttribute(1, "Value", SampleKind.First);
+            builder.AddAttribute(2, "Text", "First option");
+            builder.CloseComponent();
+            builder.OpenComponent<SbSelectOption<SampleKind>>(3);
+            builder.AddAttribute(4, "Value", SampleKind.Second);
+            builder.AddAttribute(5, "Text", "Second option");
+            builder.CloseComponent();
+        });
+
+        var cut = Render<SbSimpleSelect<SampleKind>>(parameters => parameters
+            .AddChildContent(options)
+            .Add(select => select.Value, SampleKind.First));
+
+        Assert.Contains("First option", cut.Find(".sb-select-trigger__value").TextContent);
+    }
+
+    private enum SampleKind
+    {
+        First = 0,
+        Second = 1
+    }
 }
