@@ -43,6 +43,15 @@ else
     /// <summary>Labels aligned to <see cref="Values"/>. Optional.</summary>
     [Parameter] public IReadOnlyList<string>? Labels { get; set; }
 
+    /// <summary>
+    /// Second series aligned to <see cref="Values"/>. Line charts draw it dashed.
+    /// Bar charts draw it beside the main series. Null keeps a single series.
+    /// </summary>
+    [Parameter] public IReadOnlyList<double>? ComparisonValues { get; set; }
+
+    /// <summary>Stroke or fill for <see cref="ComparisonValues"/>. Defaults to chart-2.</summary>
+    [Parameter] public string? ComparisonColor { get; set; }
+
     /// <summary>Per-slice colors for Donut (CSS color or --sb-* token name). Optional.</summary>
     [Parameter] public IReadOnlyList<string>? Colors { get; set; }
 
@@ -74,8 +83,35 @@ else
 
     private string AxisColor => "var(--sb-color-border)";
 
-    private double MaxValue => Values is { Count: > 0 } ? Values.Max() : 0;
-    private double MinValue => Values is { Count: > 0 } ? Values.Min() : 0;
+    private double MaxValue
+    {
+        get
+        {
+            var max = Values is { Count: > 0 } ? Values.Max() : 0;
+            if (ComparisonValues is { Count: > 0 })
+            {
+                max = Math.Max(max, ComparisonValues.Max());
+            }
+
+            return max;
+        }
+    }
+
+    private double MinValue
+    {
+        get
+        {
+            var min = Values is { Count: > 0 } ? Values.Min() : 0;
+            if (ComparisonValues is { Count: > 0 })
+            {
+                min = Math.Min(min, ComparisonValues.Min());
+            }
+
+            return min;
+        }
+    }
+
+    private string ComparisonStroke => ResolveColor(ComparisonColor, "var(--sb-color-chart-2)");
 
     private string ResolveColor(string? value, string fallback)
     {
@@ -134,6 +170,24 @@ else
                         fill="@StrokeColor" />
             }
         }
+
+        @if (ComparisonValues is { Count: > 0 } && ChartType != SbChartType.Sparkline)
+        {
+            var compareCount = ComparisonValues.Count;
+            var compareStep = compareCount > 1 ? innerW / (compareCount - 1) : 0;
+            var comparePoints = new List<string>(compareCount);
+            for (var i = 0; i < compareCount; i++)
+            {
+                var x = padX + i * compareStep;
+                var y = 4 + innerH - ((ComparisonValues[i] - min) / range) * innerH;
+                comparePoints.Add($"{FormatValue(x)},{FormatValue(y)}");
+            }
+
+            var comparePath = string.Join(" ", comparePoints);
+            <polyline points="@comparePath" fill="none" stroke="@ComparisonStroke"
+                      stroke-width="2" stroke-dasharray="5 4"
+                      stroke-linecap="round" stroke-linejoin="round" />
+        }
     };
 
     private RenderFragment RenderBars() => __builder =>
@@ -144,12 +198,14 @@ else
 
         var gap = 4;
         var innerW = Width - 4;
-        var barW = count > 0 ? (innerW - gap * (count - 1)) / count : 0;
+        var grouped = ComparisonValues is { Count: > 0 };
+        var slot = count > 0 ? (innerW - gap * (count - 1)) / count : 0;
+        var barW = grouped ? Math.Max(1, (slot - 2) / 2) : slot;
         var innerH = Height - 8;
 
         for (var i = 0; i < count; i++)
         {
-            var x = 2 + i * (barW + gap);
+            var x = 2 + i * (slot + gap);
             var h = (Values![i] / max) * innerH;
             var y = Height - 4 - h;
             var color = Colors != null && i < Colors.Count
@@ -157,8 +213,17 @@ else
                 : StrokeColor;
 
             <rect x="@FormatValue(x)" y="@FormatValue(y)"
-                  width="@FormatValue(barW)" height="@FormatValue(h)"
+                  width="@FormatValue(grouped ? barW : slot)" height="@FormatValue(h)"
                   rx="2" ry="2" fill="@color" />
+
+            if (grouped && i < ComparisonValues!.Count)
+            {
+                var compareH = (ComparisonValues[i] / max) * innerH;
+                var compareY = Height - 4 - compareH;
+                <rect x="@FormatValue(x + barW + 2)" y="@FormatValue(compareY)"
+                      width="@FormatValue(barW)" height="@FormatValue(compareH)"
+                      rx="2" ry="2" fill="@ComparisonStroke" />
+            }
         }
 
         if (ShowAxis)
