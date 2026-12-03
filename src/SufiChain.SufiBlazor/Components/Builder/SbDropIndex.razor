@@ -1,0 +1,53 @@
+@namespace SufiChain.SufiBlazor.Components.Builder
+
+<div class="sb-drop-index @(_active ? "sb-drop-index--active" : "") @Class"
+     @ondragover="OnDragOver"
+     @ondragover:preventDefault="true"
+     @ondragover:stopPropagation="true"
+     @ondragleave="OnDragLeave">
+    @ChildContent
+</div>
+
+@code {
+    private bool _active;
+
+    /// <summary>
+    /// Shared drag session (provide via <c>CascadingValue</c>).
+    /// </summary>
+    [CascadingParameter]
+    public SbDragSession? DragSession { get; set; }
+
+    /// <summary>
+    /// Insertion index while the pointer is over this marker.
+    /// </summary>
+    [Parameter]
+    public int Index { get; set; }
+
+    /// <summary>
+    /// Optional marker content. The marker stays a thin hit target when this is empty.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Additional CSS classes.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    private void OnDragOver(DragEventArgs _)
+    {
+        if (DragSession is not { IsDragging: true })
+        {
+            return;
+        }
+
+        _active = true;
+        DragSession.SetDropIndex(Index);
+    }
+
+    private void OnDragLeave(DragEventArgs _)
+    {
+        _active = false;
+    }
+}

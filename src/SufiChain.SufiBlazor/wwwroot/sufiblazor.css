@@ -8663,6 +8663,32 @@ body.sb-resizing {
     background-color: var(--sb-color-primary-light);
 }
 
+.sb-dropzone.sb-dropzone--plain {
+    min-height: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+.sb-draggable-item.sb-draggable-item--plain {
+    display: block;
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.sb-drop-index {
+    min-height: 0.5rem;
+    border-radius: var(--sb-radius-sm);
+}
+
+.sb-drop-index--active {
+    min-height: 0.75rem;
+    background-color: var(--sb-color-primary-light);
+}
+
 .sb-resizable {
     position: relative;
 }

@@ -3,7 +3,10 @@
 <div class="sb-draggable-item @(_isDragging ? "sb-draggable-item--dragging" : "") @(Disabled ? "sb-draggable-item--disabled" : "") @Class"
      draggable="@DraggableValue"
      @ondragstart="OnDragStart"
-     @ondragend="OnDragEnd">
+     @ondragend="OnDragEnd"
+     @ondragover="OnDragOver"
+     @ondragover:preventDefault="true"
+     @ondragover:stopPropagation="true">
     @ChildContent
 </div>
 
@@ -39,6 +42,13 @@
     /// </summary>
     [Parameter]
     public string? ItemType { get; set; }
+
+    /// <summary>
+    /// Insertion index reported while the pointer is over this item.
+    /// <c>0</c> means the drop would insert before the first item.
+    /// </summary>
+    [Parameter]
+    public int? Index { get; set; }
 
     /// <summary>
     /// Whether the item is disabled.
@@ -120,6 +130,16 @@
         }
 
         _ = LogAsync("dragstart session.Begin done");
+    }
+
+    private void OnDragOver(DragEventArgs _)
+    {
+        if (Disabled || Index is not int index || DragSession is not { IsDragging: true })
+        {
+            return;
+        }
+
+        DragSession.SetDropIndex(index);
     }
 
     private async Task OnDragEnd(DragEventArgs e)

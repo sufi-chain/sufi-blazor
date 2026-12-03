@@ -70,6 +70,53 @@ public class SbDragSessionTests : BunitContext
         Assert.True(rejected);
     }
 
+    [Fact]
+    public async Task DropZone_DropOnIndexedItem_ReportsThatIndex()
+    {
+        var session = new SbDragSession();
+        SbDropEventArgs? dropped = null;
+        var cut = Render<IndexedDragHost>(parameters => parameters
+            .Add(component => component.Session, session)
+            .Add(component => component.OnItemDropped, EventCallback.Factory.Create<SbDropEventArgs>(this, args => dropped = args)));
+
+        await cut.Find(".sb-draggable-item").TriggerEventAsync("ondragstart", new DragEventArgs());
+        await cut.FindAll(".sb-draggable-item")[1].TriggerEventAsync("ondragover", new DragEventArgs());
+        await cut.Find(".sb-dropzone").TriggerEventAsync("ondrop", new DragEventArgs());
+
+        Assert.NotNull(dropped);
+        Assert.Equal(1, dropped!.DropIndex);
+        Assert.Equal("card-a", dropped.Data);
+    }
+
+    [Fact]
+    public async Task DropIndexMarker_DragOver_SetsSessionIndex()
+    {
+        var session = new SbDragSession();
+        var cut = Render<IndexedDragHost>(parameters => parameters
+            .Add(component => component.Session, session));
+
+        await cut.Find(".sb-draggable-item").TriggerEventAsync("ondragstart", new DragEventArgs());
+        await cut.Find(".sb-drop-index").TriggerEventAsync("ondragover", new DragEventArgs());
+
+        Assert.Equal(2, session.DropIndex);
+    }
+
+    [Fact]
+    public async Task DropZone_DragOver_UsesZoneDropIndex()
+    {
+        var session = new SbDragSession();
+        SbDropEventArgs? dropped = null;
+        var cut = Render<IndexedDragHost>(parameters => parameters
+            .Add(component => component.Session, session)
+            .Add(component => component.OnItemDropped, EventCallback.Factory.Create<SbDropEventArgs>(this, args => dropped = args)));
+
+        await cut.Find(".sb-draggable-item").TriggerEventAsync("ondragstart", new DragEventArgs());
+        await cut.Find(".sb-dropzone").TriggerEventAsync("ondragover", new DragEventArgs());
+        await cut.Find(".sb-dropzone").TriggerEventAsync("ondrop", new DragEventArgs());
+
+        Assert.Equal(9, dropped!.DropIndex);
+    }
+
     private sealed class DragHost : ComponentBase
     {
         [Parameter]
@@ -102,6 +149,50 @@ public class SbDragSessionTests : BunitContext
                 child.AddComponentParameter(12, "OnItemDropped", OnItemDropped);
                 child.AddComponentParameter(13, "OnDropRejected", OnDropRejected);
                 child.AddComponentParameter(14, "ChildContent", (RenderFragment)(content => content.AddContent(0, "Zone")));
+                child.CloseComponent();
+            }));
+            builder.CloseComponent();
+        }
+    }
+
+    private sealed class IndexedDragHost : ComponentBase
+    {
+        [Parameter]
+        public SbDragSession Session { get; set; } = new();
+
+        [Parameter]
+        public EventCallback<SbDropEventArgs> OnItemDropped { get; set; }
+
+        protected override void BuildRenderTree(RenderTreeBuilder builder)
+        {
+            builder.OpenComponent<CascadingValue<SbDragSession>>(0);
+            builder.AddComponentParameter(1, "Value", Session);
+            builder.AddComponentParameter(2, "IsFixed", true);
+            builder.AddComponentParameter(3, "ChildContent", (RenderFragment)(child =>
+            {
+                child.OpenComponent<SbDropZone>(0);
+                child.AddComponentParameter(1, "DropIndex", 9);
+                child.AddComponentParameter(2, "OnItemDropped", OnItemDropped);
+                child.AddComponentParameter(3, "ChildContent", (RenderFragment)(zone =>
+                {
+                    zone.OpenComponent<SbDraggableItem>(0);
+                    zone.AddComponentParameter(1, "Data", "card-a");
+                    zone.AddComponentParameter(2, "ItemType", "helpdesk-ticket");
+                    zone.AddComponentParameter(3, "Index", 0);
+                    zone.AddComponentParameter(4, "ChildContent", (RenderFragment)(content => content.AddContent(0, "A")));
+                    zone.CloseComponent();
+
+                    zone.OpenComponent<SbDraggableItem>(10);
+                    zone.AddComponentParameter(11, "Data", "card-b");
+                    zone.AddComponentParameter(12, "ItemType", "helpdesk-ticket");
+                    zone.AddComponentParameter(13, "Index", 1);
+                    zone.AddComponentParameter(14, "ChildContent", (RenderFragment)(content => content.AddContent(0, "B")));
+                    zone.CloseComponent();
+
+                    zone.OpenComponent<SbDropIndex>(20);
+                    zone.AddComponentParameter(21, "Index", 2);
+                    zone.CloseComponent();
+                }));
                 child.CloseComponent();
             }));
             builder.CloseComponent();
