@@ -177,6 +177,9 @@ export function initEditor(
   });
 
   sessions.set(editorId, session);
+  // The view is often created before the host has layout. A click used to be the
+  // first transaction that painted the document. Paint on the next frame instead.
+  scheduleEditorPaint(editor);
   return editorId;
 }
 
@@ -203,6 +206,29 @@ export function setContent(editorId: string, content: string, format: string): v
     return;
   }
   editor.commands.setContent(content ?? "", programmaticContentOptions(format));
+  scheduleEditorPaint(editor);
+}
+
+export function paintEditor(editorId: string): void {
+  const editor = editorOf(editorId);
+  if (!editor) {
+    return;
+  }
+  scheduleEditorPaint(editor);
+}
+
+function scheduleEditorPaint(editor: Editor): void {
+  const paint = () => {
+    if (editor.isDestroyed) {
+      return;
+    }
+    editor.view.updateState(editor.state);
+  };
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(paint);
+  } else {
+    paint();
+  }
 }
 
 export function focusEditor(editorId: string): void {

@@ -80,6 +80,12 @@ public sealed class SbRichTextEditorInterop : IAsyncDisposable
         await module.InvokeVoidAsync("setContent", editorId, content, format.ToString().ToLowerInvariant());
     }
 
+    public async Task PaintAsync(string editorId)
+    {
+        var module = await EnsureModuleAsync();
+        await module.InvokeVoidAsync("paintEditor", editorId);
+    }
+
     public async Task FocusAsync(string editorId)
     {
         var module = await EnsureModuleAsync();

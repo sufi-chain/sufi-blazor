@@ -4,6 +4,7 @@ using Microsoft.Extensions.Localization;
 using Bunit;
 using Bunit.JSInterop;
 using SufiChain.SufiBlazor.Components.Forms;
+using SufiChain.SufiBlazor.Interop;
 using SufiChain.SufiBlazor.Contracts.Editors;
 using SufiChain.SufiBlazor.Localization;
 using Xunit;
@@ -193,6 +194,28 @@ public class SbRichTextEditorTests : BunitContext
         var style = container.GetAttribute("style");
         Assert.NotNull(style);
         Assert.Contains("--sb-editor-height: 400px", style);
+    }
+
+    [Fact]
+    public void First_render_initializes_the_editor_with_the_existing_body()
+    {
+        var module = JSInterop.SetupModule(SbRichTextEditorInterop.ModulePath);
+        module.Setup<string>("initEditor", "rte-existing");
+        module.SetupVoid("setContent");
+        module.SetupVoid("paintEditor");
+        module.SetupVoid("setDirection");
+
+        var cut = RenderEditor(parameters => parameters
+            .Add(component => component.Value, "QA Hello {{Name}}")
+            .Add(component => component.ContentFormat, SbContentFormat.Markdown));
+
+        cut.WaitForAssertion(() =>
+        {
+            var init = Assert.Single(module.Invocations, invocation => invocation.Identifier == "initEditor");
+            var options = Assert.IsType<SbRichTextEditorInitOptions>(init.Arguments[2]);
+            Assert.Equal("QA Hello {{Name}}", options.Content);
+            Assert.Equal("markdown", options.ContentFormat);
+        });
     }
 
     [Fact]

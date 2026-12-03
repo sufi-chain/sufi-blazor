@@ -43,6 +43,8 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
     private string? _appliedDirection;
     private readonly string _callbackToken = Guid.NewGuid().ToString("N");
     private bool _editorReleased;
+    private string? _requestedContent;
+    private bool _initializing;
 
     [Parameter] public string? Value { get; set; }
     [Parameter] public EventCallback<string?> ValueChanged { get; set; }
@@ -107,17 +109,22 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
 
     protected override async Task OnParametersSetAsync()
     {
+        _requestedContent = Value;
         if (ToolbarItems != null)
         {
             _toolbarItems = ToolbarItems.Select(MapLegacyItem).ToList();
         }
 
-        if (_editorId != null && _interop != null && Value != _lastValue)
+        // Init captures content before its JS await returns. A value that arrives during
+        // that await is applied here once the editor id exists, then painted so the body
+        // is visible without a click.
+        if (!_initializing && _editorId != null && _interop != null && Value != _lastValue)
         {
             try
             {
                 await _interop.SetContentAsync(_editorId, Value ?? "", EffectiveFormat);
                 _lastValue = Value;
+                await _interop.PaintAsync(_editorId);
             }
             catch (Exception ex) when (IsEditorLifetimeException(ex))
             {
@@ -161,7 +168,8 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
 
         _interop = new SbRichTextEditorInterop(JSRuntime);
         _dotNetRef = DotNetObjectReference.Create(this);
-        var initialContent = Value;
+        _initializing = true;
+        var initialContent = _requestedContent ?? Value ?? "";
         try
         {
             _editorId = await _interop.InitializeAsync(
@@ -191,11 +199,14 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
             {
                 _lastValue = initialContent;
                 _appliedDirection = EffectiveRightToLeft ? "rtl" : "ltr";
-                if (!string.Equals(Value, initialContent, StringComparison.Ordinal))
+                var latest = _requestedContent ?? Value ?? "";
+                if (!string.Equals(latest, initialContent, StringComparison.Ordinal))
                 {
-                    await _interop.SetContentAsync(_editorId, Value ?? "", EffectiveFormat);
-                    _lastValue = Value;
+                    await _interop.SetContentAsync(_editorId, latest, EffectiveFormat);
+                    _lastValue = latest;
                 }
+
+                await _interop.PaintAsync(_editorId);
             }
         }
         catch (Exception ex) when (IsEditorLifetimeException(ex))
@@ -204,6 +215,10 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
             {
                 _useFallback = true;
             }
+        }
+        finally
+        {
+            _initializing = false;
         }
 
         if (_disposed)
@@ -214,6 +229,10 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
         try
         {
             await InvokeAsync(StateHasChanged);
+            if (!string.IsNullOrEmpty(_editorId) && _interop != null)
+            {
+                await _interop.PaintAsync(_editorId);
+            }
         }
         catch (Exception ex) when (IsEditorLifetimeException(ex))
         {
