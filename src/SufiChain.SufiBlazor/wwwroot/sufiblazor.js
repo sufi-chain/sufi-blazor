@@ -1107,6 +1107,24 @@ window.SufiBlazor = window.SufiBlazor || {};
     },
   };
 
+  // The settings save button enables only after the next Blazor render. A host USD rate
+  // edit has to be saveable in the same input event, before that render arrives.
+  if (typeof document !== "undefined" && !sb._usdIrrRateSaveBound) {
+    document.addEventListener("input", function (event) {
+      var target = event.target;
+      if (!target || !target.closest || !target.closest("[data-usd-irr-rate]")) {
+        return;
+      }
+      var save = document.querySelector(".sb-settings-savebar__save");
+      if (!save) {
+        return;
+      }
+      save.disabled = false;
+      save.removeAttribute("disabled");
+    }, true);
+    sb._usdIrrRateSaveBound = true;
+  }
+
   if (typeof document !== "undefined" && !sb._historyBackBound) {
     document.addEventListener("click", function (event) {
       var target = event.target;
