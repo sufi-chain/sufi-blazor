@@ -507,11 +507,14 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
 
     private async Task SaveFromBarAsync()
     {
-        if (!CanPressSave)
+        var active = Active;
+        if (active == null || !active.ShowsSaveControls || !active.CanSave || Busy || _saving)
         {
             return;
         }
 
+        // The bar enables on the next render. A rate edit can press Save in the same
+        // input event, after the field value is already on the model.
         await SaveActiveAsync();
     }
 
