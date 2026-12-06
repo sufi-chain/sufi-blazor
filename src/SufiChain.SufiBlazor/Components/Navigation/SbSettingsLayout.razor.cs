@@ -54,6 +54,7 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
     private bool _focusStrip;
     private bool _guardFromStrip;
     private bool _urlWriteQueued;
+    private string? _writtenSection;
     private bool _rewriteCurrentSection;
     private bool _scrollStrip;
     private bool _sectionsStable;
@@ -1167,7 +1168,8 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
             return;
         }
 
-        if (!string.Equals(ReadSectionQuery(), _activeId, StringComparison.Ordinal))
+        var current = _writtenSection ?? ReadSectionQuery();
+        if (!string.Equals(current, _activeId, StringComparison.Ordinal))
         {
             _urlWriteQueued = true;
         }
@@ -1180,25 +1182,26 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
             return;
         }
 
-        if (!rewriteCurrent && string.Equals(ReadSectionQuery(), sectionId, StringComparison.Ordinal))
+        var current = _writtenSection ?? ReadSectionQuery();
+        if (!rewriteCurrent && string.Equals(current, sectionId, StringComparison.Ordinal))
         {
             return;
         }
 
-        _suppressLeaveGuard = true;
+        _writtenSection = sectionId;
+        _ = ReplaceSectionQueryAsync(sectionId);
+    }
+
+    private async Task ReplaceSectionQueryAsync(string sectionId)
+    {
         try
         {
-            Navigation.NavigateTo(Navigation.GetUriWithQueryParameter(QueryParameter, sectionId), new NavigationOptions
-            {
-                ReplaceHistoryEntry = true
-            });
+            // Patch the live address bar. Rebuilding from Navigation.Uri drops a tab
+            // query that was written with replaceState and never went through the router.
+            await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.replaceQuery", QueryParameter, sectionId);
         }
-        catch (NavigationException)
+        catch (Exception ex) when (ex is JSException or InvalidOperationException)
         {
-        }
-        finally
-        {
-            _suppressLeaveGuard = false;
         }
     }
 

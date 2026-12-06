@@ -1090,6 +1090,13 @@ window.SufiBlazor = window.SufiBlazor || {};
       return [top, start];
     },
 
+    replaceQuery: function (name, value) {
+      if (!name) return;
+      var url = new URL(window.location.href);
+      url.searchParams.set(name, value == null ? "" : String(value));
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    },
+
     focusFirstInvalid: function (root) {
       var scope = root && root.querySelector ? root : document;
       var panel = scope.querySelector(".sb-settings-section--active") || scope;
