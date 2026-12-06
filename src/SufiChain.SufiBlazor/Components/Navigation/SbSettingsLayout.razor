@@ -21,6 +21,14 @@
                     </li>
                 }
             </ul>
+            <button type="button"
+                    class="sb-settings-rail__toggle"
+                    title="@RailToggleLabel"
+                    aria-label="@RailToggleLabel"
+                    @onclick="ToggleRailLabelsAsync">
+                <SbIcon Name="layout-sidebar-left" Size="SbSize.Sm" Mirror="@_isRtl" />
+                <span class="sb-settings-rail__toggle-label">@RailToggleLabel</span>
+            </button>
         </nav>
     }
 

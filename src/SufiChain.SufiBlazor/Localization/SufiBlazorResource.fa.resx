@@ -226,4 +226,6 @@
   <data name="Settings:SaveFailed" xml:space="preserve"><value>ذخیرهٔ تنظیمات انجام نشد.</value></data>
   <data name="Settings:EmptyTitle" xml:space="preserve"><value>تنظیماتی در دسترس نیست</value></data>
   <data name="Settings:SectionPicker" xml:space="preserve"><value>بخش</value></data>
+  <data name="Settings:IconsOnly" xml:space="preserve"><value>فقط آیکون</value></data>
+  <data name="Settings:ShowLabels" xml:space="preserve"><value>نمایش عنوان‌ها</value></data>
 </root>

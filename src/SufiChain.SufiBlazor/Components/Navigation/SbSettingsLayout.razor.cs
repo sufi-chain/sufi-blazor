@@ -10,7 +10,7 @@ using SufiChain.SufiBlazor.Components.Overlays;
 namespace SufiChain.SufiBlazor.Components.Navigation;
 
 /// <summary>
-/// Settings page shell: a wide icon-and-label rail, a compact strip or picker, and a per-section save bar.
+/// Settings page shell: an icon rail that can show labels, a compact strip or picker, and a per-section save bar.
 /// </summary>
 public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
 {
@@ -61,6 +61,9 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
     private bool _userChoseSection;
     private string? _trackedActiveSection;
     private bool _trackedActiveSectionSet;
+    private bool _railLabelsVisible = true;
+    private bool _railPreferenceRestored;
+    private const string RailLabelsStorageKey = "sufi-settings-rail-labels";
 
     /// <summary>
     /// Section children. They register in document order.
@@ -185,12 +188,60 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
                 classes.Add("sb-settings-layout--picker");
             }
 
+            if (!_railLabelsVisible)
+            {
+                classes.Add("sb-settings-layout--rail-icons");
+            }
+
             if (!string.IsNullOrWhiteSpace(Class))
             {
                 classes.Add(Class);
             }
 
             return string.Join(' ', classes);
+        }
+    }
+
+    private string RailToggleLabel => _railLabelsVisible
+        ? L["Settings:IconsOnly"]
+        : L["Settings:ShowLabels"];
+
+    private async Task ToggleRailLabelsAsync()
+    {
+        _railLabelsVisible = !_railLabelsVisible;
+        await PersistRailLabelsAsync();
+    }
+
+    private async Task RestoreRailLabelsAsync()
+    {
+        if (_railPreferenceRestored)
+        {
+            return;
+        }
+
+        _railPreferenceRestored = true;
+        try
+        {
+            var stored = await JS.InvokeAsync<string?>("localStorage.getItem", RailLabelsStorageKey);
+            if (string.Equals(stored, "icons", StringComparison.Ordinal) && _railLabelsVisible)
+            {
+                _railLabelsVisible = false;
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
+        {
+        }
+    }
+
+    private async Task PersistRailLabelsAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("localStorage.setItem", RailLabelsStorageKey, _railLabelsVisible ? "labels" : "icons");
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
+        {
         }
     }
 
@@ -281,6 +332,7 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
             ReconcileActive();
             renderAgain = !string.Equals(previousActive, _activeId, StringComparison.Ordinal);
             await StartJsAsync();
+            await RestoreRailLabelsAsync();
             RegisterLocationHandler();
         }
 

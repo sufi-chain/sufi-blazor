@@ -62,6 +62,27 @@ public class SbSettingsLayoutTests : BunitContext
     }
 
     [Fact]
+    public void RailToggle_SwitchesBetweenLabelsAndIcons()
+    {
+        var cut = RenderLayout(null, builder =>
+        {
+            Section(builder, 0, "general", "General", "settings");
+            Section(builder, 20, "languages", "Languages", "file-text");
+        });
+
+        var layout = cut.Find(".sb-settings-layout");
+        Assert.DoesNotContain("sb-settings-layout--rail-icons", layout.ClassList);
+        Assert.Equal("Settings:IconsOnly", cut.Find(".sb-settings-rail__toggle").GetAttribute("aria-label"));
+
+        cut.Find(".sb-settings-rail__toggle").Click();
+
+        Assert.Contains("sb-settings-layout--rail-icons", cut.Find(".sb-settings-layout").ClassList);
+        Assert.Equal("Settings:ShowLabels", cut.Find(".sb-settings-rail__toggle").GetAttribute("aria-label"));
+        Assert.Equal("General", cut.Find(".sb-settings-rail [data-section-id='general']").GetAttribute("title"));
+        Assert.Equal("general", cut.Find(".sb-settings-rail [aria-current='page']").GetAttribute("data-section-id"));
+    }
+
+    [Fact]
     public async Task ConfirmLeave_OpensTheGuardWhenDirtyAndStayingKeepsTheEdits()
     {
         var cut = RenderLayout(null, builder =>
