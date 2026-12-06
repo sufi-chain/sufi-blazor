@@ -14,8 +14,10 @@
          aria-labelledby="@LabelledBy"
          aria-disabled="@(Disabled ? "true" : null)"
          @attributes="AdditionalAttributes">
-        <CascadingValue Value="this" IsFixed="true">
-            @ChildContent
+        <CascadingValue Value="this" IsFixed="false" Name="SbToggleGroup">
+            <CascadingValue Value="SelectionVersion" IsFixed="false" Name="SbToggleSelection">
+                @ChildContent
+            </CascadingValue>
         </CascadingValue>
     </div>
 </div>

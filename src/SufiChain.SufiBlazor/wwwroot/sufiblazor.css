@@ -2948,6 +2948,54 @@ html.sufi-theme-dark .sb-theme-root .sb-alert__dismiss:hover,
     width: 100%;
 }
 
+.sb-toggle-group--wrap {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: var(--sb-space-2);
+    background: transparent;
+}
+
+.sb-toggle-group--wrap.sb-toggle-group--outlined {
+    border: 0;
+}
+
+.sb-toggle-group--wrap .sb-toggle-item {
+    flex: 0 1 auto;
+    border: 1px solid var(--sb-color-border);
+    border-radius: var(--sb-radius-md);
+}
+
+.sb-toggle-group--wrap.sb-toggle-group--delimiters.sb-toggle-group--horizontal .sb-toggle-item + .sb-toggle-item {
+    border-inline-start: 1px solid var(--sb-color-border);
+}
+
+.sb-toggle-group--track {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    overflow: visible;
+    border: 1px solid var(--sb-color-border);
+    border-radius: var(--sb-radius-md, 0.75rem);
+    background: var(--sb-color-surface-muted, var(--sb-color-surface));
+}
+
+.sb-toggle-group--track .sb-toggle-item {
+    border: 0;
+    border-radius: var(--sb-radius-sm, 0.5rem);
+    background: transparent;
+    color: var(--sb-color-text);
+}
+
+.sb-toggle-group--track.sb-toggle-group--delimiters.sb-toggle-group--horizontal .sb-toggle-item + .sb-toggle-item,
+.sb-toggle-group--track.sb-toggle-group--delimiters.sb-toggle-group--vertical .sb-toggle-item + .sb-toggle-item {
+    border: 0;
+}
+
+.sb-toggle-group--track .sb-toggle-item--selected {
+    background: var(--sb-color-primary);
+    color: var(--sb-color-on-primary);
+}
+
 .sb-toggle-group--disabled {
     opacity: 0.55;
 }
@@ -3085,6 +3133,17 @@ html.sufi-theme-dark .sb-theme-root .sb-alert__dismiss:hover,
 .sb-toggle-item--selected.sb-toggle-selected-gradient {
     background: linear-gradient(135deg, var(--sb-color-primary), var(--sb-color-secondary));
     color: var(--sb-color-on-primary);
+}
+
+.sb-toggle-group--track.sb-toggle-group--primary .sb-toggle-item--selected,
+.sb-toggle-group--track .sb-toggle-item--selected {
+    background: var(--sb-color-primary);
+    color: var(--sb-color-on-primary);
+}
+
+.sb-toggle-group--track .sb-toggle-item:hover:not(:disabled):not(.sb-toggle-item--selected) {
+    background: transparent;
+    color: var(--sb-color-text);
 }
 
 .sb-toggle-item--selected.sb-toggle-selected-striped {
@@ -3347,6 +3406,28 @@ html.sufi-theme-dark .sb-theme-root .sb-alert__dismiss:hover,
     gap: var(--sb-space-3);
     padding: var(--sb-space-4) var(--sb-space-6);
     border-top: 1px solid var(--sb-color-border);
+    position: relative;
+    z-index: 1;
+}
+
+/*
+  Open menus live inside the dialog body. The body scrolls (overflow-y: auto !important)
+  and the footer is painted after it, so every select, menu, date picker, and popover
+  is clipped on the footer. While one is open, let that menu paint over the footer.
+  Closed dialogs keep the scroll.
+*/
+.sb-dialog:has(.sb-select-dropdown, .sb-autocomplete__dropdown, .sb-datepicker__dropdown, .sb-daterangepicker__dropdown, .sb-timepicker__dropdown, .sb-menu, .sb-popover, .sb-add-button__menu) {
+    overflow: visible;
+}
+
+.sb-dialog:has(.sb-select-dropdown, .sb-autocomplete__dropdown, .sb-datepicker__dropdown, .sb-daterangepicker__dropdown, .sb-timepicker__dropdown, .sb-menu, .sb-popover, .sb-add-button__menu) .sb-dialog__container,
+.sb-dialog:has(.sb-select-dropdown, .sb-autocomplete__dropdown, .sb-datepicker__dropdown, .sb-daterangepicker__dropdown, .sb-timepicker__dropdown, .sb-menu, .sb-popover, .sb-add-button__menu) .sb-dialog__body {
+    overflow: visible !important;
+}
+
+.sb-dialog:has(.sb-select-dropdown, .sb-autocomplete__dropdown, .sb-datepicker__dropdown, .sb-daterangepicker__dropdown, .sb-timepicker__dropdown, .sb-menu, .sb-popover, .sb-add-button__menu) .sb-dialog__body {
+    position: relative;
+    z-index: 2;
 }
 
 /* Allow dropdowns (e.g. SbSelect, SbAutocomplete) inside modal to overflow without clipping. */
@@ -3359,7 +3440,9 @@ html.sufi-theme-dark .sb-theme-root .sb-alert__dismiss:hover,
 }
 
 .sb-dialog--allow-dropdown-overflow .sb-dialog__body {
-    overflow: visible;
+    overflow: visible !important;
+    position: relative;
+    z-index: 2;
 }
 
 /* SbDrawer - Side panel using native dialog */
@@ -10832,7 +10915,7 @@ body.sb-resizing {
 }
 
 .sb-settings-layout {
-    --sb-settings-rail-width: 15rem;
+    --sb-settings-rail-width: 19rem;
     --sb-settings-rail-indicator-width: 3px;
     position: relative;
     display: grid;
@@ -11076,6 +11159,78 @@ body.sb-resizing {
 .sb-settings-savebar__error,
 .sb-settings-section {
     padding: 1rem;
+}
+
+.sb-settings-section .sb-text-field-wrapper,
+.sb-settings-section .sb-number-field,
+.sb-settings-section .sb-select-anchor,
+.sb-settings-section .sb-form-field,
+.sb-settings-section .sb-tag-input,
+.sb-settings-section .sb-switch,
+.sb-settings-section .sb-checkbox {
+    inline-size: 100%;
+    max-inline-size: 40rem;
+}
+
+.sb-settings-section .sb-card,
+.sb-settings-section .sb-alert {
+    max-inline-size: 52rem;
+}
+
+.sb-settings-section .sb-number-field__spinners {
+    display: none;
+}
+
+.sb-settings-section .sb-toggle-group--track {
+    max-inline-size: 100%;
+}
+
+.sb-settings-switch {
+    margin-block-end: 1rem;
+    max-inline-size: 100%;
+}
+
+.sb-settings-fields {
+    display: grid;
+    gap: 1rem;
+    max-inline-size: 40rem;
+    min-inline-size: 0;
+}
+
+.sb-settings-fields > .sb-text-field-wrapper,
+.sb-settings-fields > .sb-number-field,
+.sb-settings-fields > .sb-select-anchor,
+.sb-settings-fields > .sb-form-field,
+.sb-settings-fields > .sb-settings-fields__full {
+    max-inline-size: none;
+}
+
+.sb-settings-fields__full {
+    grid-column: 1 / -1;
+}
+
+.sb-settings-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    max-inline-size: 40rem;
+}
+
+.sb-settings-choice > .sb-text {
+    margin: 0;
+    padding-inline-start: 1.75rem;
+}
+
+@media (min-width: 768px) {
+    .sb-settings-fields--pair {
+        grid-template-columns: minmax(0, 1fr) minmax(8rem, 11rem);
+    }
+
+    .sb-settings-fields--halves {
+        max-inline-size: 52rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 .sb-settings-section__disabled {

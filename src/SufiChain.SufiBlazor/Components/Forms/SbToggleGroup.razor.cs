@@ -12,6 +12,11 @@ public partial class SbToggleGroup<TValue>
     private readonly string _labelId = $"sb-toggle-label-{Guid.NewGuid():N}";
 
     /// <summary>
+    /// Changes on every selection so each item redraws and the previous choice clears.
+    /// </summary>
+    internal int SelectionVersion { get; private set; }
+
+    /// <summary>
     /// Selected value for <see cref="SbToggleSelectionMode.SingleSelection"/>
     /// and <see cref="SbToggleSelectionMode.ToggleSelection"/>.
     /// </summary>
@@ -109,6 +114,12 @@ public partial class SbToggleGroup<TValue>
     public bool FullWidth { get; set; }
 
     /// <summary>
+    /// Lets items wrap onto another row instead of squeezing into one line.
+    /// </summary>
+    [Parameter]
+    public bool Wrap { get; set; }
+
+    /// <summary>
     /// Visible label above the group. Also used as the accessible name when <see cref="AriaLabel"/> is empty.
     /// </summary>
     [Parameter]
@@ -198,14 +209,18 @@ public partial class SbToggleGroup<TValue>
             }
 
             Values = next;
+            SelectionVersion++;
             await ValuesChanged.InvokeAsync(next);
+            await InvokeAsync(StateHasChanged);
             return;
         }
 
         if (SelectionMode == SbToggleSelectionMode.ToggleSelection && ValuesEqual(Value, value))
         {
             Value = default;
+            SelectionVersion++;
             await ValueChanged.InvokeAsync(default);
+            await InvokeAsync(StateHasChanged);
             return;
         }
 
@@ -215,7 +230,9 @@ public partial class SbToggleGroup<TValue>
         }
 
         Value = value;
+        SelectionVersion++;
         await ValueChanged.InvokeAsync(value);
+        await InvokeAsync(StateHasChanged);
     }
 
     private string? AccessibleName => string.IsNullOrEmpty(Label) ? AriaLabel : null;
@@ -261,6 +278,11 @@ public partial class SbToggleGroup<TValue>
             if (FullWidth)
             {
                 classes.Add("sb-toggle-group--full");
+            }
+
+            if (Wrap)
+            {
+                classes.Add("sb-toggle-group--wrap");
             }
 
             if (Disabled)

@@ -209,6 +209,14 @@ public class SbToggleGroupTests : BunitContext
         Assert.Contains("sb-toggle-group--full", group.ClassList);
     }
 
+    [Fact]
+    public void WrapAddsWrapClass()
+    {
+        var cut = RenderGroup(p => p.Add(x => x.Wrap, true));
+
+        Assert.Contains("sb-toggle-group--wrap", cut.Find(".sb-toggle-group").ClassList);
+    }
+
     private static void Items(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder builder)
     {
         builder.OpenComponent<SbToggleItem<string>>(0);

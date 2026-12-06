@@ -12,8 +12,14 @@ public partial class SbToggleItem<TValue>
     /// <summary>
     /// The group that owns this item.
     /// </summary>
-    [CascadingParameter]
+    [CascadingParameter(Name = "SbToggleGroup")]
     public SbToggleGroup<TValue>? Parent { get; set; }
+
+    /// <summary>
+    /// Receives each selection change so this item redraws when another item is chosen.
+    /// </summary>
+    [CascadingParameter(Name = "SbToggleSelection")]
+    public int SelectionVersion { get; set; }
 
     /// <summary>
     /// Value selected when this item is pressed.
@@ -96,6 +102,8 @@ public partial class SbToggleItem<TValue>
         get
         {
             var classes = new List<string> { "sb-toggle-item" };
+            // SelectionVersion changes on every choice so a previously selected item renders again.
+            _ = SelectionVersion;
             if (IsSelected)
             {
                 classes.Add("sb-toggle-item--selected");
