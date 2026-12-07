@@ -18,6 +18,12 @@
     public SbDragSession? DragSession { get; set; }
 
     /// <summary>
+    /// Zone identity stored with <see cref="Index"/>.
+    /// </summary>
+    [Parameter]
+    public object? Scope { get; set; }
+
+    /// <summary>
     /// Insertion index while the pointer is over this marker.
     /// </summary>
     [Parameter]
@@ -43,7 +49,7 @@
         }
 
         _active = true;
-        DragSession.SetDropIndex(Index);
+        DragSession.SetDrop(Index, Scope);
     }
 
     private void OnDragLeave(DragEventArgs _)

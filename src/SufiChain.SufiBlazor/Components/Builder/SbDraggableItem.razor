@@ -44,6 +44,12 @@
     public string? ItemType { get; set; }
 
     /// <summary>
+    /// Zone identity stored with the insertion index so only that zone shows the gap.
+    /// </summary>
+    [Parameter]
+    public object? Scope { get; set; }
+
+    /// <summary>
     /// Insertion index reported while the pointer is over this item.
     /// <c>0</c> means the drop would insert before the first item.
     /// </summary>
@@ -139,7 +145,7 @@
             return;
         }
 
-        DragSession.SetDropIndex(index);
+        DragSession.SetDrop(index, Scope);
     }
 
     private async Task OnDragEnd(DragEventArgs e)

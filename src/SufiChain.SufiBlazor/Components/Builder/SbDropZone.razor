@@ -91,6 +91,12 @@
     public EventCallback OnDragExit { get; set; }
 
     /// <summary>
+    /// Zone identity stored with <see cref="DropIndex"/>.
+    /// </summary>
+    [Parameter]
+    public object? Scope { get; set; }
+
+    /// <summary>
     /// Insertion index used while the pointer is over this zone and not over an indexed child.
     /// Children that set <see cref="SbDragSession.DropIndex"/> stop propagation so they win.
     /// </summary>
@@ -125,7 +131,7 @@
             return;
         }
 
-        DragSession?.SetDropIndex(DropIndex);
+        DragSession?.SetDrop(DropIndex, Scope);
 
         if (!_isDragOver)
         {

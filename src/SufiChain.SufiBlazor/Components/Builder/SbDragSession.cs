@@ -28,6 +28,11 @@ public sealed class SbDragSession
     public int? DropIndex { get; private set; }
 
     /// <summary>
+    /// Zone that reported <see cref="DropIndex"/>. Null when the reporter did not name a zone.
+    /// </summary>
+    public object? DropScope { get; private set; }
+
+    /// <summary>
     /// Raised when drag begins or ends so drop affordances can refresh.
     /// </summary>
     public event Action? Changed;
@@ -41,20 +46,27 @@ public sealed class SbDragSession
         Data = data;
         ItemType = itemType;
         DropIndex = null;
+        DropScope = null;
         Changed?.Invoke();
     }
 
     /// <summary>
     /// Records where the current drag would be inserted. An index of <c>0</c> means before the first item.
     /// </summary>
-    public void SetDropIndex(int? index)
+    public void SetDropIndex(int? index) => SetDrop(index, scope: null);
+
+    /// <summary>
+    /// Records the insertion index and which zone is under the pointer.
+    /// </summary>
+    public void SetDrop(int? index, object? scope)
     {
-        if (DropIndex == index)
+        if (DropIndex == index && Equals(DropScope, scope))
         {
             return;
         }
 
         DropIndex = index;
+        DropScope = scope;
         Changed?.Invoke();
     }
 
@@ -72,6 +84,7 @@ public sealed class SbDragSession
         Data = null;
         ItemType = null;
         DropIndex = null;
+        DropScope = null;
         Changed?.Invoke();
     }
 
