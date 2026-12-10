@@ -226,4 +226,6 @@
   <data name="Settings:SaveFailed" xml:space="preserve"><value>No se pudo guardar la configuración.</value></data>
   <data name="Settings:EmptyTitle" xml:space="preserve"><value>No hay configuración disponible</value></data>
   <data name="Settings:SectionPicker" xml:space="preserve"><value>Sección</value></data>
+  <data name="Settings:IconsOnly" xml:space="preserve"><value>Solo iconos</value></data>
+  <data name="Settings:ShowLabels" xml:space="preserve"><value>Mostrar etiquetas</value></data>
 </root>
