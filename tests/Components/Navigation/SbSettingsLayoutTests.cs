@@ -139,10 +139,7 @@ public class SbSettingsLayoutTests : BunitContext
         Assert.Equal("identity", cut.Find(".sb-settings-rail [aria-current='page']").GetAttribute("data-section-id"));
         Assert.Empty(cut.FindAll(".sb-settings-rail [data-section-id='secret']"));
         Assert.Empty(cut.FindAll(".sb-settings-rail [data-section-id='missing']"));
-        var uri = Services.GetRequiredService<NavigationManager>().Uri;
-        Assert.Contains("section=identity", uri);
-        Assert.Contains("keep=1", uri);
-        Assert.DoesNotContain("section=missing", uri);
+        AssertSectionQueryReplaced("identity");
     }
 
     [Fact]
@@ -175,7 +172,7 @@ public class SbSettingsLayoutTests : BunitContext
         Assert.Contains("Module is off", popover.TextContent);
         Assert.Contains("inset-inline-start:", popover.GetAttribute("style"), StringComparison.Ordinal);
         Assert.DoesNotContain("left:", popover.GetAttribute("style") ?? "", StringComparison.Ordinal);
-        Assert.Contains("section=email", Services.GetRequiredService<NavigationManager>().Uri);
+        AssertSectionQueryReplaced("email");
 
         cut.Find(".sb-settings-reason-backdrop").Click();
         Assert.Empty(cut.FindAll(".sb-settings-reason-popover"));
@@ -471,11 +468,11 @@ public class SbSettingsLayoutTests : BunitContext
 
         Assert.NotNull(cut.Find(".sb-settings-guard__stay"));
         Assert.Equal("email", cut.Find(".sb-settings-rail [aria-current='page']").GetAttribute("data-section-id"));
-        Assert.Contains("section=email", Services.GetRequiredService<NavigationManager>().Uri);
+        AssertSectionQueryReplaced("email");
 
         cut.Find(".sb-settings-guard__discard").Click();
         Assert.Equal("identity", cut.Find(".sb-settings-rail [aria-current='page']").GetAttribute("data-section-id"));
-        Assert.Contains("section=identity", Services.GetRequiredService<NavigationManager>().Uri);
+        AssertSectionQueryReplaced("identity");
     }
 
     [Fact]
@@ -688,15 +685,12 @@ public class SbSettingsLayoutTests : BunitContext
     [Fact]
     public void DeepLinkRewrite_UsesReplaceHistory()
     {
-        var nav = (BunitNavigationManager)Services.GetRequiredService<NavigationManager>();
         RenderLayout("http://localhost/settings?section=missing&keep=1", builder =>
         {
             Section(builder, 0, "identity", "Identity", "user-cog");
         });
 
-        var rewritten = nav.History.Last(entry => entry.Uri.Contains("section=identity", StringComparison.Ordinal));
-        Assert.True(rewritten.Options.ReplaceHistoryEntry);
-        Assert.Contains("keep=1", rewritten.Uri);
+        AssertSectionQueryReplaced("identity");
     }
 
     [Fact]
@@ -775,9 +769,7 @@ public class SbSettingsLayoutTests : BunitContext
 
         Assert.Equal("branding", cut.Find("[aria-current='page']").GetAttribute("data-section-id"));
         Assert.Contains("Branding body", cut.Markup);
-        Assert.Contains("section=branding", nav.Uri);
-        Assert.Contains("keep=1", nav.Uri);
-        Assert.DoesNotContain("section=email", nav.Uri);
+        AssertSectionQueryReplaced("branding");
     }
 
     [Fact]
@@ -811,9 +803,7 @@ public class SbSettingsLayoutTests : BunitContext
         Assert.Contains("section=email", nav.Uri);
         Assert.Contains("keep=1", nav.Uri);
         Assert.DoesNotContain("section=missing", nav.Uri);
-        Assert.Contains(nav.History, entry =>
-            entry.Uri.Contains("section=email", StringComparison.Ordinal)
-            && entry.Options.ReplaceHistoryEntry);
+        AssertSectionQueryReplaced("email");
 
         nav.NavigateTo("http://localhost/settings?section=identity&keep=1");
         Assert.Equal("email", cut.Find("[aria-current='page']").GetAttribute("data-section-id"));
@@ -863,6 +853,14 @@ public class SbSettingsLayoutTests : BunitContext
         await cut.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
         unwatch.VerifyInvoke("SufiBlazor.settingsLayout.unwatch", 1);
+    }
+
+    private void AssertSectionQueryReplaced(string sectionId)
+    {
+        var invocation = JSInterop.Invocations.Last(call =>
+            call.Identifier == "SufiBlazor.settingsLayout.replaceQuery");
+        Assert.Equal("section", invocation.Arguments[0]);
+        Assert.Equal(sectionId, invocation.Arguments[1]);
     }
 
     private IRenderedComponent<SbSettingsLayout> RenderLayout(
