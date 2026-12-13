@@ -1,11 +1,9 @@
 ---
-description: Consistent Git commit and push policy for every SufiLabs repository
+description: Git commit and push policy for this repository
 alwaysApply: true
 ---
 
 # Git commit and push
-
-Canonical product text: `../../documents/developer-wiki/Agent Operating Rules.md` (Git Commit and Push). Apply this in every repository: `sufi-chain`, `sufi-chain-servers`, `sufi-platform`, `sufi-blazor`, and `sufi-theme`.
 
 ## Commit
 
