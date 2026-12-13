@@ -25,7 +25,7 @@ SufiBlazor provides:
 
 ## Solution
 
-Open `SufiBlazor.slnx` from the repository root to work on the component library, demo projects, and tests together.
+Open `SufiChain.SufiBlazor.slnx` from the repository root to work on the component library, demo projects, and tests together.
 
 The solution contains:
 
