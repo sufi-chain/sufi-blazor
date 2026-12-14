@@ -1022,6 +1022,13 @@
     public bool ShowFilterRow { get; set; }
 
     /// <summary>
+    /// Localizer for enum filter labels. Keys are <c>{EnumType}:{Member}</c>, the same keys the cells use.
+    /// The stored filter value stays the enum name.
+    /// </summary>
+    [Parameter]
+    public IStringLocalizer? OptionLocalizer { get; set; }
+
+    /// <summary>
     /// Whether to show a column chooser (show/hide columns). Action columns stay locked visible.
     /// </summary>
     [Parameter]
@@ -2590,11 +2597,30 @@
         if (fieldType.IsEnum)
         {
             return Enum.GetNames(fieldType)
-                .Select(name => new SbFilterOption(name, name))
+                .Select(name => new SbFilterOption(name, LocalizeEnumOption(fieldType, name)))
                 .ToList();
         }
 
         return Array.Empty<SbFilterOption>();
+    }
+
+    private string LocalizeEnumOption(Type fieldType, string name)
+    {
+        if (OptionLocalizer == null)
+        {
+            return name;
+        }
+
+        var key = $"{fieldType.Name}:{name}";
+        var localized = OptionLocalizer[key];
+        if (localized.ResourceNotFound
+            || string.IsNullOrWhiteSpace(localized.Value)
+            || string.Equals(localized.Value, key, StringComparison.Ordinal))
+        {
+            return name;
+        }
+
+        return localized.Value;
     }
 
     private string GetFilterInputType(SbColumn<TItem> column)
