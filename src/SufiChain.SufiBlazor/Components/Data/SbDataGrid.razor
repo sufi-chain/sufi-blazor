@@ -1297,6 +1297,7 @@
     private int? _pendingPageIndex;
     private int? _pendingPageSize;
     private int _serverLoadVersion;
+    private CancellationTokenSource? _serverLoadCts;
     private bool _serverLoadFailed;
     private bool _contentResolved;
     
@@ -1447,6 +1448,7 @@
     public async ValueTask DisposeAsync()
     {
         _disposed = true;
+        _serverLoadCts?.Cancel();
         foreach (var field in _filterDebounce.Keys.ToList())
         {
             CancelFilterDebounce(field);
@@ -1767,15 +1769,32 @@
         // used to leave the prerendered empty grid and disconnect the Blazor circuit,
         // so New User / New Contact could not open. Keep the circuit up and show a
         // load failure instead of "No data available".
+        _serverLoadCts?.Cancel();
+        _serverLoadCts?.Dispose();
+        _serverLoadCts = new CancellationTokenSource();
+        var loadToken = _serverLoadCts.Token;
         var version = ++_serverLoadVersion;
         _serverBusy = true;
         _serverLoadFailed = false;
+        if (_contentResolved)
+        {
+            // A search that is still running must not stay on screen under the loading overlay.
+            _displayItems = new List<TItem>();
+            _virtualizedItems = new();
+            await InvokeAsync(StateHasChanged);
+            if (_disposed || version != _serverLoadVersion)
+            {
+                return;
+            }
+        }
+
         TrackBusyChrome();
         var request = new SbDataRequest
         {
             PageIndex = _pageIndex,
             PageSize = _pageSize > 0 ? _pageSize : PageSize,
             Sorts = _currentSort != null ? new[] { _currentSort } : Array.Empty<SbSort>(),
+            CancellationToken = loadToken,
             Filters = _activeFilters.Values.ToArray(),
             IncludeTotalCount = true
         };
@@ -2955,7 +2974,13 @@
         if (TotalCount == 0) return "No items";
         var pageSize = _pageSize > 0 ? _pageSize : PageSize;
         var start = _pageIndex * pageSize + 1;
-        var end = Math.Min((_pageIndex + 1) * pageSize, TotalCount);
+        var end = Math.Min((_pageIndex + 1) * pageSize, (int)Math.Min(TotalCount, int.MaxValue));
+        if (start > end)
+        {
+            start = 1;
+            end = Math.Min(pageSize, (int)Math.Min(TotalCount, int.MaxValue));
+        }
+
         return $"{start}-{end} of {TotalCount}";
     }
     

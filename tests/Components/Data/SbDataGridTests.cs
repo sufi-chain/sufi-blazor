@@ -180,6 +180,55 @@ public class SbDataGridTests : BunitContext
     }
 
     [Fact]
+    public async Task A_new_server_load_clears_the_previous_rows_and_cancels_the_older_request()
+    {
+        var phase = 0;
+        var slowStarted = false;
+        var slow = new TaskCompletionSource<SbDataResponse<TestItem>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        CancellationToken slowToken = default;
+        var cut = Render<SbDataGrid<TestItem>>(p => p
+            .Add(x => x.ItemsProvider, (Func<SbDataRequest, Task<SbDataResponse<TestItem>>>)(request =>
+            {
+                if (phase == 0)
+                {
+                    return Task.FromResult(new SbDataResponse<TestItem>(
+                        new List<TestItem> { new() { Id = 1, Name = "Stale", Value = 1 } },
+                        1));
+                }
+
+                if (phase == 1)
+                {
+                    slowToken = request.CancellationToken;
+                    slowStarted = true;
+                    return slow.Task;
+                }
+
+                return Task.FromResult(new SbDataResponse<TestItem>(
+                    new List<TestItem> { new() { Id = 2, Name = "Fresh", Value = 2 } },
+                    1));
+            }))
+            .Add(x => x.KeySelector, (Func<TestItem, string>)(item => item.Id.ToString()))
+            .Add(x => x.ShowPagination, false)
+            .AddChildContent(ColumnsTemplate));
+
+        cut.WaitForState(() => cut.Markup.Contains("Stale"));
+        phase = 1;
+        var pending = cut.InvokeAsync(() => cut.Instance.RefreshDataAsync());
+        cut.WaitForState(() => slowStarted && !cut.Markup.Contains("Stale"));
+
+        phase = 2;
+        await cut.InvokeAsync(() => cut.Instance.RefreshDataAsync());
+        Assert.True(slowToken.IsCancellationRequested);
+        slow.TrySetResult(new SbDataResponse<TestItem>(
+            new List<TestItem> { new() { Id = 3, Name = "Late", Value = 3 } },
+            1));
+        await pending;
+        Assert.Contains("Fresh", cut.Markup);
+        Assert.DoesNotContain("Stale", cut.Markup);
+        Assert.DoesNotContain("Late", cut.Markup);
+    }
+
+    [Fact]
     public void ServerProviderExceptionStaysOnTheGridInsteadOfFailingRender()
     {
         // A thrown ItemsProvider used to escape OnAfterRenderAsync and drop the circuit.
