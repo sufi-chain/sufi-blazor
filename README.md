@@ -9,9 +9,17 @@
 [![GitHub issues](https://img.shields.io/github/issues/sufi-chain/sufi-blazor)](https://github.com/sufi-chain/sufi-blazor/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/sufi-chain/sufi-blazor)](https://github.com/sufi-chain/sufi-blazor/commits)
 
-SufiBlazor is an independent Blazor UI component library and design system for ASP.NET Core 10+ applications. It can be used inside Sufi Platform, but it is not tied to Sufi Platform, ABP, SufiTheme, or any other third-party application framework. Any Blazor project that targets modern ASP.NET Core can use it as its primary UI layer.
+SufiBlazor `0.1.0-beta.14.0.0` is an independent Blazor UI component library and design system for ASP.NET Core 10+ applications. It can be used inside Sufi Platform, and it can also be used without Sufi Platform, ABP, or SufiTheme. Any Blazor project that targets modern ASP.NET Core can use it as its primary UI layer.
 
 For Sufi Platform, SufiBlazor is the default component system used by generated hosts and first-party modules. Outside Sufi Platform, it can still be adopted on its own as a self-contained component library for forms, data display, overlays, navigation, theming, RTL support, and application-level UI composition.
+
+## Install
+
+```bash
+dotnet add package SufiChain.SufiBlazor --version 0.1.0-beta.14.0.0
+```
+
+Package id: `SufiChain.SufiBlazor`. License: MIT. Full host setup is in [docs/installation.md](docs/installation.md).
 
 ## What SufiBlazor is
 
@@ -53,11 +61,11 @@ In other words, SufiBlazor is a standalone product that Sufi Platform consumes, 
 
 ## Relationship to Sufi Platform
 
-Inside Sufi Platform:
+Inside Sufi Platform `0.1.0-beta.14.0.0`:
 
-- `SufiBlazor` provides the base UI component system
-- `SufiTheme` provides the host shell, layout, and branded navigation frame
-- `Sufi Platform` provides the broader platform abstractions and host integration patterns
+- `SufiBlazor` provides the base UI component system. This repository stays MIT and independent
+- `SufiTheme` provides the host shell, layout, and branded navigation frame. Its source is in the Sufi Platform repository under `framework/SufiChain.SufiTheme*`, licensed AGPL-3.0-only, and versioned with `SufiVersion`
+- Sufi Platform provides the broader platform abstractions, modules, and host integration patterns
 
 That relationship is important, but it should not hide the fact that SufiBlazor can also be used on its own in any Blazor project targeting ASP.NET Core 10+.
 

@@ -29,10 +29,10 @@ In other words, SufiBlazor is a standalone product that Sufi Platform consumes, 
 
 ## Relationship to Sufi Platform
 
-Inside Sufi Platform:
+Inside Sufi Platform `0.1.0-beta.14.0.0`:
 
-- `SufiBlazor` provides the base UI component system
-- `SufiTheme` provides the host shell, layout, and branded navigation frame
+- `SufiBlazor` provides the base UI component system. This repository stays MIT and independent
+- `SufiTheme` provides the host shell. Its source is in the Sufi Platform repository under `framework/SufiChain.SufiTheme*`, licensed AGPL-3.0-only
 - **Sufi Platform** provides the broader platform abstractions and host integration patterns
 
 That relationship is important, but it should not hide the fact that SufiBlazor can also be used on its own in any Blazor project targeting ASP.NET Core 10+.
