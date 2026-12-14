@@ -753,7 +753,7 @@ public class SbSettingsLayoutTests : BunitContext
     }
 
     [Fact]
-    public void PendingChoice_UserSelectionSurvivesALaterDeepLinkResolution()
+    public async Task PendingChoice_UserSelectionSurvivesALaterDeepLinkResolution()
     {
         var nav = Services.GetRequiredService<NavigationManager>();
         nav.NavigateTo("http://localhost/settings?section=email&keep=1");
@@ -762,7 +762,9 @@ public class SbSettingsLayoutTests : BunitContext
         Assert.Empty(cut.FindAll("[aria-current='page']"));
         Assert.Contains("section=email", nav.Uri);
 
-        cut.Find(".sb-settings-rail [data-section-id='branding']").Click();
+        // Click() drops the render task. Under CI load the assertion then runs
+        // before the rail has applied aria-current.
+        await cut.Find(".sb-settings-rail [data-section-id='branding']").ClickAsync();
         Assert.Equal("branding", cut.Find("[aria-current='page']").GetAttribute("data-section-id"));
 
         cut.Render(parameters => parameters.Add(component => component.EmailPending, false));
