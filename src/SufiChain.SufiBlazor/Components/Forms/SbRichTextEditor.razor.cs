@@ -45,6 +45,7 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
     private bool _editorReleased;
     private string? _requestedContent;
     private bool _initializing;
+    private bool? _appliedEditable;
 
     [Parameter] public string? Value { get; set; }
     [Parameter] public EventCallback<string?> ValueChanged { get; set; }
@@ -92,6 +93,12 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
     [Parameter] public string SlashMenuAriaLabel { get; set; } = "Insert block";
     [Parameter] public string? AiHooshvareKey { get; set; }
 
+    /// <summary>
+    /// How long toolbar contributors may delay the chrome. The document is initialized first,
+    /// so a slow contributor cannot leave the surface non-editable.
+    /// </summary>
+    [Parameter] public TimeSpan ToolbarTimeout { get; set; } = TimeSpan.FromSeconds(3);
+
     protected bool EffectiveRightToLeft =>
         RightToLeft ?? CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
 
@@ -134,6 +141,7 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
         try
         {
             await ApplyDirectionAsync();
+            await ApplyEditableAsync();
         }
         catch (Exception ex) when (IsEditorLifetimeException(ex))
         {
@@ -152,24 +160,12 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
             return;
         }
 
-        try
-        {
-            await LoadContributedToolbarAsync();
-        }
-        catch (Exception ex) when (IsEditorLifetimeException(ex))
-        {
-            return;
-        }
-
-        if (_disposed)
-        {
-            return;
-        }
-
         _interop = new SbRichTextEditorInterop(JSRuntime);
         _dotNetRef = DotNetObjectReference.Create(this);
         _initializing = true;
         var initialContent = _requestedContent ?? Value ?? "";
+        var initReadOnly = IsReadOnly;
+        var initDisabled = Disabled;
         try
         {
             _editorId = await _interop.InitializeAsync(
@@ -178,8 +174,8 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
                 new SbRichTextEditorInitOptions
                 {
                     Placeholder = Placeholder,
-                    ReadOnly = IsReadOnly,
-                    Disabled = Disabled,
+                    ReadOnly = initReadOnly,
+                    Disabled = initDisabled,
                     Direction = EffectiveRightToLeft ? "rtl" : "ltr",
                     Content = initialContent,
                     ContentFormat = EffectiveFormat.ToString().ToLowerInvariant(),
@@ -195,15 +191,28 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
                 return;
             }
 
-            if (!string.IsNullOrEmpty(_editorId))
+            // An empty id means the script declined to mount. Leave a textarea the author can type in.
+            if (_editorId == "")
+            {
+                _useFallback = true;
+            }
+            else if (!string.IsNullOrEmpty(_editorId))
             {
                 _lastValue = initialContent;
                 _appliedDirection = EffectiveRightToLeft ? "rtl" : "ltr";
+                _appliedEditable = !initReadOnly && !initDisabled;
                 var latest = _requestedContent ?? Value ?? "";
                 if (!string.Equals(latest, initialContent, StringComparison.Ordinal))
                 {
                     await _interop.SetContentAsync(_editorId, latest, EffectiveFormat);
                     _lastValue = latest;
+                }
+
+                var editableNow = !IsReadOnly && !Disabled;
+                if (_appliedEditable != editableNow)
+                {
+                    await _interop.SetEditableAsync(_editorId, editableNow);
+                    _appliedEditable = editableNow;
                 }
 
                 await _interop.PaintAsync(_editorId);
@@ -226,10 +235,27 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
             return;
         }
 
+        if (!_useFallback)
+        {
+            try
+            {
+                await LoadContributedToolbarAsync().WaitAsync(ToolbarTimeout);
+            }
+            catch (TimeoutException)
+            {
+            }
+            catch (Exception ex) when (IsEditorLifetimeException(ex))
+            {
+            }
+            catch (Exception)
+            {
+            }
+        }
+
         try
         {
             await InvokeAsync(StateHasChanged);
-            if (!string.IsNullOrEmpty(_editorId) && _interop != null)
+            if (!string.IsNullOrEmpty(_editorId) && _interop != null && !_useFallback)
             {
                 await _interop.PaintAsync(_editorId);
             }
@@ -237,6 +263,23 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
         catch (Exception ex) when (IsEditorLifetimeException(ex))
         {
         }
+    }
+
+    private async Task ApplyEditableAsync()
+    {
+        if (_initializing || _editorId == null || _interop == null || _useFallback)
+        {
+            return;
+        }
+
+        var editable = !IsReadOnly && !Disabled;
+        if (_appliedEditable == editable)
+        {
+            return;
+        }
+
+        await _interop.SetEditableAsync(_editorId, editable);
+        _appliedEditable = editable;
     }
 
     private async Task ApplyDirectionAsync()

@@ -10,7 +10,9 @@ namespace SufiChain.SufiBlazor.Interop;
 /// </summary>
 public sealed class SbRichTextEditorInterop : IAsyncDisposable
 {
-    public const string ModulePath = "./_content/SufiChain.SufiBlazor/_sufi/editors/rich-text/index.js";
+    // Root-absolute so a deep page such as /panel/helpdesk/kb/articles/create
+    // still loads the editor. A ./ path resolves against that page and the surface never becomes editable.
+    public const string ModulePath = "/_content/SufiChain.SufiBlazor/_sufi/editors/rich-text/index.js";
 
     private readonly IJSRuntime _jsRuntime;
     private IJSObjectReference? _module;
