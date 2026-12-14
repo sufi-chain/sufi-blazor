@@ -160,6 +160,26 @@ public class SbDataGridTests : BunitContext
     }
 
     [Fact]
+    public async Task ServerRefreshPaintsTheFilteredRowsWithoutAnotherParentRender()
+    {
+        var rows = new List<TestItem> { new() { Id = 1, Name = "Alpha", Value = 1 } };
+        var cut = Render<SbDataGrid<TestItem>>(p => p
+            .Add(x => x.ItemsProvider, _ => Task.FromResult(new SbDataResponse<TestItem>(rows.ToList(), rows.Count)))
+            .Add(x => x.KeySelector, (Func<TestItem, string>)(item => item.Id.ToString()))
+            .Add(x => x.ShowPagination, false)
+            .AddChildContent(ColumnsTemplate));
+
+        cut.WaitForState(() => cut.Markup.Contains("Alpha"));
+        rows.Clear();
+        rows.Add(new() { Id = 2, Name = "Filtered", Value = 2 });
+
+        await cut.InvokeAsync(() => cut.Instance.RefreshFromFirstPageAsync());
+
+        Assert.Contains("Filtered", cut.Markup);
+        Assert.DoesNotContain("Alpha", cut.Markup);
+    }
+
+    [Fact]
     public void ServerProviderExceptionStaysOnTheGridInsteadOfFailingRender()
     {
         // A thrown ItemsProvider used to escape OnAfterRenderAsync and drop the circuit.

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.Extensions.DependencyInjection;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
@@ -20,6 +21,23 @@ public class SbFormTests : BunitContext
             p.AddChildContent("<span>Form content</span>");
             configure?.Invoke(p);
         });
+    }
+
+    [Fact]
+    public void Validation_source_uses_the_service_when_nothing_is_cascaded()
+    {
+        var text = new StubValidationText();
+        Assert.Null(SbFormValidationSource.Resolve(null, null));
+        Assert.Same(text, SbFormValidationSource.Resolve(text, null));
+
+        var services = new ServiceCollection();
+        services.AddSingleton<ISbValidationText>(text);
+        Assert.Same(text, SbFormValidationSource.Resolve(null, services.BuildServiceProvider()));
+    }
+
+    private sealed class StubValidationText : ISbValidationText
+    {
+        public string Message(ValidationAttribute attribute, string? displayName) => displayName ?? string.Empty;
     }
 
     [Fact]

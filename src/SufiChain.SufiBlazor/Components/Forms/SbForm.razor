@@ -1,5 +1,7 @@
 @namespace SufiChain.SufiBlazor.Components.Forms
 @using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.Extensions.DependencyInjection
+@inject IServiceProvider ServiceProvider
 
 <EditForm Model="@Model" 
           OnValidSubmit="@HandleValidSubmit" 
@@ -9,13 +11,13 @@
     
     @if (EnableDataAnnotationsValidation)
     {
-        @if (ValidationText is null)
+        @if (EffectiveValidationText is null)
         {
             <DataAnnotationsValidator />
         }
         else
         {
-            <SbLocalizedValidator Text="ValidationText" />
+            <SbLocalizedValidator Text="EffectiveValidationText" />
         }
     }
     
@@ -83,6 +85,13 @@
     /// </summary>
     [CascadingParameter]
     public ISbValidationText? ValidationText { get; set; }
+
+    /// <summary>
+    /// The route cascade is missing on some interactive trees. The registered service still
+    /// localizes email and required messages, instead of "The Field:Email field is not a valid e-mail address."
+    /// </summary>
+    private ISbValidationText? EffectiveValidationText =>
+        SbFormValidationSource.Resolve(ValidationText, ServiceProvider);
     
     /// <summary>
     /// Whether to show validation summary.

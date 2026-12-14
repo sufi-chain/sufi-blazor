@@ -1477,6 +1477,19 @@
     }
     
     /// <summary>
+    /// Loads page 1 again. A search box that stays on a later page looks like it matched nothing.
+    /// </summary>
+    public async Task RefreshFromFirstPageAsync()
+    {
+        if (_pageIndex != 0)
+        {
+            SetLocalPageIndex(0);
+        }
+
+        await RefreshDataAsync();
+    }
+
+    /// <summary>
     /// Refreshes the data displayed in the grid.
     /// </summary>
     public async Task RefreshDataAsync()
@@ -1836,6 +1849,7 @@
         _contentResolved = true;
         _serverBusy = false;
         TrackBusyChrome();
+        await InvokeAsync(StateHasChanged);
     }
     
     private string GetItemKey(TItem item)
