@@ -9,7 +9,14 @@
     
     @if (EnableDataAnnotationsValidation)
     {
-        <DataAnnotationsValidator />
+        @if (ValidationText is null)
+        {
+            <DataAnnotationsValidator />
+        }
+        else
+        {
+            <SbLocalizedValidator Text="ValidationText" />
+        }
     }
     
     @if (ShowValidationSummary && _hasSubmitted && !_isValid)
@@ -70,6 +77,12 @@
     /// </summary>
     [Parameter]
     public bool EnableDataAnnotationsValidation { get; set; } = true;
+
+    /// <summary>
+    /// When the page supplies this, required and length messages use it instead of the English annotation text.
+    /// </summary>
+    [CascadingParameter]
+    public ISbValidationText? ValidationText { get; set; }
     
     /// <summary>
     /// Whether to show validation summary.
