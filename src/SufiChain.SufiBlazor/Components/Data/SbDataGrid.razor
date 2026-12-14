@@ -1022,6 +1022,13 @@
     public bool ShowFilterRow { get; set; }
 
     /// <summary>
+    /// Localizer for enum filter labels. Keys are <c>{EnumType}:{Member}</c>, the same keys the cells use.
+    /// The stored filter value stays the enum name.
+    /// </summary>
+    [Parameter]
+    public IStringLocalizer? OptionLocalizer { get; set; }
+
+    /// <summary>
     /// Whether to show a column chooser (show/hide columns). Action columns stay locked visible.
     /// </summary>
     [Parameter]
@@ -1290,6 +1297,7 @@
     private int? _pendingPageIndex;
     private int? _pendingPageSize;
     private int _serverLoadVersion;
+    private CancellationTokenSource? _serverLoadCts;
     private bool _serverLoadFailed;
     private bool _contentResolved;
     
@@ -1440,6 +1448,7 @@
     public async ValueTask DisposeAsync()
     {
         _disposed = true;
+        _serverLoadCts?.Cancel();
         foreach (var field in _filterDebounce.Keys.ToList())
         {
             CancelFilterDebounce(field);
@@ -1469,6 +1478,19 @@
         }
     }
     
+    /// <summary>
+    /// Loads page 1 again. A search box that stays on a later page looks like it matched nothing.
+    /// </summary>
+    public async Task RefreshFromFirstPageAsync()
+    {
+        if (_pageIndex != 0)
+        {
+            SetLocalPageIndex(0);
+        }
+
+        await RefreshDataAsync();
+    }
+
     /// <summary>
     /// Refreshes the data displayed in the grid.
     /// </summary>
@@ -1747,15 +1769,32 @@
         // used to leave the prerendered empty grid and disconnect the Blazor circuit,
         // so New User / New Contact could not open. Keep the circuit up and show a
         // load failure instead of "No data available".
+        _serverLoadCts?.Cancel();
+        _serverLoadCts?.Dispose();
+        _serverLoadCts = new CancellationTokenSource();
+        var loadToken = _serverLoadCts.Token;
         var version = ++_serverLoadVersion;
         _serverBusy = true;
         _serverLoadFailed = false;
+        if (_contentResolved)
+        {
+            // A search that is still running must not stay on screen under the loading overlay.
+            _displayItems = new List<TItem>();
+            _virtualizedItems = new();
+            await InvokeAsync(StateHasChanged);
+            if (_disposed || version != _serverLoadVersion)
+            {
+                return;
+            }
+        }
+
         TrackBusyChrome();
         var request = new SbDataRequest
         {
             PageIndex = _pageIndex,
             PageSize = _pageSize > 0 ? _pageSize : PageSize,
             Sorts = _currentSort != null ? new[] { _currentSort } : Array.Empty<SbSort>(),
+            CancellationToken = loadToken,
             Filters = _activeFilters.Values.ToArray(),
             IncludeTotalCount = true
         };
@@ -1829,6 +1868,7 @@
         _contentResolved = true;
         _serverBusy = false;
         TrackBusyChrome();
+        await InvokeAsync(StateHasChanged);
     }
     
     private string GetItemKey(TItem item)
@@ -2590,11 +2630,30 @@
         if (fieldType.IsEnum)
         {
             return Enum.GetNames(fieldType)
-                .Select(name => new SbFilterOption(name, name))
+                .Select(name => new SbFilterOption(name, LocalizeEnumOption(fieldType, name)))
                 .ToList();
         }
 
         return Array.Empty<SbFilterOption>();
+    }
+
+    private string LocalizeEnumOption(Type fieldType, string name)
+    {
+        if (OptionLocalizer == null)
+        {
+            return name;
+        }
+
+        var key = $"{fieldType.Name}:{name}";
+        var localized = OptionLocalizer[key];
+        if (localized.ResourceNotFound
+            || string.IsNullOrWhiteSpace(localized.Value)
+            || string.Equals(localized.Value, key, StringComparison.Ordinal))
+        {
+            return name;
+        }
+
+        return localized.Value;
     }
 
     private string GetFilterInputType(SbColumn<TItem> column)
@@ -2915,7 +2974,13 @@
         if (TotalCount == 0) return "No items";
         var pageSize = _pageSize > 0 ? _pageSize : PageSize;
         var start = _pageIndex * pageSize + 1;
-        var end = Math.Min((_pageIndex + 1) * pageSize, TotalCount);
+        var end = Math.Min((_pageIndex + 1) * pageSize, (int)Math.Min(TotalCount, int.MaxValue));
+        if (start > end)
+        {
+            start = 1;
+            end = Math.Min(pageSize, (int)Math.Min(TotalCount, int.MaxValue));
+        }
+
         return $"{start}-{end} of {TotalCount}";
     }
     

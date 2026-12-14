@@ -332,4 +332,86 @@ public class SbRichTextEditorTests : BunitContext
         // Assert
         Assert.Contains("0 chars", cut.Markup);
     }
+
+    [Fact]
+    public void Editor_script_is_loaded_from_the_site_root()
+    {
+        Assert.StartsWith("/_content/SufiChain.SufiBlazor/", SbRichTextEditorInterop.ModulePath, StringComparison.Ordinal);
+        Assert.DoesNotContain("./", SbRichTextEditorInterop.ModulePath, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Empty_init_shows_an_editable_fallback()
+    {
+        var module = JSInterop.SetupModule(SbRichTextEditorInterop.ModulePath);
+        module.Setup<string>("initEditor", _ => true).SetResult("");
+
+        var cut = RenderEditor();
+
+        cut.WaitForAssertion(() =>
+        {
+            var fallback = cut.Find(".sb-editor__fallback");
+            Assert.DoesNotContain("sb-textarea--readonly", fallback.ClassList);
+            Assert.Empty(cut.FindAll(".sb-editor__content"));
+        });
+    }
+
+    [Fact]
+    public void Clearing_read_only_marks_the_editor_editable()
+    {
+        var module = JSInterop.SetupModule(SbRichTextEditorInterop.ModulePath);
+        module.Setup<string>("initEditor", _ => true).SetResult("rte-1");
+        module.SetupVoid("setContent");
+        module.SetupVoid("paintEditor");
+        module.SetupVoid("setDirection");
+        module.SetupVoid("setEditable");
+
+        var cut = RenderEditor(parameters => parameters.Add(component => component.ReadOnly, true));
+        cut.WaitForAssertion(() =>
+            Assert.Contains(module.Invocations, invocation => invocation.Identifier == "initEditor"));
+
+        cut.Render(parameters => parameters.Add(component => component.ReadOnly, false));
+
+        cut.WaitForAssertion(() =>
+        {
+            var call = Assert.Single(module.Invocations, invocation => invocation.Identifier == "setEditable");
+            Assert.Equal(true, call.Arguments[1]);
+        });
+    }
+
+    [Fact]
+    public void A_hanging_toolbar_does_not_block_the_editor()
+    {
+        Services.AddSingleton<IEditorToolbarService>(new HangingToolbar());
+        var module = JSInterop.SetupModule(SbRichTextEditorInterop.ModulePath);
+        module.Setup<string>("initEditor", "rte-hang");
+        module.SetupVoid("paintEditor");
+        module.SetupVoid("setDirection");
+        module.SetupVoid("setContent");
+
+        var started = DateTime.UtcNow;
+        var cut = RenderEditor(parameters => parameters.Add(
+            component => component.ToolbarTimeout,
+            TimeSpan.FromSeconds(30)));
+
+        cut.WaitForAssertion(
+            () => Assert.Contains(module.Invocations, invocation => invocation.Identifier == "initEditor"),
+            TimeSpan.FromSeconds(1));
+        Assert.True(DateTime.UtcNow - started < TimeSpan.FromSeconds(1));
+    }
+
+    private sealed class HangingToolbar : IEditorToolbarService
+    {
+        public async Task<List<EditorToolbarItem>> GetToolbarItemsAsync(
+            string? editorId = null,
+            bool? includeDefaults = null,
+            string? scope = null,
+            SbEditorSurface surface = SbEditorSurface.Toolbar,
+            SbContentFormat contentFormat = SbContentFormat.Html,
+            ISbEditorDocument? document = null)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(2));
+            return [];
+        }
+    }
 }

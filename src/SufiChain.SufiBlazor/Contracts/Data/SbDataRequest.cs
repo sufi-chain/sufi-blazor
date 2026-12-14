@@ -35,6 +35,11 @@ public class SbDataRequest
     /// Whether to include the total count in the response.
     /// </summary>
     public bool IncludeTotalCount { get; set; } = true;
+
+    /// <summary>
+    /// Cancelled when a newer load replaces this one. Providers should stop and not return stale rows.
+    /// </summary>
+    public CancellationToken CancellationToken { get; set; }
     
     /// <summary>
     /// Creates a new data request with default values.

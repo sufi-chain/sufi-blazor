@@ -160,6 +160,75 @@ public class SbDataGridTests : BunitContext
     }
 
     [Fact]
+    public async Task ServerRefreshPaintsTheFilteredRowsWithoutAnotherParentRender()
+    {
+        var rows = new List<TestItem> { new() { Id = 1, Name = "Alpha", Value = 1 } };
+        var cut = Render<SbDataGrid<TestItem>>(p => p
+            .Add(x => x.ItemsProvider, _ => Task.FromResult(new SbDataResponse<TestItem>(rows.ToList(), rows.Count)))
+            .Add(x => x.KeySelector, (Func<TestItem, string>)(item => item.Id.ToString()))
+            .Add(x => x.ShowPagination, false)
+            .AddChildContent(ColumnsTemplate));
+
+        cut.WaitForState(() => cut.Markup.Contains("Alpha"));
+        rows.Clear();
+        rows.Add(new() { Id = 2, Name = "Filtered", Value = 2 });
+
+        await cut.InvokeAsync(() => cut.Instance.RefreshFromFirstPageAsync());
+
+        Assert.Contains("Filtered", cut.Markup);
+        Assert.DoesNotContain("Alpha", cut.Markup);
+    }
+
+    [Fact]
+    public async Task A_new_server_load_clears_the_previous_rows_and_cancels_the_older_request()
+    {
+        var phase = 0;
+        var slowStarted = false;
+        var slow = new TaskCompletionSource<SbDataResponse<TestItem>>(TaskCreationOptions.RunContinuationsAsynchronously);
+        CancellationToken slowToken = default;
+        var cut = Render<SbDataGrid<TestItem>>(p => p
+            .Add(x => x.ItemsProvider, (Func<SbDataRequest, Task<SbDataResponse<TestItem>>>)(request =>
+            {
+                if (phase == 0)
+                {
+                    return Task.FromResult(new SbDataResponse<TestItem>(
+                        new List<TestItem> { new() { Id = 1, Name = "Stale", Value = 1 } },
+                        1));
+                }
+
+                if (phase == 1)
+                {
+                    slowToken = request.CancellationToken;
+                    slowStarted = true;
+                    return slow.Task;
+                }
+
+                return Task.FromResult(new SbDataResponse<TestItem>(
+                    new List<TestItem> { new() { Id = 2, Name = "Fresh", Value = 2 } },
+                    1));
+            }))
+            .Add(x => x.KeySelector, (Func<TestItem, string>)(item => item.Id.ToString()))
+            .Add(x => x.ShowPagination, false)
+            .AddChildContent(ColumnsTemplate));
+
+        cut.WaitForState(() => cut.Markup.Contains("Stale"));
+        phase = 1;
+        var pending = cut.InvokeAsync(() => cut.Instance.RefreshDataAsync());
+        cut.WaitForState(() => slowStarted && !cut.Markup.Contains("Stale"));
+
+        phase = 2;
+        await cut.InvokeAsync(() => cut.Instance.RefreshDataAsync());
+        Assert.True(slowToken.IsCancellationRequested);
+        slow.TrySetResult(new SbDataResponse<TestItem>(
+            new List<TestItem> { new() { Id = 3, Name = "Late", Value = 3 } },
+            1));
+        await pending;
+        Assert.Contains("Fresh", cut.Markup);
+        Assert.DoesNotContain("Stale", cut.Markup);
+        Assert.DoesNotContain("Late", cut.Markup);
+    }
+
+    [Fact]
     public void ServerProviderExceptionStaysOnTheGridInsteadOfFailingRender()
     {
         // A thrown ItemsProvider used to escape OnAfterRenderAsync and drop the circuit.
@@ -1359,6 +1428,83 @@ public class SbDataGridTests : BunitContext
 
         Assert.NotNull(cut.Find("#sb-dg-filter-Name"));
         Assert.NotNull(cut.Find("#sb-dg-filter-Name-compact"));
+    }
+
+    [Fact]
+    public void Enum_filter_options_use_the_fa_labels()
+    {
+        var previous = CultureInfo.CurrentUICulture;
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fa-IR");
+        try
+        {
+            var cut = Render<SbDataGrid<KindItem>>(p => p
+                .Add(x => x.Items, new List<KindItem> { new() { Id = 1, Kind = SampleKind.Direct } })
+                .Add(x => x.KeySelector, (Func<KindItem, string>)(item => item.Id.ToString()))
+                .Add(x => x.ShowPagination, false)
+                .Add(x => x.ShowColumnFilters, false)
+                .Add(x => x.ShowFilterRow, true)
+                .Add(x => x.CardLayout, SbDataGridCardLayout.Never)
+                .Add(x => x.OptionLocalizer, new FaEnumLocalizer())
+                .AddChildContent(KindColumns));
+
+            var options = cut.Find("#sb-dg-filter-Kind").QuerySelectorAll("option");
+            Assert.Contains(options, option => option.GetAttribute("value") == nameof(SampleKind.Direct) && option.TextContent == "مستقیم");
+            Assert.Contains(options, option => option.GetAttribute("value") == nameof(SampleKind.Group) && option.TextContent == "گروهی");
+            Assert.Contains(options, option => option.GetAttribute("value") == nameof(SampleKind.Support) && option.TextContent == "پشتیبانی");
+            Assert.Contains(options, option => option.GetAttribute("value") == nameof(SampleKind.Email) && option.TextContent == "ایمیل");
+            Assert.Contains(options, option => option.GetAttribute("value") == nameof(SampleKind.Assistant) && option.TextContent == "هوشواره");
+            Assert.DoesNotContain(options, option => option.TextContent == "Direct");
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
+    }
+
+    private static RenderFragment KindColumns => builder =>
+    {
+        builder.OpenComponent<SbColumn<KindItem>>(0);
+        builder.AddAttribute(1, "Field", "Kind");
+        builder.AddAttribute(2, "Title", "نوع گفت‌وگو");
+        builder.AddAttribute(3, "Filterable", true);
+        builder.CloseComponent();
+    };
+
+    private enum SampleKind
+    {
+        Direct,
+        Group,
+        Support,
+        Email,
+        Assistant
+    }
+
+    private sealed class KindItem
+    {
+        public int Id { get; set; }
+        public SampleKind Kind { get; set; }
+    }
+
+    private sealed class FaEnumLocalizer : IStringLocalizer
+    {
+        private static readonly Dictionary<string, string> Values = new(StringComparer.Ordinal)
+        {
+            ["SampleKind:Direct"] = "مستقیم",
+            ["SampleKind:Group"] = "گروهی",
+            ["SampleKind:Support"] = "پشتیبانی",
+            ["SampleKind:Email"] = "ایمیل",
+            ["SampleKind:Assistant"] = "هوشواره"
+        };
+
+        public LocalizedString this[string name] =>
+            Values.TryGetValue(name, out var value)
+                ? new LocalizedString(name, value, resourceNotFound: false)
+                : new LocalizedString(name, name, resourceNotFound: true);
+
+        public LocalizedString this[string name, params object[] arguments] => this[name];
+
+        public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) =>
+            Values.Select(pair => new LocalizedString(pair.Key, pair.Value, resourceNotFound: false));
     }
 
     #endregion
