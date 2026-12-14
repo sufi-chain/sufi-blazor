@@ -10891,6 +10891,30 @@ body.sb-resizing {
     }
 }
 
+@media (max-width: 500px) {
+    .sb-button--sm,
+    .sb-button--md,
+    .sb-tabs__tab,
+    .sb-select-trigger {
+        min-height: var(--sb-touch-target, 44px);
+        height: auto;
+    }
+
+    .sb-datagrid {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .sb-datagrid__cell,
+    .sb-badge {
+        max-width: 100%;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .sb-tabs__tab,
     .sb-select-trigger__icon,
