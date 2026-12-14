@@ -268,6 +268,13 @@
     color-scheme: light;
 }
 
+/* An explicit light document wins over a dark descendant or a stale dark class. */
+html.sufi-theme-light,
+html.sufi-theme-light body,
+html.sufi-theme-light .sb-theme-root {
+    color-scheme: light !important;
+}
+
 /* The head script sets html.sufi-theme-dark before first paint. SSR can still
    emit sb-theme-light until the circuit reads the stored mode. */
 html.sufi-theme-dark,
