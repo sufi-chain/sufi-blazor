@@ -3,20 +3,21 @@
 ![SufiBlazor](docs/assets/sufi-Blazor-baner.png)
 
 [![GitHub release](https://img.shields.io/github/v/release/sufi-chain/sufi-blazor?include_prereleases&sort=semver)](https://github.com/sufi-chain/sufi-blazor/releases/latest)
+[![NuGet](https://img.shields.io/nuget/vpre/SufiChain.SufiBlazor)](https://www.nuget.org/packages/SufiChain.SufiBlazor)
 [![License: MIT](https://img.shields.io/github/license/sufi-chain/sufi-blazor)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/sufi-chain/sufi-blazor)](https://github.com/sufi-chain/sufi-blazor/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/sufi-chain/sufi-blazor)](https://github.com/sufi-chain/sufi-blazor/network/members)
 [![GitHub issues](https://img.shields.io/github/issues/sufi-chain/sufi-blazor)](https://github.com/sufi-chain/sufi-blazor/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/sufi-chain/sufi-blazor)](https://github.com/sufi-chain/sufi-blazor/commits)
 
-SufiBlazor `0.1.0-beta.14.0.0` is an independent Blazor UI component library and design system for ASP.NET Core 10+ applications. It can be used inside Sufi Platform, and it can also be used without Sufi Platform, ABP, or SufiTheme. Any Blazor project that targets modern ASP.NET Core can use it as its primary UI layer.
+SufiBlazor is an independent Blazor UI component library and design system for ASP.NET Core 10+ applications. It can be used inside Sufi Platform, and it can also be used without Sufi Platform, ABP, or SufiTheme. Any Blazor project that targets modern ASP.NET Core can use it as its primary UI layer.
 
 For Sufi Platform, SufiBlazor is the default component system used by generated hosts and first-party modules. Outside Sufi Platform, it can still be adopted on its own as a self-contained component library for forms, data display, overlays, navigation, theming, RTL support, and application-level UI composition.
 
 ## Install
 
 ```bash
-dotnet add package SufiChain.SufiBlazor --version 0.1.0-beta.14.0.0
+dotnet add package SufiChain.SufiBlazor --prerelease
 ```
 
 Package id: `SufiChain.SufiBlazor`. License: MIT. Full host setup is in [docs/installation.md](docs/installation.md).
@@ -61,7 +62,7 @@ In other words, SufiBlazor is a standalone product that Sufi Platform consumes, 
 
 ## Relationship to Sufi Platform
 
-Inside Sufi Platform `0.1.0-beta.14.0.0`:
+Inside Sufi Platform:
 
 - `SufiBlazor` provides the base UI component system. This repository stays MIT and independent
 - `SufiTheme` provides the host shell, layout, and branded navigation frame. Its source is in the Sufi Platform repository under `framework/SufiChain.SufiTheme*`, licensed AGPL-3.0-only, and versioned with `SufiVersion`
