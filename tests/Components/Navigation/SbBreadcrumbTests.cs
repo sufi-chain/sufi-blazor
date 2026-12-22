@@ -1,11 +1,28 @@
+using System.Globalization;
 using Bunit;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using SufiChain.SufiBlazor.Components.Navigation;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Navigation;
 
+file class BreadcrumbStubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] =>
+        new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
+
 public class SbBreadcrumbTests : BunitContext
 {
+    public SbBreadcrumbTests()
+    {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new BreadcrumbStubStringLocalizer());
+    }
+
     private IRenderedComponent<SbBreadcrumb> RenderBreadcrumb(
         Action<ComponentParameterCollectionBuilder<SbBreadcrumb>>? configure = null)
     {

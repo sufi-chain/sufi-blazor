@@ -1,20 +1,40 @@
 @namespace SufiChain.SufiBlazor.Components.Navigation
 @inject NavigationManager NavigationManager
 
-<a href="@Href"
-   class="@CssClass"
-   style="@Style"
-   @attributes="AdditionalAttributes">
-    @if (Icon != null)
-    {
-        <span class="sb-nav-item__icon">@Icon</span>
-    }
-    <span class="sb-nav-item__text">@Text</span>
-    @if (Badge != null)
-    {
-        <span class="sb-nav-item__badge">@Badge</span>
-    }
-</a>
+@if (Disabled)
+{
+    <span class="@CssClass"
+          style="@Style"
+          aria-disabled="true"
+          @attributes="AdditionalAttributes">
+        @if (Icon != null)
+        {
+            <span class="sb-nav-item__icon">@Icon</span>
+        }
+        <span class="sb-nav-item__text">@Text</span>
+        @if (Badge != null)
+        {
+            <span class="sb-nav-item__badge">@Badge</span>
+        }
+    </span>
+}
+else
+{
+    <a href="@Href"
+       class="@CssClass"
+       style="@Style"
+       @attributes="AdditionalAttributes">
+        @if (Icon != null)
+        {
+            <span class="sb-nav-item__icon">@Icon</span>
+        }
+        <span class="sb-nav-item__text">@Text</span>
+        @if (Badge != null)
+        {
+            <span class="sb-nav-item__badge">@Badge</span>
+        }
+    </a>
+}
 
 @code {
     /// <summary>

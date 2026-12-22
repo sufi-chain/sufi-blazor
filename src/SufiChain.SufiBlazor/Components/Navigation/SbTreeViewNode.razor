@@ -37,7 +37,8 @@
                    class="sb-treeview-node__checkbox"
                    checked="@(_parent.IsChecked(Item))"
                    @onchange="OnCheckChange"
-                   @onclick:stopPropagation="true" />
+                   @onclick:stopPropagation="true"
+                   aria-label="@TextSelector(Item)" />
         }
         
         @if (!string.IsNullOrEmpty(icon))

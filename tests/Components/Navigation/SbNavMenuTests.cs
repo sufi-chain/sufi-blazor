@@ -1,14 +1,30 @@
+using System.Globalization;
 using Bunit;
 using Bunit.TestDoubles;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using SufiChain.SufiBlazor.Components.Navigation;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Navigation;
 
+file class NavMenuStubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] =>
+        new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
+
 public class SbNavMenuTests : BunitContext
 {
+    public SbNavMenuTests()
+    {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new NavMenuStubStringLocalizer());
+    }
+
     private IRenderedComponent<SbNavMenu> RenderNavMenu(
         Action<ComponentParameterCollectionBuilder<SbNavMenu>>? configure = null)
     {
@@ -269,9 +285,10 @@ public class SbNavMenuTests : BunitContext
             .Add(x => x.Text, "Disabled")
             .Add(x => x.Disabled, true));
 
-        // Assert
-        var anchor = cut.Find("a.sb-nav-item");
-        Assert.Contains("sb-nav-item--disabled", anchor.ClassList);
+        Assert.Empty(cut.FindAll("a.sb-nav-item"));
+        var item = cut.Find("span.sb-nav-item");
+        Assert.Equal("true", item.GetAttribute("aria-disabled"));
+        Assert.Contains("sb-nav-item--disabled", item.ClassList);
     }
 
     [Fact]

@@ -284,4 +284,6 @@
   <data name="Send" xml:space="preserve"><value>Send</value></data>
   <data name="ConversationEmpty" xml:space="preserve"><value>No messages yet.</value></data>
   <data name="ConversationThinking" xml:space="preserve"><value>Thinking…</value></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>Breadcrumb</value></data>
+  <data name="Navigation" xml:space="preserve"><value>Navigation</value></data>
 </root>

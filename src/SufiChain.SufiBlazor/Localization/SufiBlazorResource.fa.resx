@@ -284,4 +284,6 @@
   <data name="Send" xml:space="preserve"><value>ارسال</value></data>
   <data name="ConversationEmpty" xml:space="preserve"><value>هنوز پیامی نیست.</value></data>
   <data name="ConversationThinking" xml:space="preserve"><value>در حال فکر کردن…</value></data>
+  <data name="Breadcrumb" xml:space="preserve"><value>مسیر صفحه</value></data>
+  <data name="Navigation" xml:space="preserve"><value>ناوبری</value></data>
 </root>

@@ -1,6 +1,7 @@
 @namespace SufiChain.SufiBlazor.Components.Navigation
+@inject IStringLocalizer<SufiBlazorResource> L
 
-<nav class="sb-breadcrumb @Class" aria-label="Breadcrumb">
+<nav class="sb-breadcrumb @Class" aria-label="@(AriaLabel ?? L["Breadcrumb"])">
     <ol class="sb-breadcrumb__list">
         @foreach (var (item, index) in Items.Select((item, i) => (item, i)))
         {
@@ -48,6 +49,12 @@
     /// </summary>
     [Parameter]
     public string Separator { get; set; } = "/";
+
+    /// <summary>
+    /// Accessible label for the breadcrumb landmark. When null, uses the localized default.
+    /// </summary>
+    [Parameter]
+    public string? AriaLabel { get; set; }
     
     /// <summary>
     /// Additional CSS classes.

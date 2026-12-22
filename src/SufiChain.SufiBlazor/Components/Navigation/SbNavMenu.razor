@@ -1,6 +1,7 @@
 @namespace SufiChain.SufiBlazor.Components.Navigation
+@inject IStringLocalizer<SufiBlazorResource> L
 
-<nav class="@CssClass" style="@Style" aria-label="@AriaLabel" @attributes="AdditionalAttributes">
+<nav class="@CssClass" style="@Style" aria-label="@(AriaLabel ?? L["Navigation"])" @attributes="AdditionalAttributes">
     @ChildContent
 </nav>
 
@@ -21,7 +22,7 @@
     /// Accessible label for the navigation.
     /// </summary>
     [Parameter]
-    public string AriaLabel { get; set; } = "Navigation";
+    public string? AriaLabel { get; set; }
 
     /// <summary>
     /// Navigation content.
