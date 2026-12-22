@@ -15,7 +15,7 @@ A modal dialog component built on the native HTML `<dialog>` element with header
 | Height | string? | null | Override height; value applied as-is to CSS (e.g. "80vh", "600px", "80%") |
 | MaxHeight | string? | null | Override max-height; value applied as-is to CSS (e.g. "90vh", "800px", "80%") |
 | CloseOnEscape | bool | true | Whether to close on Escape key |
-| CloseOnBackdropClick | bool | true | Whether to close when clicking backdrop |
+| CloseOnBackdropClick | bool | false | Whether to close when clicking backdrop |
 | ShowCloseButton | bool | true | Whether to show the close button |
 | OnCloseButtonClick | EventCallback | - | Optional hook invoked before the standard header close (X) flow. `OpenChanged(false)` still fires. |
 | Class | string? | null | Additional CSS classes |
