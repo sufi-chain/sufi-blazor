@@ -140,4 +140,24 @@ public class SbSurfaceTests : BunitContext
         Assert.Contains("padding: 24px", style);
         Assert.Contains("border: 1px solid var(--sb-color-border)", style);
     }
+
+    [Fact]
+    public void ClampsElevationToDocumentedRange()
+    {
+        var cut = RenderSurface(p => p.Add(x => x.Elevation, 9));
+
+        Assert.Contains("sb-surface--elevation-5", cut.Find(".sb-surface").ClassList);
+    }
+
+    [Fact]
+    public void MergesStyleAndAdditionalAttributes()
+    {
+        var cut = RenderSurface(p => p
+            .Add(x => x.Style, "margin: 4px")
+            .Add(x => x.AdditionalAttributes, new Dictionary<string, object> { ["data-test"] = "surface" }));
+
+        var surface = cut.Find(".sb-surface");
+        Assert.Contains("margin: 4px", surface.GetAttribute("style") ?? "");
+        Assert.Equal("surface", surface.GetAttribute("data-test"));
+    }
 }

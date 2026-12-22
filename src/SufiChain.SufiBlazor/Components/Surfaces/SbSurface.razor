@@ -1,6 +1,8 @@
 @namespace SufiChain.SufiBlazor.Components.Surfaces
 
-<div class="sb-surface sb-surface--elevation-@Elevation @Class" style="@GetStyle()">
+<div class="sb-surface sb-surface--elevation-@ClampedElevation @Class"
+     style="@GetStyle()"
+     @attributes="AdditionalAttributes">
     @ChildContent
 </div>
 
@@ -46,6 +48,20 @@
     /// </summary>
     [Parameter]
     public string? Class { get; set; }
+
+    /// <summary>
+    /// Inline styles merged after the surface background, radius, padding, and outline.
+    /// </summary>
+    [Parameter]
+    public string? Style { get; set; }
+
+    /// <summary>
+    /// Additional HTML attributes.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private int ClampedElevation => Math.Clamp(Elevation, 0, 5);
     
     private string GetStyle()
     {
@@ -59,6 +75,8 @@
             styles.Add($"padding: {Padding}");
         if (Outlined)
             styles.Add("border: 1px solid var(--sb-color-border)");
+        if (!string.IsNullOrWhiteSpace(Style))
+            styles.Add(Style);
             
         return string.Join("; ", styles);
     }
