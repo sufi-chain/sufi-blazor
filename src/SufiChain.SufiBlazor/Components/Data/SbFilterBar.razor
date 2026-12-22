@@ -14,7 +14,10 @@
                    placeholder="@(SearchPlaceholder ?? L["Search_Placeholder"])" />
             @if (!string.IsNullOrEmpty(_searchSync.Draft))
             {
-                <button type="button" class="sb-filter-bar__search-clear" @onclick="ClearSearch">
+                <button type="button"
+                        class="sb-filter-bar__search-clear"
+                        @onclick="ClearSearch"
+                        aria-label="@L["ClearSearch"]">
                     ×
                 </button>
             }
@@ -35,7 +38,8 @@
                     <span class="sb-filter-bar__tag-value">@filter.Value</span>
                     <button type="button" 
                             class="sb-filter-bar__tag-remove"
-                            @onclick="() => RemoveFilter(filter)">
+                            @onclick="() => RemoveFilter(filter)"
+                            aria-label="@L["RemoveFilterFor", filter.Label]">
                         ×
                     </button>
                 </span>
@@ -245,25 +249,4 @@
         
         await ActiveFiltersChanged.InvokeAsync(ActiveFilters);
     }
-}
-
-/// <summary>
-/// Represents an active filter tag.
-/// </summary>
-public class SbFilterTag
-{
-    /// <summary>
-    /// Filter key.
-    /// </summary>
-    public string Key { get; set; } = "";
-    
-    /// <summary>
-    /// Filter label.
-    /// </summary>
-    public string Label { get; set; } = "";
-    
-    /// <summary>
-    /// Filter value display.
-    /// </summary>
-    public string Value { get; set; } = "";
 }

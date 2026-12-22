@@ -13,7 +13,6 @@
 @implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
 @inject IStringLocalizer<SufiBlazorResource> L
-@inject IStringLocalizer<SufiBlazorResource> L
 
 <CascadingValue Value="this" IsFixed="true">
     @ChildContent
@@ -27,7 +26,7 @@
      @onkeydown="HandleKeyDown"
      tabindex="0"
      role="application"
-     aria-label="@AriaLabel">
+     aria-label="@(AriaLabel ?? L["DataGrid"])">
     @* One persistent status, outside every aria-busy container. *@
     <div class="sb-datagrid__sr-only" role="status" aria-live="polite" aria-atomic="true">
         @(_screenReaderAnnouncement ?? _loadingStatusText)
@@ -142,7 +141,7 @@
                             aria-colindex="@colIndex"
                             scope="col"
                             style="width: 52px; min-width: 52px;">
-                            <span class="sb-sr-only">Expand/Collapse</span>
+                            <span class="sb-sr-only">@L["ExpandCollapse"]</span>
                         </th>
                         colIndex++;
                     }
@@ -208,7 +207,7 @@
                                      @onmousedown:preventDefault="true"
                                      @onclick:stopPropagation="true"
                                      aria-hidden="true"
-                                     title="Drag to resize column"></div>
+                                     title="@L["ResizeColumn"]"></div>
                             }
                         </th>
                         colIndex++;
@@ -467,7 +466,7 @@
                             class="sb-datagrid__expand-btn @(isExpanded ? "sb-datagrid__expand-btn--expanded" : "")"
                             @onclick="() => ToggleRowExpand(key)"
                             @onclick:stopPropagation="true"
-                            aria-label="@(isExpanded ? "Collapse row details" : "Expand row details")">
+                            aria-label="@(isExpanded ? L["CollapseRowDetails"] : L["ExpandRowDetails"])">
                         <SbIcon Name="@(isExpanded ? "chevron-down" : (EffectiveRightToLeft ? "chevron-left" : "chevron-right"))" Size="SbSize.Sm" />
                     </button>
                 </td>
@@ -1879,7 +1878,7 @@
         }
         
         // Fallback to hash code
-        return item?.GetHashCode().ToString() ?? Guid.NewGuid().ToString();
+        return item?.GetHashCode().ToString() ?? string.Empty;
     }
     
     private string GetColumnStyle(SbColumn<TItem> column)
@@ -2414,7 +2413,7 @@
         // Announce current row
         if (_focusedRowIndex >= 0 && _focusedRowIndex < _displayItems.Count)
         {
-            AnnounceToScreenReader($"Row {_focusedRowIndex + 1} of {_displayItems.Count}");
+            AnnounceToScreenReader(L["RowOf", _focusedRowIndex + 1, _displayItems.Count]);
         }
         
         return Task.CompletedTask;
@@ -2433,7 +2432,7 @@
         
         if (colIdx >= 0 && colIdx < visibleColumns.Count)
         {
-            AnnounceToScreenReader($"Column: {visibleColumns[colIdx].Title}");
+            AnnounceToScreenReader(L["ColumnNamed", visibleColumns[colIdx].Title]);
         }
         
         return Task.CompletedTask;
@@ -2471,7 +2470,7 @@
             await ToggleSelection(key, item);
             
             var isSelected = _selectedKeys.Contains(key);
-            AnnounceToScreenReader(isSelected ? "Row selected" : "Row deselected");
+            AnnounceToScreenReader(isSelected ? L["RowSelected"] : L["RowDeselected"]);
         }
     }
     
@@ -2876,7 +2875,7 @@
         await OnFiltersChanged.InvokeAsync(ActiveFilters);
         await RefreshDataAsync();
         
-        AnnounceToScreenReader($"Filter applied. Showing {_displayItems.Count} results.");
+        AnnounceToScreenReader(L["FilterApplied", _displayItems.Count]);
     }
     
     /// <summary>
@@ -2896,7 +2895,7 @@
         await OnFiltersChanged.InvokeAsync(ActiveFilters);
         await RefreshDataAsync();
         StateHasChanged();
-        AnnounceToScreenReader("All filters cleared.");
+        AnnounceToScreenReader(L["AllFiltersCleared"]);
     }
     
     /// <summary>
@@ -3106,16 +3105,16 @@
         {
             SbFilterOperator.Equals => "=",
             SbFilterOperator.NotEquals => "≠",
-            SbFilterOperator.Contains => "contains",
-            SbFilterOperator.StartsWith => "starts with",
-            SbFilterOperator.EndsWith => "ends with",
+            SbFilterOperator.Contains => L["FilterContains"],
+            SbFilterOperator.StartsWith => L["FilterStartsWith"],
+            SbFilterOperator.EndsWith => L["FilterEndsWith"],
             SbFilterOperator.GreaterThan => ">",
             SbFilterOperator.GreaterThanOrEqual => "≥",
             SbFilterOperator.LessThan => "<",
             SbFilterOperator.LessThanOrEqual => "≤",
-            SbFilterOperator.Between => "between",
-            SbFilterOperator.IsNull => "is empty",
-            SbFilterOperator.IsNotNull => "is not empty",
+            SbFilterOperator.Between => L["FilterBetween"],
+            SbFilterOperator.IsNull => L["FilterIsEmpty"],
+            SbFilterOperator.IsNotNull => L["FilterIsNotEmpty"],
             _ => filter.Operator.ToString()
         };
         
@@ -3123,7 +3122,7 @@
             return opLabel;
         
         if (filter.Operator == SbFilterOperator.Between)
-            return $"{opLabel} {filter.Value} and {filter.Value2}";
+            return L["FilterBetweenValues", opLabel, filter.Value ?? "", filter.Value2 ?? ""];
         
         return $"{opLabel} {filter.Value}";
     }

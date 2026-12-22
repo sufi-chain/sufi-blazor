@@ -611,6 +611,14 @@ public class SbDataGridTests : BunitContext
     }
 
     [Fact]
+    public void UsesLocalizedAriaLabelByDefault()
+    {
+        var cut = RenderDataGrid();
+
+        Assert.Equal("DataGrid", cut.Find(".sb-datagrid").GetAttribute("aria-label"));
+    }
+
+    [Fact]
     public void HasRoleApplication()
     {
         // Arrange & Act
@@ -1249,10 +1257,10 @@ public class SbDataGridTests : BunitContext
         // have landed, or bunit dispatches to an id that render already dropped.
         await cut.InvokeAsync(() => input.Input("A"));
         cut.WaitForState(
-            () => cut.Markup.Contains("Filter applied. Showing 2 results."),
+            () => cut.Markup.Contains("FilterApplied"),
             timeout: TimeSpan.FromSeconds(2));
         cut.WaitForState(
-            () => !cut.Markup.Contains("Filter applied."),
+            () => !cut.Markup.Contains("FilterApplied"),
             timeout: TimeSpan.FromSeconds(2));
         Assert.True(string.IsNullOrEmpty(cut.Find("input.sb-datagrid__filter-input").GetAttribute("value")));
 
@@ -1399,10 +1407,10 @@ public class SbDataGridTests : BunitContext
             // UnknownEventHandlerIdException.
             await cut.InvokeAsync(() => cut.Find("#sb-dg-filter-Name").Input(step));
             cut.WaitForState(
-                () => cut.Markup.Contains("Filter applied."),
+                () => cut.Markup.Contains("FilterApplied"),
                 timeout: TimeSpan.FromSeconds(2));
             cut.WaitForState(
-                () => !cut.Markup.Contains("Filter applied."),
+                () => !cut.Markup.Contains("FilterApplied"),
                 timeout: TimeSpan.FromSeconds(2));
             var shown = cut.Find("#sb-dg-filter-Name").GetAttribute("value") ?? string.Empty;
             Assert.DoesNotContain("amaram", shown);

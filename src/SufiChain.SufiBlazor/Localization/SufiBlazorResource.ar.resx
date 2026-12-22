@@ -268,4 +268,17 @@
   <data name="EditorAiFailed" xml:space="preserve"><value>فشل طلب الذكاء الاصطناعي.</value></data>
   <data name="EditorAiPromptPlaceholder" xml:space="preserve"><value>صف التغيير…</value></data>
   <data name="EditorAiRun" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="DataGrid" xml:space="preserve"><value>شبكة البيانات</value></data>
+  <data name="ExpandCollapse" xml:space="preserve"><value>توسيع/طي</value></data>
+  <data name="ResizeColumn" xml:space="preserve"><value>اسحب لتغيير عرض العمود</value></data>
+  <data name="ExpandRowDetails" xml:space="preserve"><value>توسيع تفاصيل الصف</value></data>
+  <data name="CollapseRowDetails" xml:space="preserve"><value>طي تفاصيل الصف</value></data>
+  <data name="RowOf" xml:space="preserve"><value>الصف {0} من {1}</value></data>
+  <data name="ColumnNamed" xml:space="preserve"><value>العمود: {0}</value></data>
+  <data name="RowSelected" xml:space="preserve"><value>تم تحديد الصف</value></data>
+  <data name="RowDeselected" xml:space="preserve"><value>تم إلغاء تحديد الصف</value></data>
+  <data name="FilterApplied" xml:space="preserve"><value>تم تطبيق عامل التصفية. يتم عرض {0} نتيجة.</value></data>
+  <data name="AllFiltersCleared" xml:space="preserve"><value>تم مسح كل عوامل التصفية.</value></data>
+  <data name="FilterBetweenValues" xml:space="preserve"><value>{0} {1} و {2}</value></data>
 </root>

@@ -268,4 +268,17 @@
   <data name="EditorAiFailed" xml:space="preserve"><value>La solicitud de IA falló.</value></data>
   <data name="EditorAiPromptPlaceholder" xml:space="preserve"><value>Describe el cambio…</value></data>
   <data name="EditorAiRun" xml:space="preserve"><value>Ejecutar</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>Borrar búsqueda</value></data>
+  <data name="DataGrid" xml:space="preserve"><value>Cuadrícula de datos</value></data>
+  <data name="ExpandCollapse" xml:space="preserve"><value>Expandir/Contraer</value></data>
+  <data name="ResizeColumn" xml:space="preserve"><value>Arrastre para cambiar el ancho de la columna</value></data>
+  <data name="ExpandRowDetails" xml:space="preserve"><value>Expandir detalles de la fila</value></data>
+  <data name="CollapseRowDetails" xml:space="preserve"><value>Contraer detalles de la fila</value></data>
+  <data name="RowOf" xml:space="preserve"><value>Fila {0} de {1}</value></data>
+  <data name="ColumnNamed" xml:space="preserve"><value>Columna: {0}</value></data>
+  <data name="RowSelected" xml:space="preserve"><value>Fila seleccionada</value></data>
+  <data name="RowDeselected" xml:space="preserve"><value>Fila deseleccionada</value></data>
+  <data name="FilterApplied" xml:space="preserve"><value>Filtro aplicado. Se muestran {0} resultados.</value></data>
+  <data name="AllFiltersCleared" xml:space="preserve"><value>Se borraron todos los filtros.</value></data>
+  <data name="FilterBetweenValues" xml:space="preserve"><value>{0} {1} y {2}</value></data>
 </root>

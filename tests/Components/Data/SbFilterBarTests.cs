@@ -224,4 +224,15 @@ public class SbFilterBarTests : BunitContext
         Assert.Equal("ar", bound);
         Assert.True(string.IsNullOrEmpty(cut.Find(".sb-filter-bar__search-input").GetAttribute("value")));
     }
+
+    [Fact]
+    public async Task ClearSearchButtonHasLocalizedAriaLabel()
+    {
+        var cut = Render<SbFilterBar>(parameters => parameters
+            .Add(p => p.SearchValue, "cms"));
+
+        var clear = cut.Find(".sb-filter-bar__search-clear");
+        Assert.Equal("ClearSearch", clear.GetAttribute("aria-label"));
+        await Task.CompletedTask;
+    }
 }

@@ -268,4 +268,17 @@
   <data name="EditorAiFailed" xml:space="preserve"><value>درخواست هوش مصنوعی ناموفق بود.</value></data>
   <data name="EditorAiPromptPlaceholder" xml:space="preserve"><value>تغییر را توصیف کنید…</value></data>
   <data name="EditorAiRun" xml:space="preserve"><value>اجرا</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>پاک کردن جستجو</value></data>
+  <data name="DataGrid" xml:space="preserve"><value>جدول داده</value></data>
+  <data name="ExpandCollapse" xml:space="preserve"><value>باز/بسته کردن</value></data>
+  <data name="ResizeColumn" xml:space="preserve"><value>برای تغییر اندازه ستون بکشید</value></data>
+  <data name="ExpandRowDetails" xml:space="preserve"><value>نمایش جزئیات ردیف</value></data>
+  <data name="CollapseRowDetails" xml:space="preserve"><value>بستن جزئیات ردیف</value></data>
+  <data name="RowOf" xml:space="preserve"><value>ردیف {0} از {1}</value></data>
+  <data name="ColumnNamed" xml:space="preserve"><value>ستون: {0}</value></data>
+  <data name="RowSelected" xml:space="preserve"><value>ردیف انتخاب شد</value></data>
+  <data name="RowDeselected" xml:space="preserve"><value>انتخاب ردیف برداشته شد</value></data>
+  <data name="FilterApplied" xml:space="preserve"><value>فیلتر اعمال شد. {0} نتیجه نمایش داده می‌شود.</value></data>
+  <data name="AllFiltersCleared" xml:space="preserve"><value>همه فیلترها پاک شد.</value></data>
+  <data name="FilterBetweenValues" xml:space="preserve"><value>{0} {1} و {2}</value></data>
 </root>
