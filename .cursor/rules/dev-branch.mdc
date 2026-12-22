@@ -8,9 +8,12 @@ alwaysApply: true
 Start on `dev`. Do not start from `main`.
 
 - Small SufiBlazor component changes land directly on `dev`. Example: a one-file `SbSettingsLayout` or `SbDataGrid` fix.
-- A long-running task or a long plan gets its own branch, cut from `dev`, and merges back to `dev` when it is done.
 - Commit this repository before updating a parent submodule pointer that tracks it.
 - `main` stays the integration branch. Do not commit, push, or open a PR onto `main` unless that exact target was requested.
+
+## Local Cursor session
+
+On the primary checkout in a local Cursor session, stay on `dev`. Do not create git worktrees or feature branches for agent work unless the user explicitly asks.
 
 ## When the request is unclear
 
@@ -20,13 +23,6 @@ If a requested change has more than one reasonable meaning, stop and ask. Do not
 
 Parallel edits in this folder are allowed only when this repo is on `dev`. If the task also updates a parent pointer, that parent repository must already be on `dev`. If either is on another branch, stop and ask before editing.
 
-## Several agents
+## When the user asks for a branch or PR
 
-Different agents may work on different branches at the same time. Each agent needs its own git worktree or clone of `sufi-blazor`. One folder is one branch. Two agents in the same checkout will overwrite each other if they switch branches.
-
-- The `dev` agent stays in the primary checkout of this repository.
-- A long task gets its own worktree, on a branch cut from `dev`. Do not edit that branch from the `dev` folder.
-
-## Before a new branch
-
-A pull request into `dev`, or any task large enough to need its own branch, starts with a check. Stop if `dev` has uncommitted work. Report the files and wait. Do not branch, stash, or discard that work.
+Stop if `dev` has uncommitted work. Report the files and wait. Do not branch, stash, or discard that work unless the user directs otherwise.
