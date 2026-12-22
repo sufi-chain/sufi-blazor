@@ -39,7 +39,7 @@ export async function renderDocument(
   options?: { enableHighlight?: boolean; enableMermaid?: boolean; direction?: string; perBlockDirection?: boolean },
 ): Promise<void> {
   const fmt = (format ?? "markdown").toLowerCase();
-  const direction = options?.direction === "rtl" ? "rtl" : "ltr";
+  const direction = resolveDirection(options?.direction);
   let html: string;
 
   if (fmt === "html") {
@@ -75,6 +75,14 @@ export async function renderDocument(
   if (options?.enableMermaid !== false && element.querySelector("code.language-mermaid, .language-mermaid")) {
     await enhanceMermaid(element);
   }
+}
+
+export function resolveDirection(direction?: string): "ltr" | "rtl" | "auto" {
+  const value = (direction ?? "ltr").toLowerCase();
+  if (value === "rtl" || value === "auto") {
+    return value;
+  }
+  return "ltr";
 }
 
 async function enhanceMermaid(element: HTMLElement): Promise<void> {

@@ -16,11 +16,11 @@ function $t(e, t, r, i) {
     storage: t.storage,
     parent: t.parent
   }, s = En(t, "renderHTML", o);
-  return s ? [t.name, ({ node: d, children: g }) => {
+  return s ? [t.name, ({ node: u, children: g }) => {
     try {
       return e(s({
-        node: d,
-        HTMLAttributes: mn(d, r)
+        node: u,
+        HTMLAttributes: mn(u, r)
       }))(g);
     } catch (m) {
       throw new Error(`[tiptap error]: Node ${t.name} cannot be rendered, it's "renderToHTML" method threw an error: ${m.message}`, { cause: m });
@@ -36,11 +36,11 @@ function Ut(e, t, r, i) {
     storage: t.storage,
     parent: t.parent
   }, s = En(t, "renderHTML", o);
-  return s ? [t.name, ({ mark: d, children: g }) => {
+  return s ? [t.name, ({ mark: u, children: g }) => {
     try {
       return e(s({
-        mark: d,
-        HTMLAttributes: mn(d, r)
+        mark: u,
+        HTMLAttributes: mn(u, r)
       }))(g);
     } catch (m) {
       throw new Error(`[tiptap error]: Mark ${t.name} cannot be rendered, it's "renderToHTML" method threw an error: ${m.message}`, { cause: m });
@@ -49,17 +49,17 @@ function Ut(e, t, r, i) {
     throw new Error(`Node ${t.name} cannot be rendered, it is missing a "renderToHTML" method`);
   }];
 }
-const De = "__tiptapUnhandledNode__", Be = "__tiptapUnhandledMark__", Ae = "__originalType", Oe = "__originalAttrs", un = {
+const De = "__tiptapUnhandledNode__", Be = "__tiptapUnhandledMark__", Ae = "__originalType", Oe = "__originalAttrs", dn = {
   [Ae]: { default: "" },
   [Oe]: { default: {} }
 };
 function Pt(e, t) {
   let r = !1;
   const i = (o) => {
-    var s, d;
+    var s, u;
     r || (o.type && !(o.type in t.nodes) && (r = !0), (s = o.marks) === null || s === void 0 || s.forEach((g) => {
       g.type && !(g.type in t.marks) && (r = !0);
-    }), (d = o.content) === null || d === void 0 || d.forEach(i));
+    }), (u = o.content) === null || u === void 0 || u.forEach(i));
   };
   return i(e), r;
 }
@@ -73,7 +73,7 @@ function Ht(e, t, r) {
         [Oe]: (N = b.attrs) !== null && N !== void 0 ? N : {}
       }
     } : b;
-  }, d = (b) => i && b.type != null && !(b.type in t.nodes), g = (b, N) => {
+  }, u = (b) => i && b.type != null && !(b.type in t.nodes), g = (b, N) => {
     var S;
     return {
       ...N,
@@ -90,15 +90,15 @@ function Ht(e, t, r) {
       marks: (N = b.marks) === null || N === void 0 ? void 0 : N.map(s),
       content: (S = b.content) === null || S === void 0 ? void 0 : S.map(m)
     };
-    return d(b) ? g(b, O) : O;
+    return u(b) ? g(b, O) : O;
   };
   return m(e);
 }
 function zt(e) {
   return new It({
     topNode: e.spec.topNode,
-    nodes: e.spec.nodes.addToEnd(De, { attrs: un }),
-    marks: e.spec.marks.addToEnd(Be, { attrs: un })
+    nodes: e.spec.nodes.addToEnd(De, { attrs: dn }),
+    marks: e.spec.marks.addToEnd(Be, { attrs: dn })
   });
 }
 function Gt(e, t, r) {
@@ -149,45 +149,45 @@ function Kt(e) {
 }
 function Zt({ renderer: e, domOutputSpecToElement: t, mapDefinedTypes: r, content: i, extensions: o, options: s }) {
   o = Mt(o);
-  const d = wt(o), { nodeExtensions: g, markExtensions: m } = vt(o), { unhandledNode: b, unhandledMark: N, nodeMapping: S, markMapping: O } = s ?? {};
+  const u = wt(o), { nodeExtensions: g, markExtensions: m } = vt(o), { unhandledNode: b, unhandledMark: N, nodeMapping: S, markMapping: O } = s ?? {};
   return i = Gt(i, o, s), e({
     ...s,
     nodeMapping: {
-      ...Object.fromEntries(g.filter((M) => M.name in r ? !1 : S ? !(M.name in S) : !0).map((M) => $t(t, M, d, s))),
+      ...Object.fromEntries(g.filter((M) => M.name in r ? !1 : S ? !(M.name in S) : !0).map((M) => $t(t, M, u, s))),
       ...r,
       ...S,
       ...b ? { [De]: Ft(b) } : {}
     },
     markMapping: {
-      ...Object.fromEntries(m.filter((M) => O ? !(M.name in O) : !0).map((M) => Ut(t, M, d, s))),
+      ...Object.fromEntries(m.filter((M) => O ? !(M.name in O) : !0).map((M) => Ut(t, M, u, s))),
       ...O,
       ...N ? { [Be]: Kt(N) } : {}
     }
   })({ content: i });
 }
 function Wt(e, { nodeMapping: t, markMapping: r, unhandledNode: i, unhandledMark: o }) {
-  return function s({ content: d, parent: g }) {
+  return function s({ content: u, parent: g }) {
     var m, b, N;
-    const S = typeof d.type == "string" ? d.type : (m = (b = d.type) === null || b === void 0 ? void 0 : b.name) !== null && m !== void 0 ? m : "", O = (N = t[S]) !== null && N !== void 0 ? N : i;
+    const S = typeof u.type == "string" ? u.type : (m = (b = u.type) === null || b === void 0 ? void 0 : b.name) !== null && m !== void 0 ? m : "", O = (N = t[S]) !== null && N !== void 0 ? N : i;
     if (!O) throw new Error(`missing handler for node type ${S}`);
     const M = e({
       component: O,
       props: {
-        node: d,
+        node: u,
         parent: g,
         renderElement: s,
         get children() {
           const P = [];
-          return d.content && d.content.forEach((v) => {
+          return u.content && u.content.forEach((v) => {
             P.push(s({
               content: v,
-              parent: d
+              parent: u
             }));
           }), P;
         }
       }
     });
-    return d.marks ? d.marks.reduce((P, v) => {
+    return u.marks ? u.marks.reduce((P, v) => {
       var B;
       const $ = typeof v.type == "string" ? v.type : v.type.name, L = (B = r[$]) !== null && B !== void 0 ? B : o;
       if (!L) throw new Error(`missing handler for mark type ${$}`);
@@ -196,7 +196,7 @@ function Wt(e, { nodeMapping: t, markMapping: r, unhandledNode: i, unhandledMark
         props: {
           mark: v,
           parent: g,
-          node: d,
+          node: u,
           children: P
         }
       });
@@ -235,8 +235,8 @@ function me(e) {
   if (typeof e == "object" && "length" in e) {
     const [t, r, i, ...o] = e;
     let s = t;
-    const d = s.split(" ");
-    if (d.length > 1 && (s = `${d[1]} xmlns="${d[0]}"`), r === void 0) return () => `<${s}/>`;
+    const u = s.split(" ");
+    if (u.length > 1 && (s = `${u[1]} xmlns="${u[0]}"`), r === void 0) return () => `<${s}/>`;
     if (r === 0) return (g) => `<${s}>${We(g)}</${s}>`;
     if (typeof r == "object")
       return Array.isArray(r) ? i === void 0 ? (g) => `<${s}>${me(r)(g)}</${s}>` : i === 0 ? (g) => `<${s}>${me(r)(g)}</${s}>` : (g) => `<${s}>${me(r)(g)}${[i].concat(o).map((m) => me(m)(g))}</${s}>` : i === void 0 ? qt.has(s) ? () => `<${s}${Le(r)}></${s}>` : () => `<${s}${Le(r)}/>` : i === 0 ? (g) => `<${s}${Le(r)}>${We(g)}</${s}>` : (g) => `<${s}${Le(r)}>${[i].concat(o).map((m) => me(m)(g)).join("")}</${s}>`;
@@ -259,7 +259,7 @@ function Jt({ content: e, extensions: t, staticEditorOptions: r, options: i }) {
     options: i
   });
 }
-var Dr = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {};
+var Br = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {};
 function Qt(e) {
   return e && e.__esModule && Object.prototype.hasOwnProperty.call(e, "default") ? e.default : e;
 }
@@ -301,7 +301,7 @@ function Vt() {
     }), /** @type {T} */
     l;
   }
-  const o = "</span>", s = (n) => !!n.scope, d = (n, { prefix: a }) => {
+  const o = "</span>", s = (n) => !!n.scope, u = (n, { prefix: a }) => {
     if (n.startsWith("language:"))
       return n.replace("language:", "language-");
     if (n.includes(".")) {
@@ -336,7 +336,7 @@ function Vt() {
      * @param {Node} node */
     openNode(a) {
       if (!s(a)) return;
-      const l = d(
+      const l = u(
         a.scope,
         { prefix: this.classPrefix }
       );
@@ -619,7 +619,7 @@ function Vt() {
     scope: "number",
     begin: fe,
     relevance: 0
-  }, de = {
+  }, ue = {
     scope: "number",
     begin: pe,
     relevance: 0
@@ -662,7 +662,7 @@ function Vt() {
     COMMENT: R,
     C_BLOCK_COMMENT_MODE: Y,
     C_LINE_COMMENT_MODE: W,
-    C_NUMBER_MODE: de,
+    C_NUMBER_MODE: ue,
     C_NUMBER_RE: pe,
     END_SAME_AS_BEGIN: function(n) {
       return Object.assign(
@@ -764,7 +764,7 @@ function Vt() {
   function Vn(n) {
     return qn.includes(n.toLowerCase());
   }
-  const qe = {}, ue = (n) => {
+  const qe = {}, de = (n) => {
     console.error(n);
   }, Je = (n, ...a) => {
     console.log(`WARN: ${n}`, ...a);
@@ -781,18 +781,18 @@ function Vt() {
   function jn(n) {
     if (Array.isArray(n.begin)) {
       if (n.skip || n.excludeBegin || n.returnBegin)
-        throw ue("skip, excludeBegin, returnBegin not compatible with beginScope: {}"), we;
+        throw de("skip, excludeBegin, returnBegin not compatible with beginScope: {}"), we;
       if (typeof n.beginScope != "object" || n.beginScope === null)
-        throw ue("beginScope must be object"), we;
+        throw de("beginScope must be object"), we;
       Qe(n, n.begin, { key: "beginScope" }), n.begin = G(n.begin, { joinWith: "" });
     }
   }
   function et(n) {
     if (Array.isArray(n.end)) {
       if (n.skip || n.excludeEnd || n.returnEnd)
-        throw ue("skip, excludeEnd, returnEnd not compatible with endScope: {}"), we;
+        throw de("skip, excludeEnd, returnEnd not compatible with endScope: {}"), we;
       if (typeof n.endScope != "object" || n.endScope === null)
-        throw ue("endScope must be object"), we;
+        throw de("endScope must be object"), we;
       Qe(n, n.end, { key: "endScope" }), n.end = G(n.end, { joinWith: "" });
     }
   }
@@ -967,19 +967,19 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
     }
     function Se(c, E, w, x) {
       const H = /* @__PURE__ */ Object.create(null);
-      function V(u, h) {
-        return u.keywords[h];
+      function V(d, h) {
+        return d.keywords[h];
       }
       function ce() {
         if (!y.keywords) {
           F.addText(I);
           return;
         }
-        let u = 0;
+        let d = 0;
         y.keywordPatternRe.lastIndex = 0;
         let h = y.keywordPatternRe.exec(I), A = "";
         for (; h; ) {
-          A += I.substring(u, h.index);
+          A += I.substring(d, h.index);
           const k = ee.case_insensitive ? h[0].toLowerCase() : h[0], K = V(y, k);
           if (K) {
             const [ae, At] = K;
@@ -991,92 +991,92 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
             }
           } else
             A += h[0];
-          u = y.keywordPatternRe.lastIndex, h = y.keywordPatternRe.exec(I);
+          d = y.keywordPatternRe.lastIndex, h = y.keywordPatternRe.exec(I);
         }
-        A += I.substring(u), F.addText(A);
+        A += I.substring(d), F.addText(A);
       }
       function ke() {
         if (I === "") return;
-        let u = null;
+        let d = null;
         if (typeof y.subLanguage == "string") {
           if (!a[y.subLanguage]) {
             F.addText(I);
             return;
           }
-          u = Se(y.subLanguage, I, !0, dn[y.subLanguage]), dn[y.subLanguage] = /** @type {CompiledMode} */
-          u._top;
+          d = Se(y.subLanguage, I, !0, un[y.subLanguage]), un[y.subLanguage] = /** @type {CompiledMode} */
+          d._top;
         } else
-          u = Pe(I, y.subLanguage.length ? y.subLanguage : null);
-        y.relevance > 0 && (Ie += u.relevance), F.__addSublanguage(u._emitter, u.language);
+          d = Pe(I, y.subLanguage.length ? y.subLanguage : null);
+        y.relevance > 0 && (Ie += d.relevance), F.__addSublanguage(d._emitter, d.language);
       }
       function q() {
         y.subLanguage != null ? ke() : ce(), I = "";
       }
-      function j(u, h) {
-        u !== "" && (F.startScope(h), F.addText(u), F.endScope());
+      function j(d, h) {
+        d !== "" && (F.startScope(h), F.addText(d), F.endScope());
       }
-      function sn(u, h) {
+      function sn(d, h) {
         let A = 1;
         const k = h.length - 1;
         for (; A <= k; ) {
-          if (!u._emit[A]) {
+          if (!d._emit[A]) {
             A++;
             continue;
           }
-          const K = ee.classNameAliases[u[A]] || u[A], ae = h[A];
+          const K = ee.classNameAliases[d[A]] || d[A], ae = h[A];
           K ? j(ae, K) : (I = ae, ce(), I = ""), A++;
         }
       }
-      function on(u, h) {
-        return u.scope && typeof u.scope == "string" && F.openNode(ee.classNameAliases[u.scope] || u.scope), u.beginScope && (u.beginScope._wrap ? (j(I, ee.classNameAliases[u.beginScope._wrap] || u.beginScope._wrap), I = "") : u.beginScope._multi && (sn(u.beginScope, h), I = "")), y = Object.create(u, { parent: { value: y } }), y;
+      function on(d, h) {
+        return d.scope && typeof d.scope == "string" && F.openNode(ee.classNameAliases[d.scope] || d.scope), d.beginScope && (d.beginScope._wrap ? (j(I, ee.classNameAliases[d.beginScope._wrap] || d.beginScope._wrap), I = "") : d.beginScope._multi && (sn(d.beginScope, h), I = "")), y = Object.create(d, { parent: { value: y } }), y;
       }
-      function cn(u, h, A) {
-        let k = X(u.endRe, A);
+      function cn(d, h, A) {
+        let k = X(d.endRe, A);
         if (k) {
-          if (u["on:end"]) {
-            const K = new t(u);
-            u["on:end"](h, K), K.isMatchIgnored && (k = !1);
+          if (d["on:end"]) {
+            const K = new t(d);
+            d["on:end"](h, K), K.isMatchIgnored && (k = !1);
           }
           if (k) {
-            for (; u.endsParent && u.parent; )
-              u = u.parent;
-            return u;
+            for (; d.endsParent && d.parent; )
+              d = d.parent;
+            return d;
           }
         }
-        if (u.endsWithParent)
-          return cn(u.parent, h, A);
+        if (d.endsWithParent)
+          return cn(d.parent, h, A);
       }
-      function _t(u) {
-        return y.matcher.regexIndex === 0 ? (I += u[0], 1) : (Fe = !0, 0);
+      function _t(d) {
+        return y.matcher.regexIndex === 0 ? (I += d[0], 1) : (Fe = !0, 0);
       }
-      function Nt(u) {
-        const h = u[0], A = u.rule, k = new t(A), K = [A.__beforeBegin, A["on:begin"]];
+      function Nt(d) {
+        const h = d[0], A = d.rule, k = new t(A), K = [A.__beforeBegin, A["on:begin"]];
         for (const ae of K)
-          if (ae && (ae(u, k), k.isMatchIgnored))
+          if (ae && (ae(d, k), k.isMatchIgnored))
             return _t(h);
-        return A.skip ? I += h : (A.excludeBegin && (I += h), q(), !A.returnBegin && !A.excludeBegin && (I = h)), on(A, u), A.returnBegin ? 0 : h.length;
+        return A.skip ? I += h : (A.excludeBegin && (I += h), q(), !A.returnBegin && !A.excludeBegin && (I = h)), on(A, d), A.returnBegin ? 0 : h.length;
       }
-      function Tt(u) {
-        const h = u[0], A = E.substring(u.index), k = cn(y, u, A);
+      function Tt(d) {
+        const h = d[0], A = E.substring(d.index), k = cn(y, d, A);
         if (!k)
           return en;
         const K = y;
-        y.endScope && y.endScope._wrap ? (q(), j(h, y.endScope._wrap)) : y.endScope && y.endScope._multi ? (q(), sn(y.endScope, u)) : K.skip ? I += h : (K.returnEnd || K.excludeEnd || (I += h), q(), K.excludeEnd && (I = h));
+        y.endScope && y.endScope._wrap ? (q(), j(h, y.endScope._wrap)) : y.endScope && y.endScope._multi ? (q(), sn(y.endScope, d)) : K.skip ? I += h : (K.returnEnd || K.excludeEnd || (I += h), q(), K.excludeEnd && (I = h));
         do
           y.scope && F.closeNode(), !y.skip && !y.subLanguage && (Ie += y.relevance), y = y.parent;
         while (y !== k.parent);
-        return k.starts && on(k.starts, u), K.returnEnd ? 0 : h.length;
+        return k.starts && on(k.starts, d), K.returnEnd ? 0 : h.length;
       }
       function yt() {
-        const u = [];
+        const d = [];
         for (let h = y; h !== ee; h = h.parent)
-          h.scope && u.unshift(h.scope);
-        u.forEach((h) => F.openNode(h));
+          h.scope && d.unshift(h.scope);
+        d.forEach((h) => F.openNode(h));
       }
       let xe = {};
-      function ln(u, h) {
+      function ln(d, h) {
         const A = h && h[0];
-        if (I += u, A == null)
+        if (I += d, A == null)
           return q(), 0;
         if (xe.type === "begin" && h.type === "end" && xe.index === h.index && A === "") {
           if (I += E.slice(h.index, h.index + 1), !C) {
@@ -1104,10 +1104,10 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
       }
       const ee = oe(c);
       if (!ee)
-        throw ue(D.replace("{}", c)), new Error('Unknown language: "' + c + '"');
+        throw de(D.replace("{}", c)), new Error('Unknown language: "' + c + '"');
       const St = rt(ee);
       let ze = "", y = x || St;
-      const dn = {}, F = new f.__emitter(f);
+      const un = {}, F = new f.__emitter(f);
       yt();
       let I = "", Ie = 0, ge = 0, Ge = 0, Fe = !1;
       try {
@@ -1116,10 +1116,10 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
         else {
           for (y.matcher.considerAll(); ; ) {
             Ge++, Fe ? Fe = !1 : y.matcher.considerAll(), y.matcher.lastIndex = ge;
-            const u = y.matcher.exec(E);
-            if (!u) break;
-            const h = E.substring(ge, u.index), A = ln(h, u);
-            ge = u.index + A;
+            const d = y.matcher.exec(E);
+            if (!d) break;
+            const h = E.substring(ge, d.index), A = ln(h, d);
+            ge = d.index + A;
           }
           ln(E.substring(ge));
         }
@@ -1131,18 +1131,18 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
           _emitter: F,
           _top: y
         };
-      } catch (u) {
-        if (u.message && u.message.includes("Illegal"))
+      } catch (d) {
+        if (d.message && d.message.includes("Illegal"))
           return {
             language: c,
             value: $e(E),
             illegal: !0,
             relevance: 0,
             _illegalBy: {
-              message: u.message,
+              message: d.message,
               index: ge,
               context: E.slice(ge - 100, ge + 100),
-              mode: u.mode,
+              mode: d.mode,
               resultSoFar: ze
             },
             _emitter: F
@@ -1153,11 +1153,11 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
             value: $e(E),
             illegal: !1,
             relevance: 0,
-            errorRaised: u,
+            errorRaised: d,
             _emitter: F,
             _top: y
           };
-        throw u;
+        throw d;
       }
     }
     function Ue(c) {
@@ -1223,10 +1223,10 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
     function lt(c) {
       f = je(f, c);
     }
-    const dt = () => {
+    const ut = () => {
       ve(), he("10.6.0", "initHighlighting() deprecated.  Use highlightAll() now.");
     };
-    function ut() {
+    function dt() {
       ve(), he("10.6.0", "initHighlightingOnLoad() deprecated.  Use highlightAll() now.");
     }
     let tn = !1;
@@ -1245,8 +1245,8 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
       try {
         w = E(n);
       } catch (x) {
-        if (ue("Language definition for '{}' could not be registered.".replace("{}", c)), C)
-          ue(x);
+        if (de("Language definition for '{}' could not be registered.".replace("{}", c)), C)
+          de(x);
         else
           throw x;
         w = p;
@@ -1308,8 +1308,8 @@ https://github.com/highlightjs/highlight.js/issues/2277`), H = c, x = E), w === 
       // TODO: Remove with v12 API
       highlightBlock: mt,
       configure: lt,
-      initHighlighting: dt,
-      initHighlightingOnLoad: ut,
+      initHighlighting: ut,
+      initHighlightingOnLoad: dt,
       registerLanguage: gt,
       unregisterLanguage: ft,
       listLanguages: pt,
@@ -1491,7 +1491,7 @@ function ir(e) {
   }, i = pn, o = {
     begin: "<>",
     end: "</>"
-  }, s = /<[A-Za-z0-9\\._:-]+\s*\/>/, d = {
+  }, s = /<[A-Za-z0-9\\._:-]+\s*\/>/, u = {
     begin: /<[A-Za-z0-9\\._:-]+/,
     end: /\/[A-Za-z0-9\\._:-]+>|\/>/,
     /**
@@ -1513,12 +1513,12 @@ function ir(e) {
       }
       Q === ">" && (r(R, { after: Y }) || W.ignoreMatch());
       let ie;
-      const de = R.input.substring(Y);
-      if (ie = de.match(/^\s*=/)) {
+      const ue = R.input.substring(Y);
+      if (ie = ue.match(/^\s*=/)) {
         W.ignoreMatch();
         return;
       }
-      if ((ie = de.match(/^\s+extends\s+/)) && ie.index === 0) {
+      if ((ie = ue.match(/^\s+extends\s+/)) && ie.index === 0) {
         W.ignoreMatch();
         return;
       }
@@ -1927,18 +1927,18 @@ function ir(e) {
               { begin: o.begin, end: o.end },
               { match: s },
               {
-                begin: d.begin,
+                begin: u.begin,
                 // we carefully check the opening tag to see if it truly
                 // is a tag and not a false positive
-                "on:begin": d.isTrulyOpeningTag,
-                end: d.end
+                "on:begin": u.isTrulyOpeningTag,
+                end: u.end
               }
             ],
             subLanguage: "xml",
             contains: [
               {
-                begin: d.begin,
-                end: d.end,
+                begin: u.begin,
+                end: u.end,
                 skip: !0,
                 contains: ["self"]
               }
@@ -2148,7 +2148,7 @@ function ar(e) {
   }, i = Ce, o = {
     begin: "<>",
     end: "</>"
-  }, s = /<[A-Za-z0-9\\._:-]+\s*\/>/, d = {
+  }, s = /<[A-Za-z0-9\\._:-]+\s*\/>/, u = {
     begin: /<[A-Za-z0-9\\._:-]+/,
     end: /\/[A-Za-z0-9\\._:-]+>|\/>/,
     /**
@@ -2170,12 +2170,12 @@ function ar(e) {
       }
       Q === ">" && (r(R, { after: Y }) || W.ignoreMatch());
       let ie;
-      const de = R.input.substring(Y);
-      if (ie = de.match(/^\s*=/)) {
+      const ue = R.input.substring(Y);
+      if (ie = ue.match(/^\s*=/)) {
         W.ignoreMatch();
         return;
       }
-      if ((ie = de.match(/^\s+extends\s+/)) && ie.index === 0) {
+      if ((ie = ue.match(/^\s+extends\s+/)) && ie.index === 0) {
         W.ignoreMatch();
         return;
       }
@@ -2584,18 +2584,18 @@ function ar(e) {
               { begin: o.begin, end: o.end },
               { match: s },
               {
-                begin: d.begin,
+                begin: u.begin,
                 // we carefully check the opening tag to see if it truly
                 // is a tag and not a false positive
-                "on:begin": d.isTrulyOpeningTag,
-                end: d.end
+                "on:begin": u.isTrulyOpeningTag,
+                end: u.end
               }
             ],
             subLanguage: "xml",
             contains: [
               {
-                begin: d.begin,
-                end: d.end,
+                begin: u.begin,
+                end: u.end,
                 skip: !0,
                 contains: ["self"]
               }
@@ -2673,7 +2673,7 @@ function sr(e) {
       1: "keyword",
       3: "title.class"
     }
-  }, d = {
+  }, u = {
     beginKeywords: "interface",
     end: /\{/,
     excludeEnd: !0,
@@ -2731,7 +2731,7 @@ function sr(e) {
   ]), r.contains = r.contains.concat([
     N,
     s,
-    d,
+    u,
     M
     // Added for optional property assignment highlighting
   ]), S(r, "shebang", e.SHEBANG()), S(r, "use_strict", g);
@@ -2759,7 +2759,7 @@ function xn(e) {
         illegal: /\n/
       }
     ]
-  }, d = e.inherit(s, {
+  }, u = e.inherit(s, {
     begin: /\(/,
     end: /\)/
   }), g = e.inherit(e.APOS_STRING_MODE, { className: "string" }), m = e.inherit(e.QUOTE_STRING_MODE, { className: "string" }), b = {
@@ -2823,7 +2823,7 @@ function xn(e) {
           s,
           m,
           g,
-          d,
+          u,
           {
             begin: /\[/,
             end: /\]/,
@@ -2834,7 +2834,7 @@ function xn(e) {
                 end: />/,
                 contains: [
                   s,
-                  d,
+                  u,
                   m,
                   g
                 ]
@@ -2996,7 +2996,7 @@ function lr(e) {
     illegal: "\\S"
   };
 }
-const dr = (e) => ({
+const ur = (e) => ({
   IMPORTANT: {
     scope: "meta",
     begin: "!important"
@@ -3033,7 +3033,7 @@ const dr = (e) => ({
     className: "attr",
     begin: /--[A-Za-z_][A-Za-z0-9_-]*/
   }
-}), ur = [
+}), dr = [
   "a",
   "abbr",
   "address",
@@ -3154,7 +3154,7 @@ const dr = (e) => ({
   "foreignObject",
   "clipPath"
 ], fr = [
-  ...ur,
+  ...dr,
   ...gr
 ], pr = [
   "any-hover",
@@ -3804,7 +3804,7 @@ const dr = (e) => ({
   "zoom"
 ].sort().reverse();
 function mr(e) {
-  const t = e.regex, r = dr(e), i = { begin: /-(webkit|moz|ms|o)-(?=[a-z])/ }, o = "and or not only", s = /@-?\w[\w]*(-\w+)*/, d = "[a-zA-Z-][a-zA-Z0-9_-]*", g = [
+  const t = e.regex, r = ur(e), i = { begin: /-(webkit|moz|ms|o)-(?=[a-z])/ }, o = "and or not only", s = /@-?\w[\w]*(-\w+)*/, u = "[a-zA-Z-][a-zA-Z0-9_-]*", g = [
     e.APOS_STRING_MODE,
     e.QUOTE_STRING_MODE
   ];
@@ -3831,7 +3831,7 @@ function mr(e) {
       },
       {
         className: "selector-class",
-        begin: "\\." + d,
+        begin: "\\." + u,
         relevance: 0
       },
       r.ATTRIBUTE_SELECTOR_MODE,
@@ -3967,7 +3967,7 @@ function _r(e) {
     begin: "^[ 	]*([*+-]|(\\d+\\.))(?=\\s+)",
     end: "\\s+",
     excludeEnd: !0
-  }, d = {
+  }, u = {
     begin: /^\[[^\n]+\]:/,
     returnBegin: !0,
     contains: [
@@ -4130,7 +4130,7 @@ function _r(e) {
       },
       o,
       m,
-      d,
+      u,
       {
         //https://spec.commonmark.org/0.31.2/#entity-references
         scope: "literal",
@@ -4281,7 +4281,7 @@ function Nr(e) {
     "where",
     "with",
     "yield"
-  ], d = {
+  ], u = {
     keyword: o.concat(s),
     built_in: t,
     literal: i
@@ -4306,7 +4306,7 @@ function Nr(e) {
     className: "subst",
     begin: /\{/,
     end: /\}/,
-    keywords: d
+    keywords: u
   }, B = e.inherit(v, { illegal: /\n/ }), $ = {
     className: "string",
     begin: /\$"/,
@@ -4380,7 +4380,7 @@ function Nr(e) {
       "cs",
       "c#"
     ],
-    keywords: d,
+    keywords: u,
     illegal: /::/,
     contains: [
       e.COMMENT(
@@ -4479,7 +4479,7 @@ function Nr(e) {
         returnBegin: !0,
         end: /\s*[{;=]/,
         excludeEnd: !0,
-        keywords: d,
+        keywords: u,
         contains: [
           // prevents these from being highlighted `title`
           {
@@ -4502,7 +4502,7 @@ function Nr(e) {
             end: /\)/,
             excludeBegin: !0,
             excludeEnd: !0,
-            keywords: d,
+            keywords: u,
             relevance: 0,
             contains: [
               J,
@@ -4559,7 +4559,7 @@ function Tr(e) {
         2: "comment"
       }
     }
-  ), d = {
+  ), u = {
     begin: /<<-?\s*(?=\w+)/,
     starts: { contains: [
       e.END_SAME_AS_BEGIN({
@@ -4882,7 +4882,7 @@ function Tr(e) {
       P,
       S,
       s,
-      d,
+      u,
       $,
       g,
       m,
@@ -4928,9 +4928,9 @@ function wr(e) {
         }
       continue;
     }
-    const d = hn(s), g = s.endsWith("/>") || Sr.has(d), m = {
-      tag: d,
-      attrs: s.slice(s.indexOf(d) + d.length, s.endsWith("/>") ? s.length - 2 : s.length - 1),
+    const u = hn(s), g = s.endsWith("/>") || Sr.has(u), m = {
+      tag: u,
+      attrs: s.slice(s.indexOf(u) + u.length, s.endsWith("/>") ? s.length - 2 : s.length - 1),
       children: [],
       selfClosing: g
     };
@@ -5005,45 +5005,50 @@ const Bn = Lt(), xr = new Ct({
     breaks: !1
   }
 });
-async function Br(e, t, r, i) {
-  const o = (r ?? "markdown").toLowerCase(), s = i?.direction === "rtl" ? "rtl" : "ltr";
-  let d;
+async function $r(e, t, r, i) {
+  const o = (r ?? "markdown").toLowerCase(), s = Ir(i?.direction);
+  let u;
   if (o === "html")
-    d = t ?? "";
+    u = t ?? "";
   else {
     const m = o === "json" ? JSON.parse(t || '{"type":"doc","content":[]}') : xr.parse(t ?? "");
-    d = Jt({
+    u = Jt({
       extensions: Bn,
       content: m,
       staticEditorOptions: { textDirection: s }
     });
   }
-  e.innerHTML = d, i?.perBlockDirection && Or(e);
+  e.innerHTML = u, i?.perBlockDirection && Or(e);
   const g = e.parentElement;
-  g && (d ? g.dataset.rendered = "true" : delete g.dataset.rendered), i?.enableHighlight !== !1 && e.querySelectorAll("pre code").forEach((m) => {
+  g && (u ? g.dataset.rendered = "true" : delete g.dataset.rendered), i?.enableHighlight !== !1 && e.querySelectorAll("pre code").forEach((m) => {
     ne.highlightElement(m);
-  }), i?.enableMermaid !== !1 && e.querySelector("code.language-mermaid, .language-mermaid") && await Ir(e);
+  }), i?.enableMermaid !== !1 && e.querySelector("code.language-mermaid, .language-mermaid") && await Lr(e);
 }
-async function Ir(e) {
+function Ir(e) {
+  const t = (e ?? "ltr").toLowerCase();
+  return t === "rtl" || t === "auto" ? t : "ltr";
+}
+async function Lr(e) {
   const t = Array.from(e.querySelectorAll("code.language-mermaid, .language-mermaid"));
   if (t.length === 0)
     return;
-  const r = await import("./mermaid.min-CedFFtVe.js").then((o) => o.m);
+  const r = await import("./mermaid.min-BSczKcG-.js").then((o) => o.m);
   r.default.initialize({ startOnLoad: !1, securityLevel: "strict" });
   let i = 0;
   for (const o of t) {
-    const s = o.textContent ?? "", d = document.createElement("div");
-    d.className = "sb-mermaid";
+    const s = o.textContent ?? "", u = document.createElement("div");
+    u.className = "sb-mermaid";
     const g = `sb-mermaid-${i++}`;
     try {
       const { svg: m } = await r.default.render(g, s);
-      d.innerHTML = m, (o.closest("pre") ?? o).replaceWith(d);
+      u.innerHTML = m, (o.closest("pre") ?? o).replaceWith(u);
     } catch {
     }
   }
 }
 export {
-  Dr as c,
+  Ir as a,
+  Br as c,
   Qt as g,
-  Br as r
+  $r as r
 };
