@@ -12,6 +12,8 @@ A low-level container component for creating elevated or outlined surfaces with 
 | BorderRadius | string? | null | Custom border radius (CSS value) |
 | Padding | string? | null | Custom padding (CSS value) |
 | Class | string? | null | Additional CSS classes |
+| Style | string? | null | Inline styles merged after background, radius, padding, and outline |
+| AdditionalAttributes | Dictionary\<string, object\>? | null | Additional HTML attributes |
 
 ## Templates / Slots
 

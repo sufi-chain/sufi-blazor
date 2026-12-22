@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Drag-and-drop items no longer write diagnostic messages to the browser console.
 - File upload, tag input, and conversation composer use localized labels.
 - Map loading no longer writes a Leaflet CDN fallback message to the browser console.
+- Form, data, conversation, navigation, overlay, feedback, and builder chrome use localized defaults.
+- Unnamed radio groups keep one generated name, validation listeners dispose, and slug validation uses the typed draft.
+- Disabled nav items no longer navigate, non-modal drawers open without a modal backdrop, and the document viewer keeps `auto` text direction.
 
 ## [0.1.0-beta.14.0.0] - Unreleased
 

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restore library and tests
+        run: |
+          dotnet restore src/SufiChain.SufiBlazor/SufiChain.SufiBlazor.csproj
+          dotnet restore tests/SufiChain.SufiBlazor.Tests.csproj
+      - name: Build library and tests
+        run: |
+          dotnet build src/SufiChain.SufiBlazor/SufiChain.SufiBlazor.csproj -c Release --no-restore
+          dotnet build tests/SufiChain.SufiBlazor.Tests.csproj -c Release --no-restore
+      - name: Test
+        run: dotnet test tests/SufiChain.SufiBlazor.Tests.csproj -c Release --no-build --verbosity normal
+      - name: Pack
+        run: dotnet pack src/SufiChain.SufiBlazor/SufiChain.SufiBlazor.csproj -c Release --no-build -o artifacts
+
+  editors:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run check

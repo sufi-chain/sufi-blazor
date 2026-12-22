@@ -5,7 +5,7 @@ SufiBlazor uses **Microsoft.Extensions.Localization** so the component library w
 ## Overview
 
 - **No ABP dependency** — Sb does not reference ABP; localization is based on `IStringLocalizer<T>` and `.resx` files.
-- **Single resource** — `SufiBlazorResource` with embedded `.resx` (default English) and culture-specific `.resx` for **fa** (Persian) and **ar** (Arabic).
+- **Single resource** — `SufiBlazorResource` with embedded `.resx` (default English) and culture-specific `.resx` for **fa** (Persian), **ar** (Arabic), and **es** (Spanish).
 - **Host override** — Host apps can keep the built-in strings, add languages, or replace them via their own resource/JSON (e.g. ABP virtual JSON).
 
 ## Resource and Files
@@ -16,6 +16,7 @@ SufiBlazor uses **Microsoft.Extensions.Localization** so the component library w
 | Default (en) | `Localization/SufiBlazorResource.resx` |
 | Persian | `Localization/SufiBlazorResource.fa.resx` |
 | Arabic | `Localization/SufiBlazorResource.ar.resx` |
+| Spanish | `Localization/SufiBlazorResource.es.resx` |
 
 Components inject `IStringLocalizer<SufiBlazorResource>` (typically as `L`) and use `L["Key"]` or `L["Key", arg0, arg1]` for parameterized strings.
 
@@ -61,7 +62,7 @@ Callers can still pass an explicit value to override the default.
 | Page* | `FirstPage`, `ItemsPerPage`, `PageInfoFormat` | Pagination |
 | *Format | `PageAriaLabelFormat`, `PageInfoFormat`, `Opacity` | Strings with `{0}`, `{1}` placeholders |
 
-When adding new keys, add them to all three `.resx` files (default, `.fa.resx`, `.ar.resx`).
+When adding new keys, add them to all four `.resx` files (default, `.fa.resx`, `.ar.resx`, `.es.resx`).
 
 ## Resource Keys Reference
 
@@ -197,10 +198,11 @@ Components that use `L` and the keys above include:
 ## Adding a New Localized String
 
 1. **Choose a key** — Use PascalCase or the existing conventions (e.g. `Noun_Placeholder`, `Filter*`).
-2. **Add to all three .resx files** in `src/SufiChain.SufiBlazor/Localization/` (repo root: `independent-projects/sufi-blazor/src/SufiChain.SufiBlazor/Localization/`):
+2. **Add to all four .resx files** in `src/SufiChain.SufiBlazor/Localization/` (repo root: `independent-projects/sufi-blazor/src/SufiChain.SufiBlazor/Localization/`):
    - `SufiBlazorResource.resx` (default/en)
    - `SufiBlazorResource.fa.resx`
    - `SufiBlazorResource.ar.resx`
+   - `SufiBlazorResource.es.resx`
 3. **Use in component:** `@L["YourKey"]` or `@(YourParameter ?? L["YourKey"])`.
 4. If the component does not yet inject the localizer, add `@inject IStringLocalizer<SufiBlazorResource> L`.
 
