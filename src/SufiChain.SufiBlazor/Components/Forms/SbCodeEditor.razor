@@ -12,7 +12,7 @@
         <SbEditorToolbar Items="_toolbarItems"
                          State="_state"
                          Disabled="@(Disabled || ReadOnly)"
-                         AriaLabel="@ToolbarAriaLabel"
+                         AriaLabel="@EffectiveToolbarAriaLabel"
                          Class="sb-editor__toolbar--code"
                          Localizer="L"
                          OnItemClick="OnToolbarItemClickAsync" />
@@ -35,7 +35,7 @@
              dir="ltr"
              role="textbox"
              aria-multiline="true"
-             aria-label="@(Placeholder ?? EditorAriaLabel)"
+             aria-label="@(Placeholder ?? EffectiveEditorAriaLabel)"
              aria-readonly="@(ReadOnly ? "true" : "false")"
              aria-disabled="@(Disabled ? "true" : "false")"></div>
     }

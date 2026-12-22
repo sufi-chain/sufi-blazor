@@ -1,10 +1,11 @@
 @namespace SufiChain.SufiBlazor.Components.Forms.Editor
+@inject IStringLocalizer<SufiBlazorResource> L
 
 @if (Open)
 {
-    <div class="sb-editor-ai-menu" role="dialog" aria-label="@Title">
+    <div class="sb-editor-ai-menu" role="dialog" aria-label="@EffectiveTitle">
         <SbStack Direction="SbStackDirection.Column" Gap="2">
-            <SbText Weight="SbFontWeight.Semibold">@Title</SbText>
+            <SbText Weight="SbFontWeight.Semibold">@EffectiveTitle</SbText>
             @if (!string.IsNullOrWhiteSpace(StatusText))
             {
                 <SbEditorAiStatusPill Text="@StatusText" />
@@ -12,11 +13,11 @@
             <SbTextArea Value="@Prompt"
                         ValueChanged="OnPromptChangedAsync"
                         Rows="3"
-                        Placeholder="@Placeholder"
+                        Placeholder="@EffectivePlaceholder"
                         Disabled="@Busy" />
             <SbStack Direction="SbStackDirection.Row" Gap="2" Justify="SbJustify.End">
-                <SbButton Variant="SbButtonVariant.Outline" OnClick="OnCancel">@CancelText</SbButton>
-                <SbButton Color="SbColor.Primary" OnClick="OnSubmit" Disabled="@Busy">@SubmitText</SbButton>
+                <SbButton Variant="SbButtonVariant.Outline" OnClick="OnCancel">@EffectiveCancelText</SbButton>
+                <SbButton Color="SbColor.Primary" OnClick="OnSubmit" Disabled="@Busy">@EffectiveSubmitText</SbButton>
             </SbStack>
         </SbStack>
     </div>

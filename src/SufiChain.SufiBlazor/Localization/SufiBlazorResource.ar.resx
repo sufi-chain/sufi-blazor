@@ -248,4 +248,24 @@
   <data name="Today" xml:space="preserve"><value>اليوم</value></data>
   <data name="Am" xml:space="preserve"><value>ص</value></data>
   <data name="Pm" xml:space="preserve"><value>م</value></data>
+  <data name="Discard" xml:space="preserve"><value>تجاهل</value></data>
+  <data name="EditorToolbar" xml:space="preserve"><value>شريط أدوات المحرر</value></data>
+  <data name="RichTextEditor" xml:space="preserve"><value>محرر النص المنسق</value></data>
+  <data name="CodeEditorToolbar" xml:space="preserve"><value>شريط أدوات محرر التعليمات البرمجية</value></data>
+  <data name="CodeEditor" xml:space="preserve"><value>محرر التعليمات البرمجية</value></data>
+  <data name="DocumentDiffEditor" xml:space="preserve"><value>محرر فروقات المستند</value></data>
+  <data name="EditorSelectionToolbar" xml:space="preserve"><value>شريط أدوات التحديد</value></data>
+  <data name="EditorInsertBlock" xml:space="preserve"><value>إدراج كتلة</value></data>
+  <data name="EditorUrl" xml:space="preserve"><value>الرابط</value></data>
+  <data name="EditorText" xml:space="preserve"><value>النص</value></data>
+  <data name="EditorImageUrl" xml:space="preserve"><value>رابط الصورة</value></data>
+  <data name="EditorAltText" xml:space="preserve"><value>النص البديل</value></data>
+  <data name="EditorInsert" xml:space="preserve"><value>إدراج</value></data>
+  <data name="EditorWordCount" xml:space="preserve"><value>{0} كلمات</value></data>
+  <data name="EditorCharacterCount" xml:space="preserve"><value>{0} أحرف</value></data>
+  <data name="EditorAiNotConfigured" xml:space="preserve"><value>الذكاء الاصطناعي غير مهيأ.</value></data>
+  <data name="EditorWorking" xml:space="preserve"><value>جارٍ العمل…</value></data>
+  <data name="EditorAiFailed" xml:space="preserve"><value>فشل طلب الذكاء الاصطناعي.</value></data>
+  <data name="EditorAiPromptPlaceholder" xml:space="preserve"><value>صف التغيير…</value></data>
+  <data name="EditorAiRun" xml:space="preserve"><value>تشغيل</value></data>
 </root>

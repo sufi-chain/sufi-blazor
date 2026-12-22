@@ -72,25 +72,25 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
     [Parameter] public string? Style { get; set; }
     [Parameter] public bool ShowCharacterCount { get; set; }
     [Parameter] public bool ShowWordCount { get; set; }
-    [Parameter] public string WordCountFormat { get; set; } = "{0} words";
-    [Parameter] public string CharacterCountFormat { get; set; } = "{0} characters";
-    [Parameter] public string ToolbarAriaLabel { get; set; } = "Editor toolbar";
-    [Parameter] public string EditorAriaLabel { get; set; } = "Rich text editor";
+    [Parameter] public string? WordCountFormat { get; set; }
+    [Parameter] public string? CharacterCountFormat { get; set; }
+    [Parameter] public string? ToolbarAriaLabel { get; set; }
+    [Parameter] public string? EditorAriaLabel { get; set; }
     [Parameter] public EventCallback<string> OnShortcut { get; set; }
     [Parameter] public EventCallback OnChange { get; set; }
     [Parameter] public EventCallback OnFocus { get; set; }
     [Parameter] public EventCallback OnBlur { get; set; }
-    [Parameter] public string LinkDialogTitle { get; set; } = "Insert link";
-    [Parameter] public string ImageDialogTitle { get; set; } = "Insert image";
-    [Parameter] public string UrlLabel { get; set; } = "URL";
-    [Parameter] public string LinkTextLabel { get; set; } = "Text";
-    [Parameter] public string ImageUrlLabel { get; set; } = "Image URL";
-    [Parameter] public string AltTextLabel { get; set; } = "Alt text";
+    [Parameter] public string? LinkDialogTitle { get; set; }
+    [Parameter] public string? ImageDialogTitle { get; set; }
+    [Parameter] public string? UrlLabel { get; set; }
+    [Parameter] public string? LinkTextLabel { get; set; }
+    [Parameter] public string? ImageUrlLabel { get; set; }
+    [Parameter] public string? AltTextLabel { get; set; }
     [Parameter] public string? CancelText { get; set; }
     [Parameter] public string? ApplyText { get; set; }
-    [Parameter] public string InsertText { get; set; } = "Insert";
-    [Parameter] public string BubbleMenuAriaLabel { get; set; } = "Selection toolbar";
-    [Parameter] public string SlashMenuAriaLabel { get; set; } = "Insert block";
+    [Parameter] public string? InsertText { get; set; }
+    [Parameter] public string? BubbleMenuAriaLabel { get; set; }
+    [Parameter] public string? SlashMenuAriaLabel { get; set; }
     [Parameter] public string? AiHooshvareKey { get; set; }
 
     /// <summary>
@@ -103,6 +103,20 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
         RightToLeft ?? CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
 
     private bool IsReadOnly => ReadOnly || Mode == SbEditorMode.ReadOnly;
+
+    private string EffectiveWordCountFormat => WordCountFormat ?? L["EditorWordCount"];
+    private string EffectiveCharacterCountFormat => CharacterCountFormat ?? L["EditorCharacterCount"];
+    private string EffectiveToolbarAriaLabel => ToolbarAriaLabel ?? L["EditorToolbar"];
+    private string EffectiveEditorAriaLabel => EditorAriaLabel ?? L["RichTextEditor"];
+    private string EffectiveLinkDialogTitle => LinkDialogTitle ?? L["Editor:Link"];
+    private string EffectiveImageDialogTitle => ImageDialogTitle ?? L["Editor:Image"];
+    private string EffectiveUrlLabel => UrlLabel ?? L["EditorUrl"];
+    private string EffectiveLinkTextLabel => LinkTextLabel ?? L["EditorText"];
+    private string EffectiveImageUrlLabel => ImageUrlLabel ?? L["EditorImageUrl"];
+    private string EffectiveAltTextLabel => AltTextLabel ?? L["EditorAltText"];
+    private string EffectiveInsertText => InsertText ?? L["EditorInsert"];
+    private string EffectiveBubbleMenuAriaLabel => BubbleMenuAriaLabel ?? L["EditorSelectionToolbar"];
+    private string EffectiveSlashMenuAriaLabel => SlashMenuAriaLabel ?? L["EditorInsertBlock"];
 
     private bool ShowBubbleMenu =>
         Features.HasFlag(SbEditorFeatures.BubbleMenu) && !IsReadOnly;
@@ -523,11 +537,11 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
         var assistant = ServiceProvider.GetService<ISbEditorAiAssistant>();
         if (assistant == null)
         {
-            _aiStatus = "AI is not configured.";
+            _aiStatus = L["EditorAiNotConfigured"];
             return;
         }
 
-        _aiStatus = "Working...";
+        _aiStatus = L["EditorWorking"];
         var selection = await GetSelectionAsync();
         var document = await GetDocumentAsync(EffectiveFormat);
         try
@@ -564,7 +578,7 @@ public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEdit
         }
         catch (Exception)
         {
-            _aiStatus = "AI request failed.";
+            _aiStatus = L["EditorAiFailed"];
         }
     }
 

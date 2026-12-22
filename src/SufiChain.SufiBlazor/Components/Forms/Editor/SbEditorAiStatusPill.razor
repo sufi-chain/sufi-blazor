@@ -1,3 +1,4 @@
 @namespace SufiChain.SufiBlazor.Components.Forms.Editor
+@inject IStringLocalizer<SufiBlazorResource> L
 
-<span class="sb-editor-ai-pill" aria-live="polite">@Text</span>
+<span class="sb-editor-ai-pill" aria-live="polite">@(Text ?? L["EditorWorking"])</span>

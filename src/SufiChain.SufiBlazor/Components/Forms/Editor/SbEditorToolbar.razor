@@ -3,7 +3,7 @@
 @using SufiChain.SufiBlazor.Localization
 @using Microsoft.Extensions.Localization
 
-<div class="@GetToolbarClass()" role="toolbar" aria-label="@AriaLabel">
+<div class="@GetToolbarClass()" role="toolbar" aria-label="@EffectiveAriaLabel">
     @foreach (var item in VisibleItems)
     {
         @if (item.IsSeparator)
@@ -47,11 +47,14 @@
     [Parameter] public IReadOnlyList<EditorToolbarItem> Items { get; set; } = Array.Empty<EditorToolbarItem>();
     [Parameter] public EditorState? State { get; set; }
     [Parameter] public bool Disabled { get; set; }
-    [Parameter] public string AriaLabel { get; set; } = "Editor toolbar";
+    [Parameter] public string? AriaLabel { get; set; }
     [Parameter] public IStringLocalizer<SufiBlazorResource>? Localizer { get; set; }
     [Parameter] public EventCallback<EditorToolbarItem> OnItemClick { get; set; }
     [Parameter] public EventCallback<(EditorToolbarItem Item, string? Value)> OnSelectChanged { get; set; }
     [Parameter] public string? Class { get; set; }
+
+    private string EffectiveAriaLabel =>
+        AriaLabel ?? Localizer?["EditorToolbar"] ?? "Editor toolbar";
 
     private string GetToolbarClass() =>
         string.IsNullOrWhiteSpace(Class) ? "sb-editor__toolbar" : $"sb-editor__toolbar {Class}";

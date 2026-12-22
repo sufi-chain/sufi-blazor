@@ -248,4 +248,24 @@
   <data name="Today" xml:space="preserve"><value>Hoy</value></data>
   <data name="Am" xml:space="preserve"><value>a. m.</value></data>
   <data name="Pm" xml:space="preserve"><value>p. m.</value></data>
+  <data name="Discard" xml:space="preserve"><value>Descartar</value></data>
+  <data name="EditorToolbar" xml:space="preserve"><value>Barra de herramientas del editor</value></data>
+  <data name="RichTextEditor" xml:space="preserve"><value>Editor de texto enriquecido</value></data>
+  <data name="CodeEditorToolbar" xml:space="preserve"><value>Barra de herramientas del editor de código</value></data>
+  <data name="CodeEditor" xml:space="preserve"><value>Editor de código</value></data>
+  <data name="DocumentDiffEditor" xml:space="preserve"><value>Editor de diferencias del documento</value></data>
+  <data name="EditorSelectionToolbar" xml:space="preserve"><value>Barra de herramientas de selección</value></data>
+  <data name="EditorInsertBlock" xml:space="preserve"><value>Insertar bloque</value></data>
+  <data name="EditorUrl" xml:space="preserve"><value>URL</value></data>
+  <data name="EditorText" xml:space="preserve"><value>Texto</value></data>
+  <data name="EditorImageUrl" xml:space="preserve"><value>URL de la imagen</value></data>
+  <data name="EditorAltText" xml:space="preserve"><value>Texto alternativo</value></data>
+  <data name="EditorInsert" xml:space="preserve"><value>Insertar</value></data>
+  <data name="EditorWordCount" xml:space="preserve"><value>{0} palabras</value></data>
+  <data name="EditorCharacterCount" xml:space="preserve"><value>{0} caracteres</value></data>
+  <data name="EditorAiNotConfigured" xml:space="preserve"><value>La IA no está configurada.</value></data>
+  <data name="EditorWorking" xml:space="preserve"><value>Trabajando…</value></data>
+  <data name="EditorAiFailed" xml:space="preserve"><value>La solicitud de IA falló.</value></data>
+  <data name="EditorAiPromptPlaceholder" xml:space="preserve"><value>Describe el cambio…</value></data>
+  <data name="EditorAiRun" xml:space="preserve"><value>Ejecutar</value></data>
 </root>

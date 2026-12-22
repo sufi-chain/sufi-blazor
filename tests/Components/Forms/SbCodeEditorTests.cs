@@ -40,6 +40,7 @@ public class SbCodeEditorTests : BunitContext
         var cut = Render<SbCodeEditor>(p => p.Add(x => x.HideToolbar, false));
 
         Assert.NotNull(cut.Find(".sb-editor__toolbar--code"));
+        Assert.Equal("CodeEditorToolbar", cut.Find(".sb-editor__toolbar--code").GetAttribute("aria-label"));
     }
 
     [Fact]

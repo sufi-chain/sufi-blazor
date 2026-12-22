@@ -19,7 +19,7 @@
         <SbEditorToolbar Items="_toolbarItems"
                          State="_state"
                          Disabled="@(Disabled || ReadOnly)"
-                         AriaLabel="@ToolbarAriaLabel"
+                         AriaLabel="@EffectiveToolbarAriaLabel"
                          Class="sb-editor__toolbar--main"
                          Localizer="L"
                          OnItemClick="OnToolbarItemClickAsync"
@@ -42,7 +42,7 @@
              class="sb-editor__content"
              role="textbox"
              aria-multiline="true"
-             aria-label="@(Placeholder ?? EditorAriaLabel)"
+             aria-label="@(Placeholder ?? EffectiveEditorAriaLabel)"
              aria-readonly="@((ReadOnly || Mode == SbEditorMode.ReadOnly) ? "true" : "false")"
              aria-disabled="@(Disabled ? "true" : "false")"></div>
         @if (ShowBubbleMenu)
@@ -53,7 +53,7 @@
                 <SbEditorToolbar Items="_bubbleItems"
                                  State="_state"
                                  Disabled="@(Disabled || ReadOnly)"
-                                 AriaLabel="@BubbleMenuAriaLabel"
+                                 AriaLabel="@EffectiveBubbleMenuAriaLabel"
                                  Class="sb-editor__toolbar--bubble"
                                  Localizer="L"
                                  OnItemClick="OnToolbarItemClickAsync"
@@ -65,13 +65,14 @@
             <SbButton Size="SbSize.Sm"
                       Variant="SbButtonVariant.Ghost"
                       Class="sb-editor__slash-trigger"
-                      AriaLabel="@SlashMenuAriaLabel"
+                      AriaLabel="@EffectiveSlashMenuAriaLabel"
                       OnClick="ToggleSlashMenu">
                 +
             </SbButton>
             <SbEditorSlashMenu Open="_slashMenuOpen"
                                Items="_slashItems"
-                               AriaLabel="@SlashMenuAriaLabel"
+                               AriaLabel="@EffectiveSlashMenuAriaLabel"
+                               Localizer="L"
                                OnItemClick="OnSlashItemClickAsync" />
         }
     }
@@ -82,8 +83,8 @@
                         CharacterCount="_state.CharacterCount"
                         ShowWordCount="ShowWordCount"
                         ShowCharacterCount="ShowCharacterCount"
-                        WordCountFormat="@WordCountFormat"
-                        CharacterCountFormat="@CharacterCountFormat" />
+                        WordCountFormat="@EffectiveWordCountFormat"
+                        CharacterCountFormat="@EffectiveCharacterCountFormat" />
     }
 </div>
 
@@ -113,16 +114,16 @@
 
 <SbDialog Open="_linkDialogOpen"
           OpenChanged="OnLinkDialogOpenChanged"
-          Title="@LinkDialogTitle"
+          Title="@EffectiveLinkDialogTitle"
           Size="SbDialogSize.Sm">
     <ChildContent>
         <div class="sb-editor__link-dialog">
             <div class="sb-editor__link-dialog-field">
-                <label for="rte-link-url">@UrlLabel</label>
+                <label for="rte-link-url">@EffectiveUrlLabel</label>
                 <input id="rte-link-url" type="url" class="sb-editor__link-input" placeholder="https://" @bind="_linkUrl" />
             </div>
             <div class="sb-editor__link-dialog-field">
-                <label for="rte-link-text">@LinkTextLabel</label>
+                <label for="rte-link-text">@EffectiveLinkTextLabel</label>
                 <input id="rte-link-text" type="text" class="sb-editor__link-input" @bind="_linkText" />
             </div>
         </div>
@@ -137,16 +138,16 @@
 
 <SbDialog Open="_imageDialogOpen"
           OpenChanged="OnImageDialogOpenChanged"
-          Title="@ImageDialogTitle"
+          Title="@EffectiveImageDialogTitle"
           Size="SbDialogSize.Sm">
     <ChildContent>
         <div class="sb-editor__link-dialog">
             <div class="sb-editor__link-dialog-field">
-                <label for="rte-image-url">@ImageUrlLabel</label>
+                <label for="rte-image-url">@EffectiveImageUrlLabel</label>
                 <input id="rte-image-url" type="url" class="sb-editor__link-input" placeholder="https://" @bind="_imageUrl" />
             </div>
             <div class="sb-editor__link-dialog-field">
-                <label for="rte-image-alt">@AltTextLabel</label>
+                <label for="rte-image-alt">@EffectiveAltTextLabel</label>
                 <input id="rte-image-alt" type="text" class="sb-editor__link-input" @bind="_imageAlt" />
             </div>
         </div>
@@ -154,7 +155,7 @@
     <Footer>
         <SbStack Direction="SbStackDirection.Row" Gap="2" Justify="SbJustify.End">
             <SbButton Variant="SbButtonVariant.Outline" OnClick="CloseImageDialogAsync">@(CancelText ?? L["Cancel"])</SbButton>
-            <SbButton Variant="SbButtonVariant.Solid" OnClick="ApplyImageAsync">@InsertText</SbButton>
+            <SbButton Variant="SbButtonVariant.Solid" OnClick="ApplyImageAsync">@EffectiveInsertText</SbButton>
         </SbStack>
     </Footer>
 </SbDialog>

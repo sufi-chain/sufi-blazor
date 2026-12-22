@@ -2,6 +2,7 @@
 @using SufiChain.SufiBlazor.Contracts.Editors
 @implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="@GetContainerClass()" style="@GetContainerStyle()" dir="ltr">
     @if (_useFallback)
@@ -17,14 +18,14 @@
     }
     else
     {
-        <div @ref="_editorContainer" class="sb-diff-editor__content" dir="ltr" role="group" aria-label="@AriaLabel"></div>
+        <div @ref="_editorContainer" class="sb-diff-editor__content" dir="ltr" role="group" aria-label="@EffectiveAriaLabel"></div>
     }
 
     @if (ShowApplyDiscard)
     {
         <SbStack Direction="SbStackDirection.Row" Gap="2" Justify="SbJustify.End" Class="sb-diff-editor__actions">
-            <SbButton Variant="SbButtonVariant.Outline" OnClick="OnDiscard">@DiscardText</SbButton>
-            <SbButton Color="SbColor.Primary" OnClick="OnApply">@ApplyText</SbButton>
+            <SbButton Variant="SbButtonVariant.Outline" OnClick="OnDiscard">@EffectiveDiscardText</SbButton>
+            <SbButton Color="SbColor.Primary" OnClick="OnApply">@EffectiveApplyText</SbButton>
         </SbStack>
     }
 </div>

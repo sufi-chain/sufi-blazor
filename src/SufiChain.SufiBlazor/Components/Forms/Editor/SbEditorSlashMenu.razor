@@ -1,9 +1,11 @@
 @namespace SufiChain.SufiBlazor.Components.Forms.Editor
 @using SufiChain.SufiBlazor.Contracts.Editors
+@using SufiChain.SufiBlazor.Localization
+@using Microsoft.Extensions.Localization
 
 @if (Open)
 {
-    <div class="sb-editor-slash-menu" role="menu" aria-label="@AriaLabel">
+    <div class="sb-editor-slash-menu" role="menu" aria-label="@EffectiveAriaLabel">
         @foreach (var item in Items)
         {
             <button type="button"
@@ -14,7 +16,7 @@
                 {
                     <SbIcon Name="@item.IconName" Size="SbSize.Sm" />
                 }
-                <span>@(item.Label ?? item.Tooltip ?? item.Id)</span>
+                <span>@ResolveLabel(item)</span>
             </button>
         }
     </div>

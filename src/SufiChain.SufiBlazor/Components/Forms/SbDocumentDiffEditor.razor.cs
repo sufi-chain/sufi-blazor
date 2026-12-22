@@ -31,12 +31,16 @@ public partial class SbDocumentDiffEditor : ComponentBase, IAsyncDisposable
     [Parameter] public bool ShowApplyDiscard { get; set; }
     [Parameter] public EventCallback OnApply { get; set; }
     [Parameter] public EventCallback OnDiscard { get; set; }
-    [Parameter] public string ApplyText { get; set; } = "Apply";
-    [Parameter] public string DiscardText { get; set; } = "Discard";
+    [Parameter] public string? ApplyText { get; set; }
+    [Parameter] public string? DiscardText { get; set; }
     [Parameter] public string? MinHeight { get; set; } = "360px";
     [Parameter] public string? Class { get; set; }
     [Parameter] public string? Style { get; set; }
-    [Parameter] public string AriaLabel { get; set; } = "Document diff editor";
+    [Parameter] public string? AriaLabel { get; set; }
+
+    private string EffectiveApplyText => ApplyText ?? L["Apply"];
+    private string EffectiveDiscardText => DiscardText ?? L["Discard"];
+    private string EffectiveAriaLabel => AriaLabel ?? L["DocumentDiffEditor"];
 
     protected override async Task OnParametersSetAsync()
     {

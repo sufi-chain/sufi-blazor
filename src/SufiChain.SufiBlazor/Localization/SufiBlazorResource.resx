@@ -248,4 +248,24 @@
   <data name="Today" xml:space="preserve"><value>Today</value></data>
   <data name="Am" xml:space="preserve"><value>AM</value></data>
   <data name="Pm" xml:space="preserve"><value>PM</value></data>
+  <data name="Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="EditorToolbar" xml:space="preserve"><value>Editor toolbar</value></data>
+  <data name="RichTextEditor" xml:space="preserve"><value>Rich text editor</value></data>
+  <data name="CodeEditorToolbar" xml:space="preserve"><value>Code editor toolbar</value></data>
+  <data name="CodeEditor" xml:space="preserve"><value>Code editor</value></data>
+  <data name="DocumentDiffEditor" xml:space="preserve"><value>Document diff editor</value></data>
+  <data name="EditorSelectionToolbar" xml:space="preserve"><value>Selection toolbar</value></data>
+  <data name="EditorInsertBlock" xml:space="preserve"><value>Insert block</value></data>
+  <data name="EditorUrl" xml:space="preserve"><value>URL</value></data>
+  <data name="EditorText" xml:space="preserve"><value>Text</value></data>
+  <data name="EditorImageUrl" xml:space="preserve"><value>Image URL</value></data>
+  <data name="EditorAltText" xml:space="preserve"><value>Alt text</value></data>
+  <data name="EditorInsert" xml:space="preserve"><value>Insert</value></data>
+  <data name="EditorWordCount" xml:space="preserve"><value>{0} words</value></data>
+  <data name="EditorCharacterCount" xml:space="preserve"><value>{0} characters</value></data>
+  <data name="EditorAiNotConfigured" xml:space="preserve"><value>AI is not configured.</value></data>
+  <data name="EditorWorking" xml:space="preserve"><value>Working…</value></data>
+  <data name="EditorAiFailed" xml:space="preserve"><value>AI request failed.</value></data>
+  <data name="EditorAiPromptPlaceholder" xml:space="preserve"><value>Describe the change…</value></data>
+  <data name="EditorAiRun" xml:space="preserve"><value>Run</value></data>
 </root>

@@ -51,8 +51,11 @@ public partial class SbCodeEditor : ComponentBase, IAsyncDisposable, ISbEditorDo
     [Parameter] public EventCallback<bool> JsonValidChanged { get; set; }
     [Parameter] public EventCallback<bool> DirtyChanged { get; set; }
     [Parameter] public EventCallback<string> OnShortcut { get; set; }
-    [Parameter] public string ToolbarAriaLabel { get; set; } = "Code editor toolbar";
-    [Parameter] public string EditorAriaLabel { get; set; } = "Code editor";
+    [Parameter] public string? ToolbarAriaLabel { get; set; }
+    [Parameter] public string? EditorAriaLabel { get; set; }
+
+    private string EffectiveToolbarAriaLabel => ToolbarAriaLabel ?? L["CodeEditorToolbar"];
+    private string EffectiveEditorAriaLabel => EditorAriaLabel ?? L["CodeEditor"];
 
     public bool IsJsonValid => _jsonValid;
 

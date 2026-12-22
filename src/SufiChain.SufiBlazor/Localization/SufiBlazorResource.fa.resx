@@ -248,4 +248,24 @@
   <data name="Today" xml:space="preserve"><value>امروز</value></data>
   <data name="Am" xml:space="preserve"><value>ق.ظ</value></data>
   <data name="Pm" xml:space="preserve"><value>ب.ظ</value></data>
+  <data name="Discard" xml:space="preserve"><value>صرف‌نظر</value></data>
+  <data name="EditorToolbar" xml:space="preserve"><value>نوار ابزار ویرایشگر</value></data>
+  <data name="RichTextEditor" xml:space="preserve"><value>ویرایشگر متن غنی</value></data>
+  <data name="CodeEditorToolbar" xml:space="preserve"><value>نوار ابزار ویرایشگر کد</value></data>
+  <data name="CodeEditor" xml:space="preserve"><value>ویرایشگر کد</value></data>
+  <data name="DocumentDiffEditor" xml:space="preserve"><value>ویرایشگر تفاوت سند</value></data>
+  <data name="EditorSelectionToolbar" xml:space="preserve"><value>نوار ابزار انتخاب</value></data>
+  <data name="EditorInsertBlock" xml:space="preserve"><value>درج بلوک</value></data>
+  <data name="EditorUrl" xml:space="preserve"><value>نشانی</value></data>
+  <data name="EditorText" xml:space="preserve"><value>متن</value></data>
+  <data name="EditorImageUrl" xml:space="preserve"><value>نشانی تصویر</value></data>
+  <data name="EditorAltText" xml:space="preserve"><value>متن جایگزین</value></data>
+  <data name="EditorInsert" xml:space="preserve"><value>درج</value></data>
+  <data name="EditorWordCount" xml:space="preserve"><value>{0} واژه</value></data>
+  <data name="EditorCharacterCount" xml:space="preserve"><value>{0} نویسه</value></data>
+  <data name="EditorAiNotConfigured" xml:space="preserve"><value>هوش مصنوعی پیکربندی نشده است.</value></data>
+  <data name="EditorWorking" xml:space="preserve"><value>در حال انجام…</value></data>
+  <data name="EditorAiFailed" xml:space="preserve"><value>درخواست هوش مصنوعی ناموفق بود.</value></data>
+  <data name="EditorAiPromptPlaceholder" xml:space="preserve"><value>تغییر را توصیف کنید…</value></data>
+  <data name="EditorAiRun" xml:space="preserve"><value>اجرا</value></data>
 </root>

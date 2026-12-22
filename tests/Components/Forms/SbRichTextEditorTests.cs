@@ -92,7 +92,7 @@ public class SbRichTextEditorTests : BunitContext
         // Assert
         var footer = cut.Find(".sb-editor__footer");
         Assert.NotNull(footer);
-        Assert.Contains("0 characters", cut.Markup);
+        Assert.Contains("EditorCharacterCount", cut.Markup);
     }
 
     [Fact]
@@ -104,7 +104,7 @@ public class SbRichTextEditorTests : BunitContext
         // Assert
         var footer = cut.Find(".sb-editor__footer");
         Assert.NotNull(footer);
-        Assert.Contains("0 words", cut.Markup);
+        Assert.Contains("EditorWordCount", cut.Markup);
     }
 
     [Fact]
@@ -238,6 +238,15 @@ public class SbRichTextEditorTests : BunitContext
         // Assert
         var toolbar = cut.Find(".sb-editor__toolbar--main");
         Assert.Equal("Format text", toolbar.GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void UsesLocalizedToolbarAriaLabelByDefault()
+    {
+        var cut = RenderEditor();
+
+        var toolbar = cut.Find(".sb-editor__toolbar--main");
+        Assert.Equal("EditorToolbar", toolbar.GetAttribute("aria-label"));
     }
 
     [Fact]

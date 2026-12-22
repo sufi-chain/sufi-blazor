@@ -59,5 +59,7 @@ public class SbDocumentDiffEditorTests : BunitContext
         var cut = Render<SbDocumentDiffEditor>(p => p.Add(x => x.ShowApplyDiscard, true));
 
         Assert.NotNull(cut.Find(".sb-diff-editor__actions"));
+        Assert.Contains("Discard", cut.Markup);
+        Assert.Contains("Apply", cut.Markup);
     }
 }
