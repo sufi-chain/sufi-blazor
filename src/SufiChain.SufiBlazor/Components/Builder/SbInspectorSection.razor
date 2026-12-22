@@ -1,7 +1,7 @@
 @namespace SufiChain.SufiBlazor.Components.Builder
 
 <div class="sb-inspector-section @(_isExpanded ? "sb-inspector-section--expanded" : "") @Class">
-    <button type="button" class="sb-inspector-section__header" @onclick="ToggleExpand">
+    <button type="button" class="sb-inspector-section__header" @onclick="ToggleExpand" aria-expanded="@_isExpanded">
         <span class="sb-inspector-section__chevron">@(_isExpanded ? "▼" : "▶")</span>
         <span class="sb-inspector-section__title">@Title</span>
         @if (Badge != null)

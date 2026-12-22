@@ -1,11 +1,12 @@
 @namespace SufiChain.SufiBlazor.Components.Builder
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-drag-handle @(Disabled ? "sb-drag-handle--disabled" : "") @Class"
      draggable="@(!Disabled)"
      @ondragstart="OnDragStart"
      @ondragend="OnDragEnd"
      role="button"
-     aria-label="@AriaLabel"
+     aria-label="@(AriaLabel ?? L["DragToReorder"])"
      tabindex="@(Disabled ? -1 : 0)"
      @onkeydown="OnKeyDown">
     @if (ChildContent != null)
@@ -41,7 +42,7 @@
     /// Accessibility label.
     /// </summary>
     [Parameter]
-    public string AriaLabel { get; set; } = "Drag to reorder";
+    public string? AriaLabel { get; set; }
     
     /// <summary>
     /// Callback when drag starts.

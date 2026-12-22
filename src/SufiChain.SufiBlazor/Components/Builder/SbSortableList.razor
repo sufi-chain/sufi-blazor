@@ -1,5 +1,6 @@
 @namespace SufiChain.SufiBlazor.Components.Builder
 @typeparam TItem
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-sortable-list @(Orientation == SbSortableOrientation.Horizontal ? "sb-sortable-list--horizontal" : "") @Class">
     @foreach (var (item, index) in Items.Select((item, i) => (item, i)))
@@ -29,7 +30,7 @@
                 <button type="button" 
                         class="sb-sortable-list__remove"
                         @onclick="() => RemoveItem(index)"
-                        aria-label="Remove">
+                        aria-label="@L["Remove"]">
                     ×
                 </button>
             }

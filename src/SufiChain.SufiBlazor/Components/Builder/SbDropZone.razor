@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Builder
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-dropzone @(_isDragOver ? "sb-dropzone--drag-over" : "") @(Disabled ? "sb-dropzone--disabled" : "") @Class"
      @ondragover="OnDragOver"
@@ -15,14 +16,14 @@
     {
         <div class="sb-dropzone__indicator">
             <span class="sb-dropzone__icon">+</span>
-            <span class="sb-dropzone__text">@DropText</span>
+            <span class="sb-dropzone__text">@(DropText ?? L["DropHere"])</span>
         </div>
     }
     else
     {
         <div class="sb-dropzone__placeholder">
             <span class="sb-dropzone__icon">↓</span>
-            <span class="sb-dropzone__text">@PlaceholderText</span>
+            <span class="sb-dropzone__text">@(PlaceholderText ?? L["DragItemsHere"])</span>
         </div>
     }
 </div>
@@ -46,13 +47,13 @@
     /// Placeholder text when empty.
     /// </summary>
     [Parameter]
-    public string PlaceholderText { get; set; } = "Drag items here";
+    public string? PlaceholderText { get; set; }
 
     /// <summary>
     /// Text shown during drag over.
     /// </summary>
     [Parameter]
-    public string DropText { get; set; } = "Drop here";
+    public string? DropText { get; set; }
 
     /// <summary>
     /// Accepted data types.

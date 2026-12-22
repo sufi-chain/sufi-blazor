@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Builder
+@using System.Globalization
 @implements IDisposable
 @inject IJSRuntime JSRuntime
 
@@ -157,9 +158,9 @@
         var styles = new List<string>();
         
         if (Width > 0)
-            styles.Add($"width: {Width}px");
+            styles.Add($"width: {Width.ToString(CultureInfo.InvariantCulture)}px");
         if (Height > 0)
-            styles.Add($"height: {Height}px");
+            styles.Add($"height: {Height.ToString(CultureInfo.InvariantCulture)}px");
             
         return string.Join("; ", styles);
     }

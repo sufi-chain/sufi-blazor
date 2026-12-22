@@ -2,13 +2,14 @@
 @implements IDisposable
 @implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-add-button-container @Class" @ref="_containerRef">
     <button type="button" 
             class="sb-add-button @(Variant.ToString().ToLower()) @(Size.ToString().ToLower()) @(_isOpen ? "sb-add-button--active" : "")"
             @onclick="Toggle"
             disabled="@Disabled"
-            aria-label="@AriaLabel"
+            aria-label="@(AriaLabel ?? L["AddItem"])"
             aria-expanded="@_isOpen">
         @if (Icon != null)
         {
@@ -98,7 +99,7 @@
     /// Accessibility label.
     /// </summary>
     [Parameter]
-    public string AriaLabel { get; set; } = "Add item";
+    public string? AriaLabel { get; set; }
     
     /// <summary>
     /// Callback when option is selected.

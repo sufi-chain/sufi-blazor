@@ -293,4 +293,9 @@
   <data name="StatusError" xml:space="preserve"><value>خطأ</value></data>
   <data name="StatusInfo" xml:space="preserve"><value>معلومة</value></data>
   <data name="StatusUnknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="AddItem" xml:space="preserve"><value>إضافة عنصر</value></data>
+  <data name="DragItemsHere" xml:space="preserve"><value>اسحب العناصر هنا</value></data>
+  <data name="DropHere" xml:space="preserve"><value>أفلت هنا</value></data>
+  <data name="DragToReorder" xml:space="preserve"><value>اسحب لإعادة الترتيب</value></data>
+  <data name="Properties" xml:space="preserve"><value>الخصائص</value></data>
 </root>

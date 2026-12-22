@@ -293,4 +293,9 @@
   <data name="StatusError" xml:space="preserve"><value>خطا</value></data>
   <data name="StatusInfo" xml:space="preserve"><value>اطلاع</value></data>
   <data name="StatusUnknown" xml:space="preserve"><value>نامشخص</value></data>
+  <data name="AddItem" xml:space="preserve"><value>افزودن مورد</value></data>
+  <data name="DragItemsHere" xml:space="preserve"><value>موارد را اینجا بکشید</value></data>
+  <data name="DropHere" xml:space="preserve"><value>اینجا رها کنید</value></data>
+  <data name="DragToReorder" xml:space="preserve"><value>برای جابه‌جایی بکشید</value></data>
+  <data name="Properties" xml:space="preserve"><value>ویژگی‌ها</value></data>
 </root>

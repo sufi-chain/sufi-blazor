@@ -1,16 +1,32 @@
+using System.Globalization;
 using Bunit;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Components.Rendering;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
 using SufiChain.SufiBlazor.Components.Builder;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Builder;
 
+file class DragSessionStubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] =>
+        new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
+
 public class SbDragSessionTests : BunitContext
 {
+    public SbDragSessionTests()
+    {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new DragSessionStubStringLocalizer());
+    }
+
     [Fact]
     public async Task DraggableItem_DragStart_BeginsSessionBeforeAnyJsCall()
     {

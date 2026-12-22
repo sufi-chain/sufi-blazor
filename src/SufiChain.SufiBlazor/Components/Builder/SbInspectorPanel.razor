@@ -1,11 +1,16 @@
 @namespace SufiChain.SufiBlazor.Components.Builder
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-inspector-panel @(Collapsed ? "sb-inspector-panel--collapsed" : "") @Class">
     <div class="sb-inspector-panel__header">
-        <h3 class="sb-inspector-panel__title">@Title</h3>
+        <h3 class="sb-inspector-panel__title">@(Title ?? L["Properties"])</h3>
         @if (Collapsible)
         {
-            <button type="button" class="sb-inspector-panel__toggle" @onclick="ToggleCollapse">
+            <button type="button"
+                    class="sb-inspector-panel__toggle"
+                    @onclick="ToggleCollapse"
+                    aria-expanded="@(!Collapsed)"
+                    aria-label="@(Collapsed ? L["Expand"] : L["Collapse"])">
                 @(Collapsed ? "▶" : "▼")
             </button>
         }
@@ -37,7 +42,7 @@
     /// Panel title.
     /// </summary>
     [Parameter]
-    public string Title { get; set; } = "Properties";
+    public string? Title { get; set; }
     
     /// <summary>
     /// Panel content.

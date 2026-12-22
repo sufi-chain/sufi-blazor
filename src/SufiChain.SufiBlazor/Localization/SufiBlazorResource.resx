@@ -293,4 +293,9 @@
   <data name="StatusError" xml:space="preserve"><value>Error</value></data>
   <data name="StatusInfo" xml:space="preserve"><value>Info</value></data>
   <data name="StatusUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="AddItem" xml:space="preserve"><value>Add item</value></data>
+  <data name="DragItemsHere" xml:space="preserve"><value>Drag items here</value></data>
+  <data name="DropHere" xml:space="preserve"><value>Drop here</value></data>
+  <data name="DragToReorder" xml:space="preserve"><value>Drag to reorder</value></data>
+  <data name="Properties" xml:space="preserve"><value>Properties</value></data>
 </root>

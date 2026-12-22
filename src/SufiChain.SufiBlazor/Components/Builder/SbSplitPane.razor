@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Builder
+@using System.Globalization
 @implements IDisposable
 @inject IJSRuntime JSRuntime
 
@@ -91,7 +92,7 @@
     {
         var size = isFirst ? _splitPosition : (100 - _splitPosition);
         var property = Orientation == SbSplitOrientation.Horizontal ? "width" : "height";
-        return $"{property}: calc({size}% - 4px)";
+        return $"{property}: calc({size.ToString(CultureInfo.InvariantCulture)}% - 4px)";
     }
     
     private async Task StartDrag(MouseEventArgs e)
