@@ -735,6 +735,22 @@ window.SufiBlazor = window.SufiBlazor || {};
     },
 
     /**
+     * Open dialog without a modal backdrop.
+     * @param {HTMLDialogElement} element - Dialog element
+     */
+    show: function (element) {
+      if (element && !element.open && typeof element.show === "function") {
+        if (!element._sbCloseBound) {
+          element.addEventListener("cancel", function (event) {
+            event.preventDefault();
+          });
+          element._sbCloseBound = true;
+        }
+        element.show();
+      }
+    },
+
+    /**
      * Close dialog
      * @param {HTMLDialogElement} element - Dialog element
      */

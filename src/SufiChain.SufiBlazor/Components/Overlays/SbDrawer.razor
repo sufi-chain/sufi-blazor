@@ -2,7 +2,6 @@
 @implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
 @inject IStringLocalizer<SufiBlazorResource> L
-@inject IStringLocalizer<SufiBlazorResource> L
 
 <dialog @ref="_dialogRef"
         class="@CssClass"
@@ -206,8 +205,7 @@
         }
         else
         {
-            // For non-modal, use show() - but we'll handle via CSS
-            await JSRuntime.InvokeVoidAsync("SufiBlazor.dialog.showModal", _dialogRef);
+            await JSRuntime.InvokeVoidAsync("SufiBlazor.dialog.show", _dialogRef);
         }
     }
 

@@ -13,6 +13,7 @@
         <span class="@TooltipCssClass" 
               role="tooltip"
               id="@_tooltipId"
+              style="@TooltipStyle"
               aria-hidden="@(!_isVisible)">
             @if (Content != null)
             {
@@ -94,6 +95,9 @@
             return string.Join(" ", classes);
         }
     }
+
+    private string? TooltipStyle =>
+        string.IsNullOrWhiteSpace(MaxWidth) ? null : $"max-width: {MaxWidth}";
 
     private void Show()
     {

@@ -21,7 +21,7 @@
             }
             
             <div class="sb-confirm-dialog__content">
-                <h3 class="sb-confirm-dialog__title">@Title</h3>
+                <h3 class="sb-confirm-dialog__title">@EffectiveTitle</h3>
                 @if (!string.IsNullOrEmpty(Message))
                 {
                     <p class="sb-confirm-dialog__message">@Message</p>
@@ -57,7 +57,9 @@
     /// Dialog title.
     /// </summary>
     [Parameter]
-    public string Title { get; set; } = "Confirm";
+    public string? Title { get; set; }
+
+    private string EffectiveTitle => Title ?? L["Confirm"];
     
     /// <summary>
     /// Dialog message.

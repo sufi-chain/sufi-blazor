@@ -241,6 +241,19 @@ public class SbDrawerTests : BunitContext
     }
 
     [Fact]
+    public void OpenNonModalDrawerUsesShowInsteadOfShowModal()
+    {
+        var cut = RenderDrawer(p => p
+            .Add(x => x.Open, true)
+            .Add(x => x.Modal, false)
+            .Add(x => x.ChildContent, (RenderFragment)(b => b.AddMarkupContent(0, "x"))));
+
+        Assert.Contains(JSInterop.Invocations, invocation => invocation.Identifier == "SufiBlazor.dialog.show");
+        Assert.DoesNotContain(JSInterop.Invocations, invocation => invocation.Identifier == "SufiBlazor.dialog.showModal");
+        Assert.NotNull(cut.Find("dialog.sb-drawer"));
+    }
+
+    [Fact]
     public async Task CloseButtonClickInvokesOpenChangedToFalse()
     {
         // Arrange

@@ -30,6 +30,15 @@ public class SbConfirmDialogTests : BunitContext
     }
 
     [Fact]
+    public async Task UsesLocalizedTitleByDefault()
+    {
+        var cut = RenderConfirmDialog();
+        await cut.InvokeAsync(() => cut.Instance.Show());
+
+        Assert.Contains("Confirm", cut.Find(".sb-confirm-dialog__title").TextContent);
+    }
+
+    [Fact]
     public void DoesNotRenderWhenClosed()
     {
         // Arrange & Act

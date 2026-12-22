@@ -176,4 +176,18 @@ public class SbTooltipTests : BunitContext
         var wrapper = cut.Find(".sb-tooltip-wrapper");
         Assert.Equal("tooltip-wrapper", wrapper.GetAttribute("data-test"));
     }
+
+    [Fact]
+    public async Task AppliesMaxWidthWhenProvided()
+    {
+        var cut = RenderTooltip(p => p
+            .Add(x => x.MaxWidth, "12rem")
+            .Add(x => x.Delay, 0));
+
+        var wrapper = cut.Find(".sb-tooltip-wrapper");
+        await cut.InvokeAsync(() => wrapper.TriggerEventAsync("onmouseenter", EventArgs.Empty));
+        cut.Render();
+
+        Assert.Contains("max-width: 12rem", cut.Find(".sb-tooltip").GetAttribute("style"));
+    }
 }
