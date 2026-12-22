@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Conversation
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-conversation-message sb-conversation-message--start sb-conversation-message--thinking">
     @if (!string.IsNullOrWhiteSpace(SenderLabel))
@@ -30,7 +31,7 @@
 </div>
 
 @code {
-    /// <summary>Thinking-bubble copy. Defaults to "Thinking…".</summary>
+    /// <summary>Thinking-bubble copy. When null, uses the localized default.</summary>
     [Parameter]
     public string? Text { get; set; }
 
@@ -46,7 +47,7 @@
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
 
-    private string EffectiveText => string.IsNullOrWhiteSpace(Text) ? "Thinking…" : Text;
+    private string EffectiveText => string.IsNullOrWhiteSpace(Text) ? L["ConversationThinking"] : Text;
 
     private string EffectiveAriaLabel => string.IsNullOrWhiteSpace(AriaLabel) ? EffectiveText : AriaLabel;
 }

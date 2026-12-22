@@ -281,4 +281,7 @@
   <data name="FilterApplied" xml:space="preserve"><value>Filtro aplicado. Se muestran {0} resultados.</value></data>
   <data name="AllFiltersCleared" xml:space="preserve"><value>Se borraron todos los filtros.</value></data>
   <data name="FilterBetweenValues" xml:space="preserve"><value>{0} {1} y {2}</value></data>
+  <data name="Send" xml:space="preserve"><value>Enviar</value></data>
+  <data name="ConversationEmpty" xml:space="preserve"><value>Aún no hay mensajes.</value></data>
+  <data name="ConversationThinking" xml:space="preserve"><value>Pensando…</value></data>
 </root>

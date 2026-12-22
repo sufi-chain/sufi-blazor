@@ -328,6 +328,33 @@ public class SbConversationComposerTests : BunitContext
     }
 
     [Fact]
+    public void Send_Button_Uses_Localized_Label_By_Default()
+    {
+        var cut = Render<SbConversationComposer>(parameters => parameters
+            .Add(p => p.Value, "Hello")
+            .Add(p => p.CanSend, true));
+
+        var send = cut.Find(".sb-conversation-composer__send");
+        Assert.Equal("Send", send.GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void Timeline_Uses_Localized_Empty_Text_By_Default()
+    {
+        var cut = Render<SbConversationTimeline>();
+
+        Assert.Contains("ConversationEmpty", cut.Markup);
+    }
+
+    [Fact]
+    public void Thinking_Bubble_Uses_Localized_Default_Text()
+    {
+        var cut = Render<SbConversationThinkingBubble>();
+
+        Assert.Contains("ConversationThinking", cut.Markup);
+    }
+
+    [Fact]
     public void Timeline_Renders_Thinking_Bubble_When_Waiting()
     {
         var messages = new List<SbConversationMessageModel>

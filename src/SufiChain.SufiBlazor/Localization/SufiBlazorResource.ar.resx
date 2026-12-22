@@ -281,4 +281,7 @@
   <data name="FilterApplied" xml:space="preserve"><value>تم تطبيق عامل التصفية. يتم عرض {0} نتيجة.</value></data>
   <data name="AllFiltersCleared" xml:space="preserve"><value>تم مسح كل عوامل التصفية.</value></data>
   <data name="FilterBetweenValues" xml:space="preserve"><value>{0} {1} و {2}</value></data>
+  <data name="Send" xml:space="preserve"><value>إرسال</value></data>
+  <data name="ConversationEmpty" xml:space="preserve"><value>لا توجد رسائل بعد.</value></data>
+  <data name="ConversationThinking" xml:space="preserve"><value>جارٍ التفكير…</value></data>
 </root>

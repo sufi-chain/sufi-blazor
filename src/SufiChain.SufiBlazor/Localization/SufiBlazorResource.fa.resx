@@ -281,4 +281,7 @@
   <data name="FilterApplied" xml:space="preserve"><value>فیلتر اعمال شد. {0} نتیجه نمایش داده می‌شود.</value></data>
   <data name="AllFiltersCleared" xml:space="preserve"><value>همه فیلترها پاک شد.</value></data>
   <data name="FilterBetweenValues" xml:space="preserve"><value>{0} {1} و {2}</value></data>
+  <data name="Send" xml:space="preserve"><value>ارسال</value></data>
+  <data name="ConversationEmpty" xml:space="preserve"><value>هنوز پیامی نیست.</value></data>
+  <data name="ConversationThinking" xml:space="preserve"><value>در حال فکر کردن…</value></data>
 </root>

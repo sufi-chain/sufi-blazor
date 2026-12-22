@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Conversation
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="@CssClass" style="@Style" @attributes="AdditionalAttributes">
     @if (IsLoading)
@@ -6,7 +7,7 @@
         <div class="sb-conversation-timeline__loading">
             @(LoadingContent ?? (RenderFragment)(builder =>
             {
-                builder.AddContent(0, LoadingText ?? "Loading…");
+                builder.AddContent(0, LoadingText ?? L["Loading"]);
             }))
         </div>
     }
@@ -15,7 +16,7 @@
         <div class="sb-conversation-timeline__empty">
             @(EmptyContent ?? (RenderFragment)(builder =>
             {
-                builder.AddContent(0, EmptyText ?? "No messages yet.");
+                builder.AddContent(0, EmptyText ?? L["ConversationEmpty"]);
             }))
         </div>
     }

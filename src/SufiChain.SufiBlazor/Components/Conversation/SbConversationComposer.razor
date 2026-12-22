@@ -69,8 +69,8 @@
                                   Loading="@ShowSendingState"
                                   Disabled="@(IsDisabled || !EffectiveCanSend)"
                                   OnClick="SendAsync"
-                                  Title="@SendLabel"
-                                  AriaLabel="@SendLabel">
+                                  Title="@EffectiveSendLabel"
+                                  AriaLabel="@EffectiveSendLabel">
                         <Icon><SbIcon Name="arrow-up" Size="SbSize.Sm" /></Icon>
                     </SbIconButton>
                 }
@@ -142,7 +142,9 @@
 
     /// <summary>Send button aria/title label.</summary>
     [Parameter]
-    public string SendLabel { get; set; } = "Send";
+    public string? SendLabel { get; set; }
+
+    private string EffectiveSendLabel => SendLabel ?? L["Send"];
 
     /// <summary>Optional UI capability hints.</summary>
     [Parameter]
