@@ -6,11 +6,11 @@ A specialized dialog for confirmation actions with predefined variants for diffe
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| Title | string | "Confirm" | Dialog title |
+| Title | string? | localized `Confirm` | Dialog title. When null, uses the localized default. |
 | Message | string? | null | Dialog message text |
 | Variant | SbConfirmDialogVariant | Default | Dialog variant (affects icon and button color) |
-| ConfirmText | string | "Confirm" | Text for confirm button |
-| CancelText | string | "Cancel" | Text for cancel button |
+| ConfirmText | string? | localized `Confirm` | Text for confirm button. When null, uses the localized default. |
+| CancelText | string? | localized `Cancel` | Text for cancel button. When null, uses the localized default. |
 | ShowCancelButton | bool | true | Whether to show cancel button |
 | CloseOnOverlayClick | bool | true | Close when clicking outside |
 | Class | string? | null | Additional CSS classes |

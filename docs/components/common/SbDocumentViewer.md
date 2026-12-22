@@ -15,6 +15,8 @@ Asset loading: [Editors and bundling](../../editors-and-bundling.md).
 | EnableMermaid | bool | true | Render mermaid fences |
 | EnableHighlight | bool | true | Syntax-highlight fenced code |
 | RightToLeft | bool? | culture | Override direction |
+| TextDirection | string? | null | `auto`, `ltr`, or `rtl`. Null keeps the culture direction from `RightToLeft`. |
+| PerBlockDirection | bool | false | Adds `dir="auto"` on each block and isolates Latin runs inside RTL blocks |
 | Class / Style | string? | — | Host chrome |
 
 ## CSS classes

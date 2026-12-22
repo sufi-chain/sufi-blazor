@@ -6,8 +6,8 @@ A designated area that accepts dragged items. Provides visual feedback during dr
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| PlaceholderText | string | "Drag items here" | Text shown when zone is empty |
-| DropText | string | "Drop here" | Text shown during drag over |
+| PlaceholderText | string? | localized `DragItemsHere` | Text shown when zone is empty. When null, uses the localized default. |
+| DropText | string? | localized `DropHere` | Text shown during drag over. When null, uses the localized default. |
 | AcceptedTypes | string[]? | null | Array of accepted item types (null accepts all) |
 | Disabled | bool | false | Whether the zone accepts drops |
 | DropIndex | int? | null | Insertion index while the pointer is over the zone itself |

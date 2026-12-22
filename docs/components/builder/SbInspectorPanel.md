@@ -6,7 +6,7 @@ A collapsible properties panel for inspecting and editing selected elements. Com
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| Title | string | "Properties" | Panel title |
+| Title | string? | localized `Properties` | Panel title. When null, uses the localized default. |
 | Collapsible | bool | true | Whether panel can be collapsed |
 | Collapsed | bool | false | Current collapsed state |
 | Class | string? | null | Additional CSS classes |

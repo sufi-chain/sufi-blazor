@@ -16,11 +16,11 @@ A compact indicator showing the status of an item with a colored dot and label. 
 
 | Status | Default Label | Color |
 |--------|---------------|-------|
-| Default | "Unknown" | Gray |
-| Success | "Active" | Green |
-| Warning | "Pending" | Yellow/Orange |
-| Error | "Error" | Red |
-| Info | "Info" | Blue |
+| Default | localized `StatusUnknown` | Gray |
+| Success | localized `StatusActive` | Green |
+| Warning | localized `StatusPending` | Yellow/Orange |
+| Error | localized `StatusError` | Red |
+| Info | localized `StatusInfo` | Blue |
 
 ## CSS Classes
 

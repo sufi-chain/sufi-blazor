@@ -9,7 +9,7 @@ A navigation link item component with active state detection.
 | Href | string? | null | Navigation URL |
 | Text | string? | null | Navigation text |
 | Match | NavLinkMatch | Prefix | URL matching behavior (All or Prefix) |
-| Disabled | bool | false | Whether the item is disabled |
+| Disabled | bool | false | Whether the item is disabled. A disabled item renders as a non-navigating span. |
 | Class | string? | null | Additional CSS classes |
 | Style | string? | null | Inline styles |
 | AdditionalAttributes | Dictionary\<string, object\>? | null | Additional HTML attributes |

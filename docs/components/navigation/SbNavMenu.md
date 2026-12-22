@@ -7,7 +7,7 @@ A navigation menu container component for organizing navigation items.
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | Collapsed | bool | false | Whether the menu is collapsed |
-| AriaLabel | string | "Navigation" | Accessible label for the navigation |
+| AriaLabel | string? | localized `Navigation` | Accessible label for the navigation. When null, uses the localized default. |
 | Class | string? | null | Additional CSS classes |
 | Style | string? | null | Inline styles |
 | AdditionalAttributes | Dictionary\<string, object\>? | null | Additional HTML attributes |

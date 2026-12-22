@@ -11,7 +11,7 @@ A specialized button for adding new items in builder interfaces. Supports a drop
 | Variant | SbAddButtonVariant | Default | Button variant (Default, Primary, Outline, Ghost) |
 | Size | SbAddButtonSize | Medium | Button size (Small, Medium, Large) |
 | Disabled | bool | false | Whether the button is disabled |
-| AriaLabel | string | "Add item" | Accessibility label |
+| AriaLabel | string? | localized `AddItem` | Accessibility label. When null, uses the localized default. |
 | Class | string? | null | Additional CSS classes |
 
 ## Events

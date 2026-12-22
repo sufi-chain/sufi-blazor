@@ -7,7 +7,7 @@ Displays a placeholder when there is no content to show, such as empty lists, se
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | IconText | string? | "📭" | Icon text (emoji or symbol) shown when Icon is not provided |
-| Title | string? | "No items found" | Main heading text |
+| Title | string? | localized `EmptyStateTitle` | Main heading text. When null, uses the localized default. |
 | Description | string? | null | Secondary descriptive text |
 | Class | string? | null | Additional CSS classes |
 

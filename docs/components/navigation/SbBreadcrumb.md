@@ -8,6 +8,7 @@ A breadcrumb navigation component showing the current page location within a hie
 |-----------|------|---------|-------------|
 | Items | List\<SbBreadcrumbItem\> | new() | List of breadcrumb items |
 | Separator | string | "/" | Separator character between items |
+| AriaLabel | string? | localized `Breadcrumb` | Accessible landmark label. When null, uses the localized default. |
 | Class | string? | null | Additional CSS classes |
 
 ## SbBreadcrumbItem Class

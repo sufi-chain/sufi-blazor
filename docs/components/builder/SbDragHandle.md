@@ -8,7 +8,7 @@ A dedicated drag handle element for reordering items. Provides both mouse drag a
 |-----------|------|---------|-------------|
 | Data | object? | null | Data to transfer during drag |
 | Disabled | bool | false | Whether the handle is disabled |
-| AriaLabel | string | "Drag to reorder" | Accessibility label |
+| AriaLabel | string? | localized `DragToReorder` | Accessibility label. When null, uses the localized default. |
 | Class | string? | null | Additional CSS classes |
 
 ## Events
