@@ -1,14 +1,26 @@
+using System.Globalization;
 using Bunit;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using SufiChain.SufiBlazor.Components.Conversation;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Conversation;
+
+file class StubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] => new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
 
 public class SbConversationComposerTests : BunitContext
 {
     public SbConversationComposerTests()
     {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new StubStringLocalizer());
         // The composer clears the textarea through this call before raising OnSend.
         JSInterop.SetupVoid("SufiBlazor.conversationComposer.setValue", _ => true).SetVoidResult();
         JSInterop.SetupVoid(
@@ -389,6 +401,7 @@ public class SbConversationComposerEnterRetryTests : BunitContext
 {
     public SbConversationComposerEnterRetryTests()
     {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new StubStringLocalizer());
         JSInterop.SetupVoid("SufiBlazor.conversationComposer.setValue", _ => true).SetVoidResult();
         JSInterop.SetupVoid("SufiBlazor.conversationComposer.bindEnterToSend", _ => true)
             .SetException(new InvalidOperationException("Static prerender"));

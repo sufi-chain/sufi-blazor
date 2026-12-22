@@ -228,4 +228,10 @@
   <data name="Settings:SectionPicker" xml:space="preserve"><value>القسم</value></data>
   <data name="Settings:IconsOnly" xml:space="preserve"><value>الأيقونات فقط</value></data>
   <data name="Settings:ShowLabels" xml:space="preserve"><value>إظهار العناوين</value></data>
+  <data name="FileUpload_Drop" xml:space="preserve"><value>أسقط الملفات هنا أو اختر ملفات</value></data>
+  <data name="FileUpload_Remove" xml:space="preserve"><value>إزالة الملف</value></data>
+  <data name="FileUpload_Allowed" xml:space="preserve"><value>المسموح</value></data>
+  <data name="FileUpload_MaxSize" xml:space="preserve"><value>الحد الأقصى للحجم</value></data>
+  <data name="TagInput_Placeholder" xml:space="preserve"><value>أضف وسمًا...</value></data>
+  <data name="TagInput_Remove" xml:space="preserve"><value>إزالة {0}</value></data>
 </root>

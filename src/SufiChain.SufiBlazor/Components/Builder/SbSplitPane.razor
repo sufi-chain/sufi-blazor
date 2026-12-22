@@ -97,6 +97,7 @@
     private async Task StartDrag(MouseEventArgs e)
     {
         _isDragging = true;
+        _dotNetRef?.Dispose();
         _dotNetRef = DotNetObjectReference.Create(this);
         await JSRuntime.InvokeVoidAsync("SufiBlazor.splitPane.startDrag", _containerRef, _dotNetRef, Orientation.ToString().ToLower());
     }
@@ -113,11 +114,14 @@
     public void EndDrag()
     {
         _isDragging = false;
+        _dotNetRef?.Dispose();
+        _dotNetRef = null;
         InvokeAsync(StateHasChanged);
     }
     
     public void Dispose()
     {
         _dotNetRef?.Dispose();
+        _dotNetRef = null;
     }
 }

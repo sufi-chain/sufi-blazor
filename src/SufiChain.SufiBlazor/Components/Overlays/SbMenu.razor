@@ -1,5 +1,6 @@
 @namespace SufiChain.SufiBlazor.Components.Overlays
 @implements IDisposable
+@implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
 
 <div class="sb-menu-anchor" @ref="_anchorRef">
@@ -25,6 +26,7 @@
     private ElementReference _anchorRef;
     private ElementReference _menuRef;
     private DotNetObjectReference<SbMenu>? _dotNetRef;
+    private bool _disposed;
     private int _focusedIndex = -1;
     private List<SbMenuItem> _items = new();
 
@@ -190,14 +192,41 @@
     [JSInvokable]
     public async Task OnClickAway()
     {
-        if (Open)
+        if (_disposed || !Open)
         {
-            await CloseAsync();
+            return;
         }
+
+        await CloseAsync();
+        await UnregisterClickAwayAsync();
     }
 
     public void Dispose()
     {
+        _ = DisposeAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        await UnregisterClickAwayAsync();
         _dotNetRef?.Dispose();
+        _dotNetRef = null;
+    }
+
+    private async Task UnregisterClickAwayAsync()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.unregister", _anchorRef);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or InvalidOperationException)
+        {
+        }
     }
 }

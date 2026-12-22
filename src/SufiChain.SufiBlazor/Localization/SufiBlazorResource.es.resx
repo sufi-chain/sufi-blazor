@@ -228,4 +228,10 @@
   <data name="Settings:SectionPicker" xml:space="preserve"><value>Sección</value></data>
   <data name="Settings:IconsOnly" xml:space="preserve"><value>Solo iconos</value></data>
   <data name="Settings:ShowLabels" xml:space="preserve"><value>Mostrar etiquetas</value></data>
+  <data name="FileUpload_Drop" xml:space="preserve"><value>Arrastra y suelta archivos aquí, o elige archivos</value></data>
+  <data name="FileUpload_Remove" xml:space="preserve"><value>Quitar archivo</value></data>
+  <data name="FileUpload_Allowed" xml:space="preserve"><value>Permitido</value></data>
+  <data name="FileUpload_MaxSize" xml:space="preserve"><value>Tamaño máximo</value></data>
+  <data name="TagInput_Placeholder" xml:space="preserve"><value>Añadir etiqueta...</value></data>
+  <data name="TagInput_Remove" xml:space="preserve"><value>Quitar {0}</value></data>
 </root>

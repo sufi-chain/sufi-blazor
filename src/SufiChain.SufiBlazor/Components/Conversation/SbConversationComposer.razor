@@ -2,6 +2,7 @@
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.JSInterop
 @inject IJSRuntime JsRuntime
+@inject IStringLocalizer<SufiBlazorResource> L
 @implements IAsyncDisposable
 
 <div class="@CssClass" style="@Style" @attributes="AdditionalAttributes">
@@ -35,7 +36,7 @@
                             <button type="button"
                                     class="sb-conversation-composer__chip-remove"
                                     @onclick="() => OnRemovePending.InvokeAsync(item)"
-                                    aria-label="Remove">
+                                    aria-label="@L["Remove"]">
                                 ×
                             </button>
                         }

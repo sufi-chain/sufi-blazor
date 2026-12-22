@@ -50,6 +50,7 @@
 
   <ItemGroup>
     <Content Update="wwwroot\**\*.*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Pack="true" PackagePath="staticwebassets\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Update="wwwroot\demo.css" Pack="false" CopyToPublishDirectory="Never" />
   </ItemGroup>
 
 </Project>

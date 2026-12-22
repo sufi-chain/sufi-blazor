@@ -25,6 +25,7 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
     private IDisposable? _locationRegistration;
     private bool _locationRegistered;
     private bool _jsReady;
+    private DotNetObjectReference<SbSettingsLayout>? _dotNetRef;
     private bool _isRtl;
     private bool _focusHeading;
     private bool _saveFailed;
@@ -1261,9 +1262,9 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
     {
         try
         {
-            var reference = DotNetObjectReference.Create(this);
-            await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.watchCompact", _instanceId, reference);
-            await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.watchDirection", _instanceId, reference);
+            _dotNetRef = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.watchCompact", _instanceId, _dotNetRef);
+            await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.watchDirection", _instanceId, _dotNetRef);
             _jsReady = true;
         }
         catch (Exception ex) when (ex is JSException or InvalidOperationException)
@@ -1354,21 +1355,22 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
         }
 
         _disposeCts.Dispose();
-        if (!_jsReady)
+        if (_jsReady)
         {
-            return;
+            try
+            {
+                await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.unwatch", _instanceId);
+                await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.setBeforeUnload", _instanceId, false);
+            }
+            catch (Exception ex) when (ex is JSException
+                or JSDisconnectedException
+                or InvalidOperationException
+                or OperationCanceledException)
+            {
+            }
         }
 
-        try
-        {
-            await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.unwatch", _instanceId);
-            await JS.InvokeVoidAsync("SufiBlazor.settingsLayout.setBeforeUnload", _instanceId, false);
-        }
-        catch (Exception ex) when (ex is JSException
-            or JSDisconnectedException
-            or InvalidOperationException
-            or OperationCanceledException)
-        {
-        }
+        _dotNetRef?.Dispose();
+        _dotNetRef = null;
     }
 }

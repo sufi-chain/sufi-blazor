@@ -2,6 +2,7 @@
 @typeparam TItem
 @typeparam TValue
 @implements IDisposable
+@implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
 @inject IStringLocalizer<SufiBlazorResource> L
 @using Microsoft.AspNetCore.Components.Web.Virtualization
@@ -136,6 +137,7 @@
     private ElementReference _anchorRef;
     private ElementReference _searchRef;
     private DotNetObjectReference<SbSelect<TItem, TValue>>? _dotNetRef;
+    private bool _disposed;
     private bool _isOpen;
     private string _searchText = "";
     private string _appliedSearchText = "";
@@ -637,19 +639,46 @@
     [JSInvokable]
     public async Task OnClickAway()
     {
-        if (_isOpen)
+        if (_disposed || !_isOpen)
         {
-            _isOpen = false;
-            ResetSearch();
-            await InvokeAsync(StateHasChanged);
+            return;
         }
+
+        _isOpen = false;
+        ResetSearch();
+        await UnregisterClickAwayAsync();
+        await InvokeAsync(StateHasChanged);
     }
 
     public void Dispose()
     {
+        _ = DisposeAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        await UnregisterClickAwayAsync();
         _dotNetRef?.Dispose();
+        _dotNetRef = null;
         _debounceTimer?.Dispose();
         _clientFilterCts?.Cancel();
         _clientFilterCts?.Dispose();
+    }
+
+    private async Task UnregisterClickAwayAsync()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.unregister", _anchorRef);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or InvalidOperationException)
+        {
+        }
     }
 }

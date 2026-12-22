@@ -5,6 +5,15 @@ All notable changes to SufiBlazor are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.0-beta.15.0.0] - Unreleased
+
+### Fixed
+
+- Tooltips dispose their show and hide timers when the component is torn down.
+- Drag-and-drop items no longer write diagnostic messages to the browser console.
+- File upload, tag input, and conversation composer use localized labels.
+- Map loading no longer writes a Leaflet CDN fallback message to the browser console.
+
 ## [0.1.0-beta.14.0.0] - Unreleased
 
 ### Breaking changes

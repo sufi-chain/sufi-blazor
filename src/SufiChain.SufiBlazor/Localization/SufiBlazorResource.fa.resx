@@ -228,4 +228,10 @@
   <data name="Settings:SectionPicker" xml:space="preserve"><value>بخش</value></data>
   <data name="Settings:IconsOnly" xml:space="preserve"><value>فقط آیکون</value></data>
   <data name="Settings:ShowLabels" xml:space="preserve"><value>نمایش عنوان‌ها</value></data>
+  <data name="FileUpload_Drop" xml:space="preserve"><value>فایل‌ها را اینجا رها کنید یا انتخاب کنید</value></data>
+  <data name="FileUpload_Remove" xml:space="preserve"><value>حذف فایل</value></data>
+  <data name="FileUpload_Allowed" xml:space="preserve"><value>مجاز</value></data>
+  <data name="FileUpload_MaxSize" xml:space="preserve"><value>حداکثر اندازه</value></data>
+  <data name="TagInput_Placeholder" xml:space="preserve"><value>برچسب اضافه کنید...</value></data>
+  <data name="TagInput_Remove" xml:space="preserve"><value>حذف {0}</value></data>
 </root>

@@ -1,15 +1,27 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Bunit;
 using SufiChain.SufiBlazor.Components.Forms;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Forms;
+
+file class StubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] => new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
 
 public class SbTagInputTests : BunitContext
 {
     public SbTagInputTests()
     {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new StubStringLocalizer());
         // Clearing the pending tag text writes the DOM through JS.
         JSInterop.Mode = JSRuntimeMode.Loose;
     }
@@ -45,7 +57,7 @@ public class SbTagInputTests : BunitContext
 
         // Assert
         var input = cut.Find(".sb-tag-input__input");
-        Assert.Equal("Add tag...", input.GetAttribute("placeholder"));
+        Assert.Equal("TagInput_Placeholder", input.GetAttribute("placeholder"));
     }
 
     [Fact]
@@ -96,7 +108,7 @@ public class SbTagInputTests : BunitContext
         // Assert
         var removeButtons = cut.FindAll(".sb-tag-input__tag-remove");
         Assert.Single(removeButtons);
-        Assert.Equal("Remove tag1", removeButtons[0].GetAttribute("aria-label"));
+        Assert.Equal("TagInput_Remove", removeButtons[0].GetAttribute("aria-label"));
     }
 
     [Fact]
@@ -311,7 +323,7 @@ public class SbTagInputTests : BunitContext
             .Add(x => x.TagsChanged, EventCallback.Factory.Create<List<string>>(this, list => received = list)));
 
         var removeButtons = cut.FindAll(".sb-tag-input__tag-remove");
-        var removeSecond = removeButtons.FirstOrDefault(b => b.GetAttribute("aria-label") == "Remove remove");
+        var removeSecond = removeButtons.LastOrDefault();
         Assert.NotNull(removeSecond);
 
         // Act

@@ -80,27 +80,10 @@
     [Parameter]
     public string? Class { get; set; }
 
-    [Inject]
-    private IJSRuntime JSRuntime { get; set; } = default!;
-
-    private async Task LogAsync(string message)
-    {
-        try
-        {
-            await JSRuntime.InvokeVoidAsync("console.log", "[DnD:Draggable]", message,
-                "itemType=", ItemType, "data=", Data, "hasSession=", DragSession is not null);
-        }
-        catch
-        {
-            // ignore diagnostic failures
-        }
-    }
-
     private async Task OnDragStart(DragEventArgs e)
     {
         if (Disabled)
         {
-            _ = LogAsync("dragstart SKIP (disabled)");
             return;
         }
 
@@ -113,9 +96,8 @@
         };
 
         // A drop can be dispatched while this handler is still awaiting. Begin first so that drop
-        // sees IsDragging; diagnostic console.log must not sit in front of it.
+        // sees IsDragging.
         DragSession?.Begin(args.Data ?? Data, args.ItemType ?? ItemType);
-        _ = LogAsync("dragstart");
 
         await OnDragStarted.InvokeAsync(args);
 
@@ -123,7 +105,6 @@
         {
             _isDragging = false;
             DragSession?.End();
-            _ = LogAsync("dragstart CANCELLED");
             return;
         }
 
@@ -134,8 +115,6 @@
         {
             DragSession.Begin(data, itemType);
         }
-
-        _ = LogAsync("dragstart session.Begin done");
     }
 
     private void OnDragOver(DragEventArgs _)
@@ -152,7 +131,6 @@
     {
         _isDragging = false;
         DragSession?.End();
-        _ = LogAsync("dragend");
         await OnDragEnded.InvokeAsync();
     }
 }

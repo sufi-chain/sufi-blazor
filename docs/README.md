@@ -29,7 +29,7 @@ In other words, SufiBlazor is a standalone product that Sufi Platform consumes, 
 
 ## Relationship to Sufi Platform
 
-Inside Sufi Platform `0.1.0-beta.14.0.0`:
+Inside Sufi Platform `0.1.0-beta.15.0.0`:
 
 - `SufiBlazor` provides the base UI component system. This repository stays MIT and independent
 - `SufiTheme` provides the host shell. Its source is in the Sufi Platform repository under `framework/SufiChain.SufiTheme*`, licensed AGPL-3.0-only

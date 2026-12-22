@@ -2,6 +2,7 @@
 @using SufiChain.SufiBlazor.Utilities.DateUtils
 @using System.Globalization
 @implements IDisposable
+@implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
 @inject IStringLocalizer<SufiBlazorResource> L
 
@@ -131,6 +132,7 @@
     
     private ElementReference _anchorRef;
     private DotNetObjectReference<SbDatePicker>? _dotNetRef;
+    private bool _disposed;
     private bool _isOpen;
     private DateTime _displayMonth;
     private DateTime? _selectedDate;
@@ -359,6 +361,7 @@
         
         if (_isOpen)
         {
+            _dotNetRef?.Dispose();
             _dotNetRef = DotNetObjectReference.Create(this);
             await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.register", _anchorRef, _dotNetRef, "OnClickAway");
             
@@ -451,15 +454,42 @@
     [JSInvokable]
     public async Task OnClickAway()
     {
-        if (_isOpen)
+        if (_disposed || !_isOpen)
         {
-            _isOpen = false;
-            await InvokeAsync(StateHasChanged);
+            return;
         }
+
+        _isOpen = false;
+        await UnregisterClickAwayAsync();
+        await InvokeAsync(StateHasChanged);
     }
-    
+
     public void Dispose()
     {
+        _ = DisposeAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        await UnregisterClickAwayAsync();
         _dotNetRef?.Dispose();
+        _dotNetRef = null;
+    }
+
+    private async Task UnregisterClickAwayAsync()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.unregister", _anchorRef);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or InvalidOperationException)
+        {
+        }
     }
 }

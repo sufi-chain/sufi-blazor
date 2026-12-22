@@ -1,14 +1,30 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Bunit;
 using SufiChain.SufiBlazor.Components.Forms;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Forms;
 
+file class StubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] => new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
+
 public class SbFileUploadTests : BunitContext
 {
+    public SbFileUploadTests()
+    {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new StubStringLocalizer());
+    }
+
     private IRenderedComponent<SbFileUpload> RenderFileUpload(
         Action<ComponentParameterCollectionBuilder<SbFileUpload>>? configure = null)
     {
@@ -42,8 +58,7 @@ public class SbFileUploadTests : BunitContext
         // Assert
         var textSpan = cut.Find(".sb-file-upload__text");
         Assert.NotNull(textSpan);
-        Assert.Contains("Drag and drop", textSpan.TextContent);
-        Assert.Contains("browse", textSpan.TextContent);
+        Assert.Contains("FileUpload_Drop", textSpan.TextContent);
     }
 
     [Fact]
@@ -80,7 +95,7 @@ public class SbFileUploadTests : BunitContext
 
         // Assert
         var constraintsSpan = cut.FindAll(".sb-file-upload__text")
-            .FirstOrDefault(s => s.TextContent.Contains("Allowed:"));
+            .FirstOrDefault(s => s.TextContent.Contains("FileUpload_Allowed"));
         Assert.NotNull(constraintsSpan);
         Assert.Contains("image/*,.pdf", constraintsSpan.TextContent);
     }
@@ -108,7 +123,7 @@ public class SbFileUploadTests : BunitContext
 
         // Assert
         var constraintsSpan = cut.FindAll(".sb-file-upload__text")
-            .FirstOrDefault(s => s.TextContent.Contains("Max size:"));
+            .FirstOrDefault(s => s.TextContent.Contains("FileUpload_MaxSize"));
         Assert.NotNull(constraintsSpan);
         Assert.Contains("5 MB", constraintsSpan.TextContent);
     }

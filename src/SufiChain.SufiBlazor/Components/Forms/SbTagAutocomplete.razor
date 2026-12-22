@@ -2,6 +2,7 @@
 @using SufiChain.SufiBlazor.Components.Common
 @typeparam TItem
 @implements IDisposable
+@implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
 @inject IStringLocalizer<SufiBlazorResource> L
 
@@ -125,6 +126,7 @@
     private ElementReference _anchorRef;
     private ElementReference _inputRef;
     private DotNetObjectReference<SbTagAutocomplete<TItem>>? _dotNetRef;
+    private bool _disposed;
     private bool _isOpen;
     private bool _isLoading;
     private string _searchText = string.Empty;
@@ -254,9 +256,19 @@
         _debounceTimer = new System.Timers.Timer(DebounceMs);
         _debounceTimer.Elapsed += async (_, _) =>
         {
+            if (_disposed)
+            {
+                return;
+            }
+
             _debounceTimer?.Stop();
             await InvokeAsync(async () =>
             {
+                if (_disposed)
+                {
+                    return;
+                }
+
                 await PerformSearchAsync();
                 StateHasChanged();
             });
@@ -295,6 +307,7 @@
 
             if (!_isOpen)
             {
+                _dotNetRef?.Dispose();
                 _dotNetRef = DotNetObjectReference.Create(this);
                 await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.register", _anchorRef, _dotNetRef, "OnClickAway");
             }
@@ -457,17 +470,44 @@
     [JSInvokable]
     public async Task OnClickAway()
     {
-        if (_isOpen)
+        if (_disposed || !_isOpen)
         {
-            _isOpen = false;
-            _highlightedIndex = -1;
-            await InvokeAsync(StateHasChanged);
+            return;
         }
+
+        _isOpen = false;
+        _highlightedIndex = -1;
+        await UnregisterClickAwayAsync();
+        await InvokeAsync(StateHasChanged);
     }
 
     public void Dispose()
     {
+        _ = DisposeAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        await UnregisterClickAwayAsync();
         _dotNetRef?.Dispose();
+        _dotNetRef = null;
         _debounceTimer?.Dispose();
+    }
+
+    private async Task UnregisterClickAwayAsync()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.unregister", _anchorRef);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or InvalidOperationException)
+        {
+        }
     }
 }

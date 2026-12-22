@@ -1,5 +1,6 @@
 @namespace SufiChain.SufiBlazor.Components.Forms
 @using Microsoft.AspNetCore.Components.Forms
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-file-upload">
     <label class="@DropzoneCssClass"
@@ -25,7 +26,7 @@
             }
             else
             {
-                <span>Drag and drop files here, or <strong>browse</strong></span>
+                <span>@L["FileUpload_Drop"]</span>
             }
         </span>
         @if (!string.IsNullOrEmpty(Accept) || MaxFileSizeBytes.HasValue)
@@ -55,7 +56,7 @@
                     <button type="button" 
                             class="sb-file-upload__item-remove"
                             @onclick="() => RemoveFile(file)"
-                            aria-label="Remove file">
+                            aria-label="@L["FileUpload_Remove"]">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M18 6L6 18M6 6l12 12"/>
                         </svg>
@@ -216,12 +217,12 @@
         
         if (!string.IsNullOrEmpty(Accept))
         {
-            parts.Add($"Allowed: {Accept}");
+            parts.Add($"{L["FileUpload_Allowed"]}: {Accept}");
         }
         
         if (MaxFileSizeBytes.HasValue)
         {
-            parts.Add($"Max size: {FormatFileSize(MaxFileSizeBytes.Value)}");
+            parts.Add($"{L["FileUpload_MaxSize"]}: {FormatFileSize(MaxFileSizeBytes.Value)}");
         }
 
         return string.Join(" • ", parts);

@@ -2,6 +2,7 @@
 @using SufiChain.SufiBlazor.Components.Common
 @using SufiChain.SufiBlazor.Components.Forms.Internal
 @inject IJSRuntime JSRuntime
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-tag-input @(Disabled ? "sb-tag-input--disabled" : "") @Class" style="@Style" @ref="_containerRef">
     <div class="sb-tag-input__container" @onclick="FocusInput">
@@ -15,7 +16,7 @@
                             class="sb-tag-input__tag-remove"
                             @onclick="() => RemoveTag(tag)"
                             @onclick:stopPropagation="true"
-                            aria-label="Remove @tag">
+                            aria-label="@L["TagInput_Remove", tag]">
                         <SbIcon Name="x" Size="SbSize.Sm" />
                     </button>
                 }
@@ -32,7 +33,7 @@
                    @oninput="OnInputEvent"
                    @onkeydown="OnKeyDown"
                    @onblur="OnBlur"
-                   placeholder="@(Tags.Any() ? "" : Placeholder)"
+                   placeholder="@(Tags.Any() ? "" : (Placeholder ?? L["TagInput_Placeholder"]))"
                    disabled="@Disabled"
                    readonly="@ReadOnly" />
         }
@@ -71,7 +72,7 @@
     /// Placeholder text when no tags.
     /// </summary>
     [Parameter]
-    public string Placeholder { get; set; } = "Add tag...";
+    public string? Placeholder { get; set; }
     
     /// <summary>
     /// Maximum number of tags allowed.

@@ -64,7 +64,6 @@ async function ensureLeafletLoaded() {
         let loaded = await loadScript(bundledJs);
 
         if (!loaded || typeof L === 'undefined') {
-            console.log('SufiBlazor: Loading Leaflet from CDN...');
             loadCss(LEAFLET_CDN_CSS);
             loaded = await loadScript(LEAFLET_CDN_JS);
         }

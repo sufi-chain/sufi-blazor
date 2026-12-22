@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Overlays
+@implements IDisposable
 
 <span class="sb-tooltip-wrapper"
       @onmouseenter="Show"
@@ -27,6 +28,7 @@
 
 @code {
     private bool _isVisible;
+    private bool _disposed;
     private readonly string _tooltipId = $"sb-tooltip-{Guid.NewGuid():N}";
     private System.Timers.Timer? _showTimer;
     private System.Timers.Timer? _hideTimer;
@@ -95,16 +97,26 @@
 
     private void Show()
     {
-        _hideTimer?.Stop();
+        if (_disposed)
+        {
+            return;
+        }
+
+        DisposeTimer(ref _hideTimer);
         
         if (Delay > 0)
         {
+            DisposeTimer(ref _showTimer);
             _showTimer = new System.Timers.Timer(Delay);
             _showTimer.Elapsed += (_, _) =>
             {
+                if (_disposed)
+                {
+                    return;
+                }
+
                 _isVisible = true;
-                InvokeAsync(StateHasChanged);
-                _showTimer?.Dispose();
+                _ = InvokeAsync(StateHasChanged);
             };
             _showTimer.AutoReset = false;
             _showTimer.Start();
@@ -117,16 +129,26 @@
 
     private void Hide()
     {
-        _showTimer?.Stop();
+        if (_disposed)
+        {
+            return;
+        }
+
+        DisposeTimer(ref _showTimer);
         
         if (HideDelay > 0)
         {
+            DisposeTimer(ref _hideTimer);
             _hideTimer = new System.Timers.Timer(HideDelay);
             _hideTimer.Elapsed += (_, _) =>
             {
+                if (_disposed)
+                {
+                    return;
+                }
+
                 _isVisible = false;
-                InvokeAsync(StateHasChanged);
-                _hideTimer?.Dispose();
+                _ = InvokeAsync(StateHasChanged);
             };
             _hideTimer.AutoReset = false;
             _hideTimer.Start();
@@ -139,7 +161,20 @@
 
     public void Dispose()
     {
-        _showTimer?.Dispose();
-        _hideTimer?.Dispose();
+        _disposed = true;
+        DisposeTimer(ref _showTimer);
+        DisposeTimer(ref _hideTimer);
+    }
+
+    private static void DisposeTimer(ref System.Timers.Timer? timer)
+    {
+        if (timer == null)
+        {
+            return;
+        }
+
+        timer.Stop();
+        timer.Dispose();
+        timer = null;
     }
 }

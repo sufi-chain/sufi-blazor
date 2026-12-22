@@ -1,5 +1,6 @@
 @namespace SufiChain.SufiBlazor.Components.Builder
 @implements IDisposable
+@implements IAsyncDisposable
 @inject IJSRuntime JSRuntime
 
 <div class="sb-add-button-container @Class" @ref="_containerRef">
@@ -54,6 +55,7 @@
 @code {
     private ElementReference _containerRef;
     private DotNetObjectReference<SbAddButton>? _dotNetRef;
+    private bool _disposed;
     private bool _isOpen;
     
     /// <summary>
@@ -130,6 +132,7 @@
         
         if (_isOpen)
         {
+            _dotNetRef?.Dispose();
             _dotNetRef = DotNetObjectReference.Create(this);
             await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.register", _containerRef, _dotNetRef, "OnClickAway");
         }
@@ -151,15 +154,42 @@
     [JSInvokable]
     public async Task OnClickAway()
     {
-        if (_isOpen)
+        if (_disposed || !_isOpen)
         {
-            _isOpen = false;
-            await InvokeAsync(StateHasChanged);
+            return;
         }
+
+        _isOpen = false;
+        await UnregisterClickAwayAsync();
+        await InvokeAsync(StateHasChanged);
     }
-    
+
     public void Dispose()
     {
+        _ = DisposeAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed)
+        {
+            return;
+        }
+
+        _disposed = true;
+        await UnregisterClickAwayAsync();
         _dotNetRef?.Dispose();
+        _dotNetRef = null;
+    }
+
+    private async Task UnregisterClickAwayAsync()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("SufiBlazor.clickAway.unregister", _containerRef);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or ObjectDisposedException or InvalidOperationException)
+        {
+        }
     }
 }
