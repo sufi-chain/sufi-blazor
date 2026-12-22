@@ -1,5 +1,5 @@
 using SufiChain.SufiBlazor.Demo.Localization;
-using SufiChain.SufiAbp.UI.Navigation;
+using SufiChain.SufiPlatform.UI.Navigation;
 
 namespace SufiChain.SufiBlazor.Demo.Menus;
 

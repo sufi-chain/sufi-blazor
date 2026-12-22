@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <SufiBlazorVersion>0.1.0-beta.15.0.0</SufiBlazorVersion>
+    <SufiVersion>0.1.0-beta.15.1.0</SufiVersion>
     <LangVersion>latest</LangVersion>
     <AbpVersion>10.6.1</AbpVersion>
     <AspNetCoreVersion>10.0.9</AspNetCoreVersion>

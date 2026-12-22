@@ -4,11 +4,12 @@ using Volo.Abp.Localization;
 using Volo.Abp.Modularity;
 using Volo.Abp.VirtualFileSystem;
 
-using SufiChain.SufiAbp.UI;
+using SufiChain.SufiPlatform.UI;
+using SufiChain.SufiPlatform.UI.Localization;
 
 namespace SufiChain.SufiBlazor.Demo;
 
-[DependsOn(typeof(SufiAbpUiDomainSharedModule))]
+[DependsOn(typeof(SufiUiDomainSharedModule))]
 public class SufiBlazorDemoLocalizationModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
@@ -22,7 +23,7 @@ public class SufiBlazorDemoLocalizationModule : AbpModule
         {
             options.Resources
                 .Add<SufiBlazorDemoResource>("en")
-                .AddBaseTypes(typeof(SufiChain.SufiAbp.UI.Localization.SufiAbpFrameworkResource))
+                .AddBaseTypes(typeof(SufiFrameworkResource))
                 .AddVirtualJson("/Localization/SufiBlazorDemo");
         });
     }

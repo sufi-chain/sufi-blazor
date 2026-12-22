@@ -22,12 +22,12 @@ SufiChain.SufiBlazor
 SufiChain.SufiBlazor.Demo
   ├── SufiChain.SufiBlazor (project)
   ├── SufiChain.SufiBlazor.Demo.Localization (project)
-  └── SufiChain.SufiAbp.UI.Blazor (package — transitional; Sufi Platform UI Blazor)
+  └── SufiChain.SufiPlatform.UI.Blazor
 
 SufiChain.SufiBlazor.Demo.Localization
   ├── Volo.Abp.Localization
   ├── Volo.Abp.VirtualFileSystem
-  └── SufiChain.SufiAbp.UI.Domain.Shared
+  └── SufiChain.SufiPlatform.UI.Domain.Shared
 
 SufiChain.SufiBlazor.Tests
   └── SufiChain.SufiBlazor (project)

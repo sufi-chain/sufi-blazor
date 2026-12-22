@@ -1,7 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using SufiChain.SufiBlazor.Demo.Menus;
-using SufiChain.SufiAbp.UI.Navigation;
-using SufiChain.SufiAbp.UI.Routing;
+using SufiChain.SufiPlatform.UI.Navigation;
+using SufiChain.SufiPlatform.UI.Routing;
 using Volo.Abp.Modularity;
 
 namespace SufiChain.SufiBlazor.Demo;
@@ -11,12 +11,12 @@ public class SufiBlazorDemoModule : AbpModule
 {
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
-        Configure<SufiAbpRouterOptions>(options =>
+        Configure<SufiRouterOptions>(options =>
         {
             options.AdditionalAssemblies.Add(typeof(SufiBlazorDemoModule).Assembly);
         });
 
-        Configure<SufiAbpNavigationOptions>(options =>
+        Configure<SufiNavigationOptions>(options =>
         {
             options.MenuContributors.Add(new SufiBlazorDemoMenuContributor());
         });

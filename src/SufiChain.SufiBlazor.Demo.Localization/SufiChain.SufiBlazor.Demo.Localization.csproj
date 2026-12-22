@@ -12,13 +12,20 @@
 
   <PropertyGroup>
     <PackageId>SufiChain.SufiBlazor.Demo.Localization</PackageId>
-    <Description>Sufi Blazor Demo localization and shared types. Use SufiAbpFramework as base for generic UI keys.</Description>
+    <Description>Sufi Blazor Demo localization and shared types. Use SufiFrameworkResource as base for generic UI keys.</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Volo.Abp.Localization" Version="$(AbpVersion)" />
     <PackageReference Include="Volo.Abp.VirtualFileSystem" Version="$(AbpVersion)" />
-    <PackageReference Include="SufiChain.SufiAbp.UI.Domain.Shared" Version="1.0.0-alpha.5.2" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('..\..\..\..\sufi-platform\framework\SufiChain.SufiPlatform.UI.Domain.Shared\SufiChain.SufiPlatform.UI.Domain.Shared.csproj')">
+    <ProjectReference Include="..\..\..\..\sufi-platform\framework\SufiChain.SufiPlatform.UI.Domain.Shared\SufiChain.SufiPlatform.UI.Domain.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="!Exists('..\..\..\..\sufi-platform\framework\SufiChain.SufiPlatform.UI.Domain.Shared\SufiChain.SufiPlatform.UI.Domain.Shared.csproj')">
+    <PackageReference Include="SufiChain.SufiPlatform.UI.Domain.Shared" Version="$(SufiVersion)" />
   </ItemGroup>
 
   <ItemGroup>
