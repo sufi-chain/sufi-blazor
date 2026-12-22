@@ -163,7 +163,7 @@
         if (AutoGenerate && SourceText != _previousSourceText && !string.IsNullOrEmpty(SourceText))
         {
             _previousSourceText = SourceText;
-            _ = GenerateSlug();
+            _ = InvokeAsync(GenerateSlug);
         }
     }
 
@@ -221,36 +221,37 @@
     {
         _validationMessage = null;
         
-        if (string.IsNullOrEmpty(Value))
+        var slug = _inputValue ?? Value;
+        if (string.IsNullOrEmpty(slug))
         {
-            _validationMessage = "Slug is required";
+            _validationMessage = L["SlugRequired"];
             return;
         }
         
-        if (Value.Length < MinLength)
+        if (slug.Length < MinLength)
         {
-            _validationMessage = $"Slug must be at least {MinLength} characters";
+            _validationMessage = L["SlugMinLength", MinLength];
             return;
         }
         
-        if (Value.Length > MaxLength)
+        if (slug.Length > MaxLength)
         {
-            _validationMessage = $"Slug must be at most {MaxLength} characters";
+            _validationMessage = L["SlugMaxLength", MaxLength];
             return;
         }
         
-        if (ReservedSlugs.Contains(Value, StringComparer.OrdinalIgnoreCase))
+        if (ReservedSlugs.Contains(slug, StringComparer.OrdinalIgnoreCase))
         {
-            _validationMessage = "This slug is reserved and cannot be used";
+            _validationMessage = L["SlugReserved"];
             return;
         }
         
         if (CheckAvailability != null)
         {
-            var isAvailable = await CheckAvailability(Value);
+            var isAvailable = await CheckAvailability(slug);
             if (!isAvailable)
             {
-                _validationMessage = "This slug is already in use";
+                _validationMessage = L["SlugInUse"];
             }
         }
     }

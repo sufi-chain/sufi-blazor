@@ -238,4 +238,14 @@
   <data name="Decrease" xml:space="preserve"><value>کاهش</value></data>
   <data name="InvalidValue" xml:space="preserve"><value>مقدار «{0}» معتبر نیست.</value></data>
   <data name="ValidationSummaryTitle" xml:space="preserve"><value>لطفاً خطاهای زیر را اصلاح کنید:</value></data>
+  <data name="SlugRequired" xml:space="preserve"><value>نامک الزامی است</value></data>
+  <data name="SlugMinLength" xml:space="preserve"><value>نامک باید حداقل {0} نویسه باشد</value></data>
+  <data name="SlugMaxLength" xml:space="preserve"><value>نامک باید حداکثر {0} نویسه باشد</value></data>
+  <data name="SlugReserved" xml:space="preserve"><value>این نامک رزرو شده است و نمی‌توان از آن استفاده کرد</value></data>
+  <data name="SlugInUse" xml:space="preserve"><value>این نامک قبلاً استفاده شده است</value></data>
+  <data name="PreviousMonth" xml:space="preserve"><value>ماه قبل</value></data>
+  <data name="NextMonth" xml:space="preserve"><value>ماه بعد</value></data>
+  <data name="Today" xml:space="preserve"><value>امروز</value></data>
+  <data name="Am" xml:space="preserve"><value>ق.ظ</value></data>
+  <data name="Pm" xml:space="preserve"><value>ب.ظ</value></data>
 </root>

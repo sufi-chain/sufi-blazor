@@ -238,4 +238,14 @@
   <data name="Decrease" xml:space="preserve"><value>إنقاص</value></data>
   <data name="InvalidValue" xml:space="preserve"><value>القيمة '{0}' غير صالحة.</value></data>
   <data name="ValidationSummaryTitle" xml:space="preserve"><value>يرجى تصحيح الأخطاء التالية:</value></data>
+  <data name="SlugRequired" xml:space="preserve"><value>المعرّف مطلوب</value></data>
+  <data name="SlugMinLength" xml:space="preserve"><value>يجب أن يكون المعرّف {0} أحرف على الأقل</value></data>
+  <data name="SlugMaxLength" xml:space="preserve"><value>يجب ألا يتجاوز المعرّف {0} حرفًا</value></data>
+  <data name="SlugReserved" xml:space="preserve"><value>هذا المعرّف محجوز ولا يمكن استخدامه</value></data>
+  <data name="SlugInUse" xml:space="preserve"><value>هذا المعرّف مستخدم بالفعل</value></data>
+  <data name="PreviousMonth" xml:space="preserve"><value>الشهر السابق</value></data>
+  <data name="NextMonth" xml:space="preserve"><value>الشهر التالي</value></data>
+  <data name="Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Am" xml:space="preserve"><value>ص</value></data>
+  <data name="Pm" xml:space="preserve"><value>م</value></data>
 </root>

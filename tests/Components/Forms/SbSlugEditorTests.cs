@@ -46,4 +46,19 @@ public class SbSlugEditorTests : BunitContext
         Assert.Equal(["a", "ar", "ari", "aria-test"], reportedValues);
         Assert.Equal("aria-test", input.GetAttribute("value"));
     }
+
+    [Fact]
+    public void BlurValidatesTheLocalDraftWhenParentValueHasNotCaughtUp()
+    {
+        var cut = Render<SbSlugEditor>(parameters => parameters
+            .Add(p => p.ShowGenerateButton, false)
+            .Add(p => p.MinLength, 5));
+
+        var input = cut.Find(".sb-slug-editor__input");
+        input.Input("ab");
+        input.Blur();
+
+        Assert.Contains("SlugMinLength", cut.Markup);
+        Assert.DoesNotContain("SlugRequired", cut.Markup);
+    }
 }

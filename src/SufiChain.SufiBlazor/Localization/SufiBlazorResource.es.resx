@@ -238,4 +238,14 @@
   <data name="Decrease" xml:space="preserve"><value>Disminuir</value></data>
   <data name="InvalidValue" xml:space="preserve"><value>El valor '{0}' no es válido.</value></data>
   <data name="ValidationSummaryTitle" xml:space="preserve"><value>Corrija los siguientes errores:</value></data>
+  <data name="SlugRequired" xml:space="preserve"><value>El slug es obligatorio</value></data>
+  <data name="SlugMinLength" xml:space="preserve"><value>El slug debe tener al menos {0} caracteres</value></data>
+  <data name="SlugMaxLength" xml:space="preserve"><value>El slug debe tener como máximo {0} caracteres</value></data>
+  <data name="SlugReserved" xml:space="preserve"><value>Este slug está reservado y no se puede usar</value></data>
+  <data name="SlugInUse" xml:space="preserve"><value>Este slug ya está en uso</value></data>
+  <data name="PreviousMonth" xml:space="preserve"><value>Mes anterior</value></data>
+  <data name="NextMonth" xml:space="preserve"><value>Mes siguiente</value></data>
+  <data name="Today" xml:space="preserve"><value>Hoy</value></data>
+  <data name="Am" xml:space="preserve"><value>a. m.</value></data>
+  <data name="Pm" xml:space="preserve"><value>p. m.</value></data>
 </root>
