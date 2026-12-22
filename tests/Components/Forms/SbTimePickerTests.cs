@@ -294,7 +294,7 @@ public class SbTimePickerTests : BunitContext
 
         // Assert - AM/PM options
         var periodOptions = cut.FindAll(".sb-timepicker__option")
-            .Where(o => o.TextContent.Trim() is "AM" or "PM").ToList();
+            .Where(o => o.TextContent.Trim() is "Am" or "Pm").ToList();
         Assert.Equal(2, periodOptions.Count);
     }
 
@@ -319,7 +319,7 @@ public class SbTimePickerTests : BunitContext
         Assert.NotNull(minute30);
         await cut.InvokeAsync(() => minute30!.Click());
 
-        var pmBtn = cut.FindAll(".sb-timepicker__option").FirstOrDefault(b => b.TextContent.Trim() == "PM");
+        var pmBtn = cut.FindAll(".sb-timepicker__option").FirstOrDefault(b => b.TextContent.Trim() == "Pm");
         Assert.NotNull(pmBtn);
         await cut.InvokeAsync(() => pmBtn!.Click());
 

@@ -58,6 +58,14 @@ public class SbSelectTests : BunitContext
     }
 
     [Fact]
+    public void AppliesClassParameter()
+    {
+        var cut = RenderSelect(p => p.Add(x => x.Class, "country-select"));
+
+        Assert.Contains("country-select", cut.Find(".sb-select-anchor").ClassList);
+    }
+
+    [Fact]
     public void RendersLabelWhenProvided()
     {
         // Arrange & Act

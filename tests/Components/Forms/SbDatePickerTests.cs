@@ -222,6 +222,8 @@ public class SbDatePickerTests : BunitContext
 
         var todayBtn = cut.Find(".sb-datepicker__today-btn");
         Assert.NotNull(todayBtn);
+        Assert.Equal("Today", todayBtn.TextContent.Trim());
+        Assert.Equal("PreviousMonth", cut.Find(".sb-datepicker__nav-btn").GetAttribute("aria-label"));
         await cut.InvokeAsync(() => todayBtn!.Click());
 
         // Assert

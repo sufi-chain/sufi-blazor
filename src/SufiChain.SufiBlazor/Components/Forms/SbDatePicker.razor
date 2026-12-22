@@ -36,7 +36,7 @@
                 <button type="button" 
                         class="sb-datepicker__nav-btn" 
                         @onclick="PreviousMonth"
-                        aria-label="Previous month">
+                        aria-label="@L["PreviousMonth"]">
                     @(_isRtl ? "▶" : "◀")
                 </button>
                 <div class="sb-datepicker__title">
@@ -49,7 +49,7 @@
                 <button type="button" 
                         class="sb-datepicker__nav-btn" 
                         @onclick="NextMonth"
-                        aria-label="Next month">
+                        aria-label="@L["NextMonth"]">
                     @(_isRtl ? "◀" : "▶")
                 </button>
             </div>
@@ -120,7 +120,7 @@
                 <button type="button" 
                         class="sb-datepicker__today-btn"
                         @onclick="SelectToday">
-                    Today
+                    @L["Today"]
                 </button>
             </div>
         </div>

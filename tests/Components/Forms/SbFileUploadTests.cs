@@ -274,4 +274,12 @@ public class SbFileUploadTests : BunitContext
         Assert.NotNull(received);
         Assert.Single(received!);
     }
+
+    [Fact]
+    public void AppliesClassParameter()
+    {
+        var cut = RenderFileUpload(p => p.Add(x => x.Class, "docs-upload"));
+
+        Assert.Contains("docs-upload", cut.Find(".sb-file-upload").ClassList);
+    }
 }

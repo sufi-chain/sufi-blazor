@@ -7,7 +7,7 @@
 @inject IStringLocalizer<SufiBlazorResource> L
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 
-<div class="sb-select-anchor" @ref="_anchorRef">
+<div class="sb-select-anchor @Class" @ref="_anchorRef">
     @if (!string.IsNullOrEmpty(Label))
     {
         <label class="sb-select__label" id="@($"{EffectiveId}-label")" for="@EffectiveId">

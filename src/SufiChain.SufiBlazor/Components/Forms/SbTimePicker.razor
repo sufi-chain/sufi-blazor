@@ -94,12 +94,12 @@
                             <button type="button"
                                     class="sb-timepicker__option @(_isPM == false ? "sb-timepicker__option--selected" : "")"
                                     @onclick="() => SelectPeriod(false)">
-                                AM
+                                @L["Am"]
                             </button>
                             <button type="button"
                                     class="sb-timepicker__option @(_isPM == true ? "sb-timepicker__option--selected" : "")"
                                     @onclick="() => SelectPeriod(true)">
-                                PM
+                                @L["Pm"]
                             </button>
                         </div>
                     </div>
