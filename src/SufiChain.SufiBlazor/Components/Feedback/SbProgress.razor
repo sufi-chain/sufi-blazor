@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Feedback
+@using System.Globalization
 
 @if (Type == SbProgressType.Linear)
 {
@@ -36,8 +37,8 @@ else
                 cx="24" cy="24" r="20"
                 fill="none"
                 stroke-width="@StrokeWidth"
-                stroke-dasharray="@Circumference"
-                stroke-dashoffset="@DashOffset"
+                stroke-dasharray="@Circumference.ToString(CultureInfo.InvariantCulture)"
+                stroke-dashoffset="@DashOffset.ToString(CultureInfo.InvariantCulture)"
                 transform="rotate(-90 24 24)" />
         @if (ShowLabel && !Indeterminate)
         {
@@ -105,7 +106,7 @@ else
     private double DashOffset => Circumference - (Value / 100 * Circumference);
     private int StrokeWidth => Size == SbSize.Sm ? 3 : Size == SbSize.Lg ? 5 : 4;
 
-    private string BarStyle => Indeterminate ? "" : $"width: {Math.Clamp(Value, 0, 100)}%";
+    private string BarStyle => Indeterminate ? "" : $"width: {Math.Clamp(Value, 0, 100).ToString(CultureInfo.InvariantCulture)}%";
 
     private string CssClass
     {

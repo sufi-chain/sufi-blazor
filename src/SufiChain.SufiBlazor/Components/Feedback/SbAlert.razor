@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Feedback
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="@CssClass"
      style="@Style"
@@ -18,7 +19,7 @@
     {
         <button type="button"
                 class="sb-alert__dismiss"
-                aria-label="Dismiss"
+                aria-label="@L["Dismiss"]"
                 @onclick="HandleDismiss">
             ×
         </button>

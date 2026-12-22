@@ -1,5 +1,6 @@
 @namespace SufiChain.SufiBlazor.Components.Feedback
 @using SufiChain.SufiBlazor.Components.Common
+@inject IStringLocalizer<SufiBlazorResource> L
 
 @if (OnClick.HasDelegate)
 {
@@ -143,7 +144,7 @@ else
             builder.OpenElement(6, "button");
             builder.AddAttribute(7, "type", "button");
             builder.AddAttribute(8, "class", "sb-chip__remove");
-            builder.AddAttribute(9, "aria-label", "Remove");
+            builder.AddAttribute(9, "aria-label", L["Remove"].Value);
             builder.AddAttribute(10, "onclick", EventCallback.Factory.Create<MouseEventArgs>(this, HandleRemove));
             builder.AddEventStopPropagationAttribute(11, "onclick", true);
             builder.OpenComponent<SbIcon>(12);

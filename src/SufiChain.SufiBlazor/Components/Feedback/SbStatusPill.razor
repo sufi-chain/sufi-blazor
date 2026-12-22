@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Feedback
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <span class="sb-status-pill sb-status-pill--@GetStatusCssModifier() @(Pulsing ? "sb-status-pill--pulsing" : "") @Class">
     @if (ShowDot)
@@ -50,11 +51,11 @@
     
     private string GetDefaultLabel() => Status switch
     {
-        SbStatusType.Success => "Active",
-        SbStatusType.Warning => "Pending",
-        SbStatusType.Error => "Error",
-        SbStatusType.Info => "Info",
-        _ => "Unknown"
+        SbStatusType.Success => L["StatusActive"],
+        SbStatusType.Warning => L["StatusPending"],
+        SbStatusType.Error => L["StatusError"],
+        SbStatusType.Info => L["StatusInfo"],
+        _ => L["StatusUnknown"]
     };
 
     private string GetStatusCssModifier() => Status switch

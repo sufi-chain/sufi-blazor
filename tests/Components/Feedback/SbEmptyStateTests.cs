@@ -1,12 +1,29 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Bunit;
 using SufiChain.SufiBlazor.Components.Feedback;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Feedback;
 
+file class EmptyStateStubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] =>
+        new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
+
 public class SbEmptyStateTests : BunitContext
 {
+    public SbEmptyStateTests()
+    {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new EmptyStateStubStringLocalizer());
+    }
+
     private IRenderedComponent<SbEmptyState> RenderEmptyState(
         Action<ComponentParameterCollectionBuilder<SbEmptyState>>? configure = null)
     {
@@ -33,7 +50,7 @@ public class SbEmptyStateTests : BunitContext
         // Assert
         var title = cut.Find(".sb-empty-state__title");
         Assert.NotNull(title);
-        Assert.Contains("No items found", title.TextContent);
+        Assert.Contains("EmptyStateTitle", title.TextContent);
     }
 
     [Fact]

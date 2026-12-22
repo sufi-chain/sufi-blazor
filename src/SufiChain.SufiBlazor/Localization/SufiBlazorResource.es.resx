@@ -286,4 +286,11 @@
   <data name="ConversationThinking" xml:space="preserve"><value>Pensando…</value></data>
   <data name="Breadcrumb" xml:space="preserve"><value>Ruta de navegación</value></data>
   <data name="Navigation" xml:space="preserve"><value>Navegación</value></data>
+  <data name="Dismiss" xml:space="preserve"><value>Descartar</value></data>
+  <data name="EmptyStateTitle" xml:space="preserve"><value>No se encontraron elementos</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>Activo</value></data>
+  <data name="StatusPending" xml:space="preserve"><value>Pendiente</value></data>
+  <data name="StatusError" xml:space="preserve"><value>Error</value></data>
+  <data name="StatusInfo" xml:space="preserve"><value>Información</value></data>
+  <data name="StatusUnknown" xml:space="preserve"><value>Desconocido</value></data>
 </root>

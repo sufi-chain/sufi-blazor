@@ -286,4 +286,11 @@
   <data name="ConversationThinking" xml:space="preserve"><value>جارٍ التفكير…</value></data>
   <data name="Breadcrumb" xml:space="preserve"><value>مسار التنقل</value></data>
   <data name="Navigation" xml:space="preserve"><value>التنقل</value></data>
+  <data name="Dismiss" xml:space="preserve"><value>إخفاء</value></data>
+  <data name="EmptyStateTitle" xml:space="preserve"><value>لا توجد عناصر</value></data>
+  <data name="StatusActive" xml:space="preserve"><value>نشط</value></data>
+  <data name="StatusPending" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="StatusError" xml:space="preserve"><value>خطأ</value></data>
+  <data name="StatusInfo" xml:space="preserve"><value>معلومة</value></data>
+  <data name="StatusUnknown" xml:space="preserve"><value>غير معروف</value></data>
 </root>

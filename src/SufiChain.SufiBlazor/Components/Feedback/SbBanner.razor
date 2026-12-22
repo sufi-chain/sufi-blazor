@@ -1,5 +1,6 @@
 @namespace SufiChain.SufiBlazor.Components.Feedback
 @using SufiChain.SufiBlazor.Components.Common
+@inject IStringLocalizer<SufiBlazorResource> L
 
 @if (_isVisible)
 {
@@ -17,7 +18,7 @@
             </div>
             @if (Dismissible)
             {
-                <button type="button" class="sb-banner__close" @onclick="Dismiss" aria-label="Dismiss">
+                <button type="button" class="sb-banner__close" @onclick="Dismiss" aria-label="@L["Dismiss"]">
                     <SbIcon Name="x" Size="SbSize.Sm" />
                 </button>
             }

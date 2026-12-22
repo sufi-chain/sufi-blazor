@@ -1,4 +1,5 @@
 @namespace SufiChain.SufiBlazor.Components.Feedback
+@inject IStringLocalizer<SufiBlazorResource> L
 
 <div class="sb-empty-state @Class">
     @if (Icon != null)
@@ -14,9 +15,9 @@
         </div>
     }
     
-    @if (!string.IsNullOrEmpty(Title))
+    @if (!string.IsNullOrEmpty(EffectiveTitle))
     {
-        <h3 class="sb-empty-state__title">@Title</h3>
+        <h3 class="sb-empty-state__title">@EffectiveTitle</h3>
     }
     
     @if (!string.IsNullOrEmpty(Description))
@@ -56,7 +57,9 @@
     /// Title text.
     /// </summary>
     [Parameter]
-    public string? Title { get; set; } = "No items found";
+    public string? Title { get; set; }
+
+    private string EffectiveTitle => Title ?? L["EmptyStateTitle"];
     
     /// <summary>
     /// Description text.

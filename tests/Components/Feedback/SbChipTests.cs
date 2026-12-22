@@ -1,14 +1,31 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Bunit;
 using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Components.Feedback;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Feedback;
 
+file class ChipStubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] =>
+        new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
+
 public class SbChipTests : BunitContext
 {
+    public SbChipTests()
+    {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new ChipStubStringLocalizer());
+    }
+
     private IRenderedComponent<SbChip> RenderChip(
         Action<ComponentParameterCollectionBuilder<SbChip>>? configure = null)
     {
