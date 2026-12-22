@@ -8,7 +8,7 @@ A container component for grouping radio buttons, managing the selected value ac
 |-----------|------|---------|-------------|
 | Value | TValue? | null | The selected value (two-way bindable) |
 | ValueChanged | EventCallback\<TValue?\> | - | Callback when selection changes |
-| Name | string? | auto-generated | Name attribute for the radio inputs (when null, a GUID is used) |
+| Name | string? | auto-generated | Name attribute for the radio inputs. When null, one generated name is reused for the group lifetime. |
 | Label | string? | null | Visible label for the group (e.g. "Select Plan"); also used as aria-label when AriaLabel is not set |
 | AriaLabel | string? | null | Accessible label for the group (when null, Label is used) |
 | Disabled | bool | false | Whether all radios in the group are disabled |

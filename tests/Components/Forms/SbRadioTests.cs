@@ -99,6 +99,21 @@ public class SbRadioTests : BunitContext
     }
 
     [Fact]
+    public void InputsShareGeneratedNameWhenGroupNameIsOmitted()
+    {
+        var cut = RenderRadioGroup();
+
+        var inputs = cut.FindAll("input[type='radio']");
+        var name = inputs[0].GetAttribute("name");
+        Assert.False(string.IsNullOrWhiteSpace(name));
+        Assert.All(inputs, i => Assert.Equal(name, i.GetAttribute("name")));
+
+        cut.Render();
+        var rerendered = cut.FindAll("input[type='radio']");
+        Assert.All(rerendered, i => Assert.Equal(name, i.GetAttribute("name")));
+    }
+
+    [Fact]
     public void RendersHelperTextWhenProvided()
     {
         // Arrange & Act
