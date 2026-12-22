@@ -2,6 +2,7 @@
 @using System.Linq.Expressions
 @using System.Globalization
 @using SufiChain.SufiBlazor.Components.Common
+@inject IStringLocalizer<SufiBlazorResource> L
 @typeparam TNumber where TNumber : struct, IComparable<TNumber>
 
 <div class="@CssClass" style="@Style">
@@ -42,7 +43,7 @@
                         @onclick="Increment"
                         disabled="@(Disabled || ReadOnly || IsAtMax)"
                         tabindex="-1"
-                        aria-label="@IncreaseAriaLabel">
+                        aria-label="@EffectiveIncreaseAriaLabel">
                     <SbIcon Name="chevron-up" Size="SbSize.Sm" />
                 </button>
                 <button type="button"
@@ -50,7 +51,7 @@
                         @onclick="Decrement"
                         disabled="@(Disabled || ReadOnly || IsAtMin)"
                         tabindex="-1"
-                        aria-label="@DecreaseAriaLabel">
+                        aria-label="@EffectiveDecreaseAriaLabel">
                     <SbIcon Name="chevron-down" Size="SbSize.Sm" />
                 </button>
             </div>
@@ -185,16 +186,22 @@
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
     
     /// <summary>
-    /// Aria label for increase button.
+    /// Aria label for increase button. When null, uses the localized default.
     /// </summary>
     [Parameter]
-    public string IncreaseAriaLabel { get; set; } = "Increase";
+    public string? IncreaseAriaLabel { get; set; }
     
     /// <summary>
-    /// Aria label for decrease button.
+    /// Aria label for decrease button. When null, uses the localized default.
     /// </summary>
     [Parameter]
-    public string DecreaseAriaLabel { get; set; } = "Decrease";
+    public string? DecreaseAriaLabel { get; set; }
+
+    private string EffectiveIncreaseAriaLabel =>
+        string.IsNullOrWhiteSpace(IncreaseAriaLabel) ? L["Increase"] : IncreaseAriaLabel;
+
+    private string EffectiveDecreaseAriaLabel =>
+        string.IsNullOrWhiteSpace(DecreaseAriaLabel) ? L["Decrease"] : DecreaseAriaLabel;
 
     private string CssClass
     {

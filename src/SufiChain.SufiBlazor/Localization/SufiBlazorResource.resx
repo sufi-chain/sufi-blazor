@@ -234,4 +234,7 @@
   <data name="FileUpload_MaxSize" xml:space="preserve"><value>Max size</value></data>
   <data name="TagInput_Placeholder" xml:space="preserve"><value>Add tag...</value></data>
   <data name="TagInput_Remove" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="Increase" xml:space="preserve"><value>Increase</value></data>
+  <data name="Decrease" xml:space="preserve"><value>Decrease</value></data>
+  <data name="InvalidValue" xml:space="preserve"><value>The value '{0}' is not valid.</value></data>
 </root>

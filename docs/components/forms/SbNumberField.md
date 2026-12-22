@@ -23,8 +23,8 @@ A numeric input component with increment/decrement spin buttons, supporting min/
 | Class | string? | null | Additional CSS classes |
 | Style | string? | null | Inline styles |
 | AdditionalAttributes | Dictionary<string, object>? | null | Additional HTML attributes for the input |
-| IncreaseAriaLabel | string | "Increase" | Aria label for increase button |
-| DecreaseAriaLabel | string | "Decrease" | Aria label for decrease button |
+| IncreaseAriaLabel | string? | null | Aria label for increase button. When null, uses the localized `Increase` resource |
+| DecreaseAriaLabel | string? | null | Aria label for decrease button. When null, uses the localized `Decrease` resource |
 
 ## Events
 

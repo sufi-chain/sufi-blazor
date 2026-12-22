@@ -57,6 +57,26 @@ public class SbTextFieldTests : BunitContext
     }
 
     [Fact]
+    public void NonStringValue_UsesLocalizedInvalidValueMessage()
+    {
+        var cut = Render<InvalidIntHost>();
+
+        cut.Find("input").Change("not-a-number");
+
+        Assert.Contains("InvalidValue", cut.Find(".sb-text-field__error").TextContent);
+    }
+
+    [Fact]
+    public void NonStringValue_UsesCustomInvalidValueMessage()
+    {
+        var cut = Render<InvalidIntHost>(p => p.Add(x => x.InvalidValueMessage, "Bad value '{0}'"));
+
+        cut.Find("input").Change("not-a-number");
+
+        Assert.Contains("Bad value 'not-a-number'", cut.Find(".sb-text-field__error").TextContent);
+    }
+
+    [Fact]
     public void RendersTextFieldStructure()
     {
         // Arrange & Act
@@ -772,6 +792,36 @@ file sealed class SaveErrorHost : ComponentBase
                 EventCallback.Factory.Create<string>(this, value => _model.DefaultFromAddress = value));
             child.CloseComponent();
         }));
+        builder.CloseComponent();
+    }
+}
+
+file sealed class InvalidIntHost : ComponentBase
+{
+    private int _value;
+
+    [Parameter]
+    public string? InvalidValueMessage { get; set; }
+
+    protected override void BuildRenderTree(RenderTreeBuilder builder)
+    {
+        builder.OpenComponent<EditForm>(0);
+        builder.AddAttribute(1, nameof(EditForm.Model), this);
+        builder.AddAttribute(2, nameof(EditForm.ChildContent),
+            (RenderFragment<EditContext>)(_ => formBuilder =>
+            {
+                formBuilder.OpenComponent<SbTextField<int>>(0);
+                formBuilder.AddAttribute(1, nameof(SbTextField<int>.Value), _value);
+                formBuilder.AddAttribute(2, nameof(SbTextField<int>.ValueExpression),
+                    (Expression<Func<int>>)(() => _value));
+                formBuilder.AddAttribute(3, nameof(SbTextField<int>.ValueChanged),
+                    EventCallback.Factory.Create<int>(this, value => _value = value));
+                if (InvalidValueMessage != null)
+                {
+                    formBuilder.AddAttribute(4, nameof(SbTextField<int>.InvalidValueMessage), InvalidValueMessage);
+                }
+                formBuilder.CloseComponent();
+            }));
         builder.CloseComponent();
     }
 }

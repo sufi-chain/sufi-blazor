@@ -1,13 +1,30 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Localization;
 using Bunit;
 using SufiChain.SufiBlazor.Components.Forms;
+using SufiChain.SufiBlazor.Localization;
 using Xunit;
 
 namespace SufiChain.SufiBlazor.Tests.Components.Forms;
 
+file class NumberFieldStubStringLocalizer : IStringLocalizer<SufiBlazorResource>
+{
+    public LocalizedString this[string name] => new(name, name);
+    public LocalizedString this[string name, params object[] arguments] =>
+        new(name, string.Format(CultureInfo.InvariantCulture, name, arguments));
+    public IEnumerable<LocalizedString> GetAllStrings(bool includeParentCultures) => Array.Empty<LocalizedString>();
+}
+
 public class SbNumberFieldTests : BunitContext
 {
+    public SbNumberFieldTests()
+    {
+        Services.AddSingleton<IStringLocalizer<SufiBlazorResource>>(new NumberFieldStubStringLocalizer());
+    }
+
     private IRenderedComponent<SbNumberField<int>> RenderNumberField(
         Action<ComponentParameterCollectionBuilder<SbNumberField<int>>>? configure = null)
     {
@@ -320,6 +337,16 @@ public class SbNumberFieldTests : BunitContext
         var spinnerButtons = cut.FindAll(".sb-number-field__spinner");
         var decrementBtn = spinnerButtons[1];
         Assert.NotNull(decrementBtn.GetAttribute("disabled"));
+    }
+
+    [Fact]
+    public void UsesLocalizedIncreaseDecreaseAriaLabelsByDefault()
+    {
+        var cut = RenderNumberField();
+
+        var spinners = cut.FindAll(".sb-number-field__spinner");
+        Assert.Equal("Increase", spinners[0].GetAttribute("aria-label"));
+        Assert.Equal("Decrease", spinners[1].GetAttribute("aria-label"));
     }
 
     [Fact]

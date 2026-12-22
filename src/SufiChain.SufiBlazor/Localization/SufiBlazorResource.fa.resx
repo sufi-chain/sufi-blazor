@@ -234,4 +234,7 @@
   <data name="FileUpload_MaxSize" xml:space="preserve"><value>حداکثر اندازه</value></data>
   <data name="TagInput_Placeholder" xml:space="preserve"><value>برچسب اضافه کنید...</value></data>
   <data name="TagInput_Remove" xml:space="preserve"><value>حذف {0}</value></data>
+  <data name="Increase" xml:space="preserve"><value>افزایش</value></data>
+  <data name="Decrease" xml:space="preserve"><value>کاهش</value></data>
+  <data name="InvalidValue" xml:space="preserve"><value>مقدار «{0}» معتبر نیست.</value></data>
 </root>

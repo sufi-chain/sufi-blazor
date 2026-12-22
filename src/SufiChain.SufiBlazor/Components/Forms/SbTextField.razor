@@ -212,9 +212,10 @@
     
     /// <summary>
     /// Validation error message format. Use {0} for the value placeholder.
+    /// When null, uses the localized default.
     /// </summary>
     [Parameter]
-    public string InvalidValueMessage { get; set; } = "The value '{0}' is not valid.";
+    public string? InvalidValueMessage { get; set; }
 
     /// <summary>
     /// Additional CSS classes for the wrapper element.
@@ -437,7 +438,9 @@
         }
 
         result = default!;
-        validationErrorMessage = string.Format(InvalidValueMessage, value);
+        validationErrorMessage = InvalidValueMessage is null
+            ? L["InvalidValue", value ?? string.Empty]
+            : string.Format(InvalidValueMessage, value);
         return false;
     }
 

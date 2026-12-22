@@ -27,7 +27,7 @@ Text changes use Blazor's `oninput` bind pipeline, preventing delayed Interactiv
 | ClearAriaLabel | string? | null | Aria label for clear button (when null, uses localized default) |
 | ShowPasswordAriaLabel | string? | null | Aria label for show password button (when null, uses localized default) |
 | HidePasswordAriaLabel | string? | null | Aria label for hide password button (when null, uses localized default) |
-| InvalidValueMessage | string | "The value '{0}' is not valid." | Validation error message format (used for non-string TValue parse errors) |
+| InvalidValueMessage | string? | null | Validation error message format (used for non-string TValue parse errors). When null, uses the localized `InvalidValue` resource |
 | AdditionalAttributes | Dictionary<string, object>? | - | Additional HTML attributes for the input (from InputBase) |
 
 ## Events
