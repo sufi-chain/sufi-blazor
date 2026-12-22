@@ -237,4 +237,5 @@
   <data name="Increase" xml:space="preserve"><value>زيادة</value></data>
   <data name="Decrease" xml:space="preserve"><value>إنقاص</value></data>
   <data name="InvalidValue" xml:space="preserve"><value>القيمة '{0}' غير صالحة.</value></data>
+  <data name="ValidationSummaryTitle" xml:space="preserve"><value>يرجى تصحيح الأخطاء التالية:</value></data>
 </root>

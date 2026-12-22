@@ -6,14 +6,14 @@ Displays validation error messages for a specific form field, integrating with B
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| For | Expression\<Func\<object?\>\> | - | Lambda expression identifying the field |
+| For | Expression\<Func\<object\>\> | - | Lambda expression identifying the field |
+| Template | RenderFragment\<string\>? | null | Custom markup for each error message |
 | Id | string? | null | Element ID (for aria-describedby association) |
-| Class | string? | null | Additional CSS classes |
+| Class | string? | null | Additional CSS classes on the error wrapper |
 
 ## CSS Classes
 
-- `sb-field-error` - Base class
-- `sb-field-error__message` - Individual error message
+- `sb-field-error` - Individual error message
 
 ## Accessibility
 

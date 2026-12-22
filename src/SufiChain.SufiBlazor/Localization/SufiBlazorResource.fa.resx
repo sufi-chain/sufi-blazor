@@ -237,4 +237,5 @@
   <data name="Increase" xml:space="preserve"><value>افزایش</value></data>
   <data name="Decrease" xml:space="preserve"><value>کاهش</value></data>
   <data name="InvalidValue" xml:space="preserve"><value>مقدار «{0}» معتبر نیست.</value></data>
+  <data name="ValidationSummaryTitle" xml:space="preserve"><value>لطفاً خطاهای زیر را اصلاح کنید:</value></data>
 </root>

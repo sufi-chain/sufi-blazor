@@ -237,4 +237,5 @@
   <data name="Increase" xml:space="preserve"><value>Increase</value></data>
   <data name="Decrease" xml:space="preserve"><value>Decrease</value></data>
   <data name="InvalidValue" xml:space="preserve"><value>The value '{0}' is not valid.</value></data>
+  <data name="ValidationSummaryTitle" xml:space="preserve"><value>Please correct the following errors:</value></data>
 </root>

@@ -1,11 +1,13 @@
 @namespace SufiChain.SufiBlazor.Components.Forms
+@implements IDisposable
+@inject IStringLocalizer<SufiBlazorResource> L
 
 @if (_errors.Any())
 {
-    <div class="sb-validation-summary" role="alert">
-        @if (!string.IsNullOrEmpty(Title))
+    <div class="@CssClass" role="alert">
+        @if (!string.IsNullOrEmpty(EffectiveTitle))
         {
-            <p class="sb-validation-summary__title">@Title</p>
+            <p class="sb-validation-summary__title">@EffectiveTitle</p>
         }
         <ul class="sb-validation-summary__list">
             @foreach (var error in _errors)
@@ -26,10 +28,11 @@
     private EditContext? EditContext { get; set; }
 
     /// <summary>
-    /// Optional title for the summary.
+    /// Optional title for the summary. When null, uses the localized default.
+    /// Set to empty to hide the title.
     /// </summary>
     [Parameter]
-    public string? Title { get; set; } = "Please correct the following errors:";
+    public string? Title { get; set; }
 
     /// <summary>
     /// Whether to show model-level errors only.
@@ -43,6 +46,11 @@
     [Parameter]
     public string? Class { get; set; }
 
+    private string? EffectiveTitle => Title ?? L["ValidationSummaryTitle"];
+
+    private string CssClass =>
+        string.IsNullOrWhiteSpace(Class) ? "sb-validation-summary" : $"sb-validation-summary {Class}";
+
     protected override void OnInitialized()
     {
         if (EditContext != null)
@@ -50,6 +58,11 @@
             EditContext.OnValidationStateChanged += HandleValidationStateChanged;
             UpdateErrors();
         }
+    }
+
+    protected override void OnParametersSet()
+    {
+        UpdateErrors();
     }
 
     private void HandleValidationStateChanged(object? sender, ValidationStateChangedEventArgs e)
@@ -68,8 +81,7 @@
 
         if (ShowModelErrorsOnly)
         {
-            _errors = EditContext.GetValidationMessages()
-                .Where(m => !EditContext.GetValidationMessages().Any());
+            _errors = EditContext.GetValidationMessages(new FieldIdentifier(EditContext.Model, string.Empty));
         }
         else
         {

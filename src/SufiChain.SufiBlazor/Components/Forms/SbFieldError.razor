@@ -1,22 +1,25 @@
 @namespace SufiChain.SufiBlazor.Components.Forms
 @using System.Linq.Expressions
+@implements IDisposable
 
 @if (_errors.Any())
 {
-    @if (Template != null)
-    {
-        @foreach (var error in _errors)
+    <div id="@Id" class="@Class">
+        @if (Template != null)
         {
-            @Template(error)
+            @foreach (var error in _errors)
+            {
+                @Template(error)
+            }
         }
-    }
-    else
-    {
-        @foreach (var error in _errors)
+        else
         {
-            <span class="sb-field-error">@error</span>
+            @foreach (var error in _errors)
+            {
+                <span class="sb-field-error">@error</span>
+            }
         }
-    }
+    </div>
 }
 
 @code {
@@ -39,6 +42,12 @@
     /// </summary>
     [Parameter]
     public RenderFragment<string>? Template { get; set; }
+
+    /// <summary>
+    /// Element ID for aria-describedby association.
+    /// </summary>
+    [Parameter]
+    public string? Id { get; set; }
 
     /// <summary>
     /// Additional CSS classes.

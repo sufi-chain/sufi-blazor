@@ -6,13 +6,15 @@ Displays all validation errors for the current form in a summary list.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
+| Title | string? | localized `ValidationSummaryTitle` | Optional title for the summary. Set to empty to hide the title. |
+| ShowModelErrorsOnly | bool | false | When true, shows only model-level messages (empty field name). |
 | Class | string? | null | Additional CSS classes |
 
 ## CSS Classes
 
 - `sb-validation-summary` - Base class
+- `sb-validation-summary__title` - Summary title
 - `sb-validation-summary__list` - Error list
-- `sb-validation-summary__item` - Individual error item
 
 ## Examples
 
