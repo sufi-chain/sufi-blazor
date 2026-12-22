@@ -17,7 +17,8 @@ Projects in the SufiBlazor repository and their dependencies.
 ```
 SufiChain.SufiBlazor
   ├── Microsoft.AspNetCore.Components.Web
-  └── Microsoft.Extensions.Localization
+  ├── Microsoft.Extensions.Localization
+  └── Microsoft.Extensions.Validation
 
 SufiChain.SufiBlazor.Demo
   ├── SufiChain.SufiBlazor (project)
@@ -35,7 +36,7 @@ SufiChain.SufiBlazor.Tests
 
 ## Core library boundary
 
-`SufiChain.SufiBlazor` depends on **Web + Localization only**. It has no ABP, SufiTheme, or Sufi Platform references. Demo and test projects sit outside that boundary. `frontend/` is Node tooling only; the Razor class library consumes the committed `wwwroot` emit.
+`SufiChain.SufiBlazor` depends on **Web, Localization, and Validation**. It has no ABP, SufiTheme, or Sufi Platform references. Demo and test projects sit outside that boundary. `frontend/` is Node tooling only; the Razor class library consumes the committed `wwwroot` emit.
 
 ## Related
 

@@ -166,10 +166,14 @@ When adding new keys, add them to all four `.resx` files (default, `.fa.resx`, `
 
 Components that use `L` and the keys above include:
 
-- **Forms:** SbTextField, SbAutocomplete, SbSelect, SbMultiSelect, SbSimpleSelect, SbTimePicker, SbColorPicker, SbDatePicker, SbDateRangePicker, SbSlugEditor, SbRichTextEditor (link/image dialog Cancel/Apply)
+- **Forms:** SbTextField, SbTextArea, SbNumberField, SbAutocomplete, SbSelect, SbMultiSelect, SbSimpleSelect, SbTimePicker, SbColorPicker, SbDatePicker, SbDateRangePicker, SbSlugEditor, SbFileUpload, SbTagInput, SbRichTextEditor, SbCodeEditor, SbDocumentDiffEditor
 - **Overlays:** SbDialog, SbDrawer, SbToast, SbConfirmDialog
-- **Data:** SbDataGrid (row edit Save/Cancel/Edit), SbPagination, SbColumnFilterMenu, SbFilterBar
-- **Navigation:** SbTreeViewNode (Expand/Collapse), SbStepper (Back/Next/Finish/Optional)
+- **Data:** SbDataGrid, SbPagination, SbColumnFilterMenu, SbFilterBar
+- **Conversation:** SbConversationComposer, SbConversationTimeline, SbConversationThinkingBubble
+- **Navigation:** SbTreeViewNode, SbStepper, SbBreadcrumb, SbNavMenu, SbSettingsLayout
+- **Feedback:** SbAlert, SbBanner, SbChip, SbEmptyState, SbStatusPill, SbLoadingSkeleton, SbToast
+- **Builder:** SbAddButton, SbDropZone, SbDragHandle, SbSortableList, SbInspectorPanel
+- **Maps:** SbMapPicker, SbPlaceSearch, SbGeolocateButton, SbMapPreview
 
 ## Host Application Setup
 

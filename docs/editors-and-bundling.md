@@ -83,7 +83,7 @@ npm run check
 
 The platform host (`hosts/SufiChane.SufiPlatform`) project-references `SufiChain.SufiBlazor`. `dotnet build` / publish copies the committed static web assets as `_content/SufiChain.SufiBlazor/...`. The host build does not run Node.
 
-CI: `.github/workflows/editors.yml` runs `npm ci`, `npm test`, and `npm run check` when `frontend/` or the committed editor assets change.
+CI: `.github/workflows/ci.yml` runs `npm ci`, `npm test`, and `npm run check` on GitHub-hosted runners. `.github/workflows/editors.yml` remains available for a manual dispatch of the same editor checks.
 
 ## Related
 
