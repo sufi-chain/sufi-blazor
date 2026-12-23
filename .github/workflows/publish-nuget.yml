@@ -1,22 +1,94 @@
 name: Publish NuGet Packages to nuget.org
 
-# Locked inert stub. workflow_dispatch only — never runs on push, pull_request, or release.
-# Dispatch does not restore, pack, or push packages.
+# Public SufiBlazor packages publish from this repository.
+# A live push requires a nuget-v<SufiBlazorVersion> tag that matches versions.props.
+# Do not dispatch a live publish unless the operator asked for that push.
+
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - "nuget-v*"
 
 permissions:
   contents: read
 
 jobs:
-  publish:
-    # Fork pull requests must not execute on a self-hosted runner.
-    # This stub stays on GitHub-hosted runners and does not publish.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+  pack:
+    if: github.repository == 'sufi-chain/sufi-blazor'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      blazor_version: ${{ steps.versions.outputs.blazor_version }}
     steps:
-      - name: Publishing is locked
-        shell: bash
-        run: |
-          echo "NuGet publishing from this repository is locked."
-          echo "This workflow is an inert stub. It does not restore, pack, or push packages."
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Read versions.props
+        id: versions
+        run: bash .github/scripts/read-versions.sh
+
+      - name: Require a matching nuget-v tag for a live push
+        if: github.event_name == 'push' || startsWith(github.ref, 'refs/tags/nuget-v')
+        env:
+          SUFI_BLAZOR_VERSION: ${{ steps.versions.outputs.blazor_version }}
+        run: bash .github/scripts/assert-nuget-tag.sh
+
+      - name: Pack
+        run: >
+          dotnet pack src/SufiChain.SufiBlazor/SufiChain.SufiBlazor.csproj
+          -c Release
+          -o artifacts/nuget
+          -p:PackageVersion=${{ steps.versions.outputs.blazor_version }}
+
+      - name: Upload packed packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: blazor-nuget
+          path: artifacts/nuget/*.nupkg
+
+  publish:
+    needs: pack
+    if: startsWith(github.ref, 'refs/tags/nuget-v') && github.repository == 'sufi-chain/sufi-blazor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: nuget-org
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Assert the tag matches versions.props
+        env:
+          SUFI_BLAZOR_VERSION: ${{ needs.pack.outputs.blazor_version }}
+        run: bash .github/scripts/assert-nuget-tag.sh
+
+      - name: Download packed packages
+        uses: actions/download-artifact@v4
+        with:
+          name: blazor-nuget
+          path: artifacts/nuget
+
+      - name: Log in to nuget.org with Trusted Publishing
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push packages to nuget.org
+        env:
+          NUGET_ORG_SOURCE_URL: https://api.nuget.org/v3/index.json
+          NUGET_ORG_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+          PACKAGE_OUTPUT: artifacts/nuget
+          VERSION: ${{ needs.pack.outputs.blazor_version }}
+        run: bash .github/scripts/nuget-push-nuget-org.sh
