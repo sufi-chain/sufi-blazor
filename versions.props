@@ -5,10 +5,10 @@
     <SufiVersion>0.1.0-beta.15.1.0</SufiVersion>
     <LangVersion>latest</LangVersion>
     <AbpVersion>10.6.1</AbpVersion>
-    <AspNetCoreVersion>10.0.9</AspNetCoreVersion>
-    <MicrosoftAspNetCoreComponentsWebVersion>10.0.9</MicrosoftAspNetCoreComponentsWebVersion>
-    <MicrosoftExtensionsLocalizationVersion>10.0.9</MicrosoftExtensionsLocalizationVersion>
-    <MicrosoftExtensionsFileProvidersEmbeddedVersion>10.0.9</MicrosoftExtensionsFileProvidersEmbeddedVersion>
+    <AspNetCoreVersion>10.0.16</AspNetCoreVersion>
+    <MicrosoftAspNetCoreComponentsWebVersion>10.0.16</MicrosoftAspNetCoreComponentsWebVersion>
+    <MicrosoftExtensionsLocalizationVersion>10.0.16</MicrosoftExtensionsLocalizationVersion>
+    <MicrosoftExtensionsFileProvidersEmbeddedVersion>10.0.16</MicrosoftExtensionsFileProvidersEmbeddedVersion>
   </PropertyGroup>
 
 </Project>
