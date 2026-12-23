@@ -20,7 +20,7 @@ For general UI (buttons, forms, tables), use the standard component families ins
 
 | Group | Components | Purpose |
 | --- | --- | --- |
-| Drag and drop | `SbDraggableItem`, `SbDropZone`, `SbDragHandle` | Palette → canvas drag; typed drop targets |
+| Drag and drop | `SbDraggableItem`, `SbDropZone`, `SbDragHandle`, `SbDropIndex` | Palette → canvas drag; typed drop targets; insertion markers |
 | Reorder | `SbSortableList<T>` | Drag-to-reorder lists (tasks, tabs, layers) |
 | Inspector | `SbInspectorPanel`, `SbInspectorSection`, `SbPropertyGrid` | Sidebar for selected element properties |
 | Layout | `SbSplitPane`, `SbResizable` | Canvas + sidebar split; resizable panels/widgets |
@@ -67,6 +67,10 @@ Accepts dropped items. Filter with `AcceptedTypes`. Fires `OnItemDropped` with c
 ### SbDragHandle
 
 Optional explicit drag handle inside a sortable or draggable row.
+
+### SbDropIndex
+
+Thin insertion marker between items. While a drag is over the marker it records `Index` and `Scope` on the shared `SbDragSession`.
 
 ## Reorderable lists
 
@@ -157,6 +161,7 @@ Actions are `SbToolbarAction` items with icons, tooltips, active state, danger v
 | SbDraggableItem | [components/builder/SbDraggableItem.md](components/builder/SbDraggableItem.md) |
 | SbDragHandle | [components/builder/SbDragHandle.md](components/builder/SbDragHandle.md) |
 | SbDropZone | [components/builder/SbDropZone.md](components/builder/SbDropZone.md) |
+| SbDropIndex | Insertion marker; no dedicated page. Parameters: `DragSession`, `Scope`, `Index`, `ChildContent`, `Class`. |
 | SbInlineToolbar | [components/builder/SbInlineToolbar.md](components/builder/SbInlineToolbar.md) |
 | SbInspectorPanel | [components/builder/SbInspectorPanel.md](components/builder/SbInspectorPanel.md) |
 | SbInspectorSection | [components/builder/SbInspectorSection.md](components/builder/SbInspectorSection.md) |

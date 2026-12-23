@@ -95,6 +95,16 @@ docs/
 └── README.md           # This file
 ```
 
+## Build, test, and publish
+
+```bash
+dotnet restore SufiChain.SufiBlazor.slnx
+dotnet build SufiChain.SufiBlazor.slnx -c Release
+dotnet test tests/SufiChain.SufiBlazor.Tests.csproj -c Release
+```
+
+Package versions live in `versions.props`. `SufiBlazorVersion` is the library pin. A nuget.org publish uses the tag `nuget-v<SufiBlazorVersion>` from this repository. GitHub Actions on `dev`, `main`, and pull requests restore, build, test, pack, and run the editor checks.
+
 ## License
 
 SufiBlazor is licensed under the MIT License. See `LICENSE` for the full license text.
