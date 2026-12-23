@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using Microsoft.JSInterop;
+using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Contracts.Editors;
 using SufiChain.SufiBlazor.Interop;
 using SufiChain.SufiBlazor.Localization;
@@ -14,7 +15,7 @@ namespace SufiChain.SufiBlazor.Components.Forms;
 /// <summary>
 /// Canonical rich document editor backed by Tiptap. JS is limited to the editor runtime.
 /// </summary>
-public partial class SbRichTextEditor : ComponentBase, IAsyncDisposable, ISbEditorDocument
+public partial class SbRichTextEditor : SbComponentBase, IAsyncDisposable, ISbEditorDocument
 {
     private ElementReference _editorContainer;
     private SbRichTextEditorInterop? _interop;

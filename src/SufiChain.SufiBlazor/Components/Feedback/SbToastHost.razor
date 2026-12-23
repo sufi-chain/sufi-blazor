@@ -121,7 +121,7 @@
             
             await Task.Delay(300); // Animation duration
             _toasts.Remove(toast);
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     

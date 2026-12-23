@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Contracts.Editors;
 using SufiChain.SufiBlazor.Interop;
 
@@ -8,7 +9,7 @@ namespace SufiChain.SufiBlazor.Components.Forms;
 /// <summary>
 /// Side-by-side document diff editor backed by CodeMirror 6 MergeView.
 /// </summary>
-public partial class SbDocumentDiffEditor : ComponentBase, IAsyncDisposable
+public partial class SbDocumentDiffEditor : SbComponentBase, IAsyncDisposable
 {
     private ElementReference _editorContainer;
     private SbDiffEditorInterop? _interop;

@@ -234,7 +234,7 @@
                 _flipUp = flip;
                 _constrainShiftX = shiftX;
                 _constrainShiftY = shiftY;
-                StateHasChanged();
+                await InvokeAsync(StateHasChanged);
             }
         }
         else if (_flipUp || _constrainShiftX != 0 || _constrainShiftY != 0 || _clickAwayRegistered)

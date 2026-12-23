@@ -409,7 +409,7 @@
 
             // Check if dropdown should flip up
             _shouldFlip = await JSRuntime.InvokeAsync<bool>("SufiBlazor.select.shouldFlipUp", _anchorRef, 300);
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
         else
         {

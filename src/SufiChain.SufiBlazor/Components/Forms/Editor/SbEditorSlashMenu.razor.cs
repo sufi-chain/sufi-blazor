@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Contracts.Editors;
 using SufiChain.SufiBlazor.Localization;
 
 namespace SufiChain.SufiBlazor.Components.Forms.Editor;
 
-public partial class SbEditorSlashMenu : ComponentBase
+public partial class SbEditorSlashMenu : SbComponentBase
 {
     [Parameter] public bool Open { get; set; }
     [Parameter] public IReadOnlyList<EditorToolbarItem> Items { get; set; } = Array.Empty<EditorToolbarItem>();

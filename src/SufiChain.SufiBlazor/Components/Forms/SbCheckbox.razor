@@ -186,7 +186,7 @@
         await ValueChanged.InvokeAsync(next);
         if (Value != next)
         {
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
 }

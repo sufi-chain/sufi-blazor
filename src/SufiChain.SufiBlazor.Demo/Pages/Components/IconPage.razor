@@ -359,7 +359,7 @@
         
         _copiedIconName = iconName;
         _showCopiedToast = true;
-        StateHasChanged();
+        await InvokeAsync(StateHasChanged);
 
         // Hide toast after 2 seconds
         _toastTimer?.Dispose();

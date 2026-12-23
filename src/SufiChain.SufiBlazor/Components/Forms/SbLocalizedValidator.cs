@@ -2,13 +2,14 @@ using System.ComponentModel.DataAnnotations;
 using System.Reflection;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
+using SufiChain.SufiBlazor.Components;
 
 namespace SufiChain.SufiBlazor.Components.Forms;
 
 /// <summary>
 /// Same job as <see cref="DataAnnotationsValidator"/>, with messages from <see cref="ISbValidationText"/>.
 /// </summary>
-public sealed class SbLocalizedValidator : ComponentBase, IDisposable
+public sealed class SbLocalizedValidator : SbComponentBase, IDisposable
 {
     private ValidationMessageStore? _messages;
     private EditContext? _editContext;

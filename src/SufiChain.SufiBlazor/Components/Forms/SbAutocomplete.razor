@@ -257,7 +257,7 @@
             await InvokeAsync(async () =>
             {
                 await PerformSearch();
-                StateHasChanged();
+                await InvokeAsync(StateHasChanged);
             });
         };
         _debounceTimer.Start();
@@ -294,7 +294,7 @@
             
             // Check if dropdown should flip up
             _shouldFlip = await JSRuntime.InvokeAsync<bool>("SufiBlazor.select.shouldFlipUp", _anchorRef, 300);
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
         finally
         {

@@ -270,7 +270,7 @@
                 }
 
                 await PerformSearchAsync();
-                StateHasChanged();
+                await InvokeAsync(StateHasChanged);
             });
         };
         _debounceTimer.Start();

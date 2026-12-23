@@ -12,7 +12,7 @@ namespace SufiChain.SufiBlazor.Components.Navigation;
 /// <summary>
 /// Settings page shell: an icon rail that can show labels, a compact strip or picker, and a per-section save bar.
 /// </summary>
-public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
+public partial class SbSettingsLayout : SbComponentBase, IAsyncDisposable
 {
     private readonly string _instanceId = Guid.NewGuid().ToString("N");
     private readonly string _pickerId = $"sb-settings-picker-{Guid.NewGuid():N}";
@@ -227,7 +227,7 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
             if (string.Equals(stored, "icons", StringComparison.Ordinal) && _railLabelsVisible)
             {
                 _railLabelsVisible = false;
-                StateHasChanged();
+                await InvokeAsync(StateHasChanged);
             }
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
@@ -417,7 +417,7 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
 
         if (renderAgain)
         {
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
 
@@ -823,7 +823,7 @@ public partial class SbSettingsLayout : ComponentBase, IAsyncDisposable
 
             _reasonTop = measured[0];
             _reasonInset = measured[1];
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
         catch (Exception ex) when (ex is JSException or InvalidOperationException)
         {

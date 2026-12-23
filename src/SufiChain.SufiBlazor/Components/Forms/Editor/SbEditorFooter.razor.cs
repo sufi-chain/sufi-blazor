@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Localization;
 
 namespace SufiChain.SufiBlazor.Components.Forms.Editor;
 
-public partial class SbEditorFooter : ComponentBase
+public partial class SbEditorFooter : SbComponentBase
 {
     [Parameter] public int WordCount { get; set; }
     [Parameter] public int CharacterCount { get; set; }

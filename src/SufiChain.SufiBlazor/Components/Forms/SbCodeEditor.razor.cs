@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.JSInterop;
+using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Contracts.Editors;
 using SufiChain.SufiBlazor.Interop;
 
@@ -9,7 +10,7 @@ namespace SufiChain.SufiBlazor.Components.Forms;
 /// <summary>
 /// CodeMirror 6 source editor for HTML, JSON, Scriban, and other languages.
 /// </summary>
-public partial class SbCodeEditor : ComponentBase, IAsyncDisposable, ISbEditorDocument
+public partial class SbCodeEditor : SbComponentBase, IAsyncDisposable, ISbEditorDocument
 {
     private ElementReference _editorContainer;
     private SbCodeEditorInterop? _interop;

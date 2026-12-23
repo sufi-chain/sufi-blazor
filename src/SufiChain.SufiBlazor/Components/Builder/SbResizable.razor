@@ -191,7 +191,7 @@
         {
             _isResizing = false;
             await OnResizeEnd.InvokeAsync();
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     

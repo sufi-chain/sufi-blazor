@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Localization;
 
 namespace SufiChain.SufiBlazor.Components.Forms.Editor;
 
-public partial class SbEditorAiMenu : ComponentBase
+public partial class SbEditorAiMenu : SbComponentBase
 {
     [Parameter] public bool Open { get; set; }
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }

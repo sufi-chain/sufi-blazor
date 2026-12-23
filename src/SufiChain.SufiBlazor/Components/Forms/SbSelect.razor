@@ -453,7 +453,7 @@
             await InvokeAsync(async () =>
             {
                 await PerformRemoteSearchAsync();
-                StateHasChanged();
+                await InvokeAsync(StateHasChanged);
             });
         };
         _debounceTimer.Start();
@@ -484,7 +484,7 @@
         }
 
         _appliedSearchText = _searchText;
-        StateHasChanged();
+        await InvokeAsync(StateHasChanged);
     }
 
     private void ResetSearch()
@@ -583,7 +583,7 @@
                 await PerformRemoteSearchAsync();
             }
 
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
         else
         {

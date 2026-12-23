@@ -1,6 +1,7 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Contracts.Editors;
 using SufiChain.SufiBlazor.Interop;
 
@@ -9,7 +10,7 @@ namespace SufiChain.SufiBlazor.Components.Common;
 /// <summary>
 /// Read-only document renderer (Markdown/HTML/JSON) via the Tiptap static renderer.
 /// </summary>
-public partial class SbDocumentViewer : ComponentBase, IAsyncDisposable
+public partial class SbDocumentViewer : SbComponentBase, IAsyncDisposable
 {
     private ElementReference _container;
     private SbDocumentViewerInterop? _interop;

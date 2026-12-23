@@ -100,7 +100,7 @@
         {
             Value = value;
             await ValueChanged.InvokeAsync(value);
-            StateHasChanged(); // Force re-render of all child radios
+            await InvokeAsync(StateHasChanged); // Force re-render of all child radios
         }
     }
 

@@ -224,7 +224,7 @@
         
         Tags.Add(tag);
         await TagsChanged.InvokeAsync(Tags);
-        StateHasChanged();
+        await InvokeAsync(StateHasChanged);
     }
     
     private async Task RemoveTag(string tag)

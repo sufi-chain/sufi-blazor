@@ -1,11 +1,12 @@
 using Microsoft.AspNetCore.Components;
+using SufiChain.SufiBlazor.Components;
 
 namespace SufiChain.SufiBlazor.Components.Navigation;
 
 /// <summary>
 /// One section inside <see cref="SbSettingsLayout"/>. The id is stable and is never localized.
 /// </summary>
-public partial class SbSettingsSection : ComponentBase, IDisposable
+public partial class SbSettingsSection : SbComponentBase, IDisposable
 {
     private SbSettingsLayout? _layout;
     private bool _locallyClean;

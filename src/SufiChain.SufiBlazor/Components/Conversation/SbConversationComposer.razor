@@ -435,7 +435,7 @@
             _submitting = false;
             // The host often re-renders while this callback is still inside OnSend,
             // so that frame still sees _submitting. Queue another frame once the latch drops.
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
 

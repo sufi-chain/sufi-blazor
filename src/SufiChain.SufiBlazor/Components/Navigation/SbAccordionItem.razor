@@ -103,7 +103,7 @@
         {
             await Parent.ToggleItem(this);
             _isExpanded = Parent.IsExpanded(this);
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
         else
         {

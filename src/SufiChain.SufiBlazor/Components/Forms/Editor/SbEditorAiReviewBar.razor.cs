@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using SufiChain.SufiBlazor.Components;
 using SufiChain.SufiBlazor.Localization;
 
 namespace SufiChain.SufiBlazor.Components.Forms.Editor;
 
-public partial class SbEditorAiReviewBar : ComponentBase
+public partial class SbEditorAiReviewBar : SbComponentBase
 {
     [Parameter] public bool Visible { get; set; }
     [Parameter] public bool ShowBatchActions { get; set; }

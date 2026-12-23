@@ -1429,7 +1429,7 @@
             _itemsProviderAtLastRefresh = ItemsProvider;
             _suppressNextParameterRefresh = true;
             TrackBusyChrome();
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     
@@ -1941,7 +1941,7 @@
         }
         
         await OnSortChanged.InvokeAsync(_currentSort);
-        StateHasChanged();
+        await InvokeAsync(StateHasChanged);
         await RefreshDataAsync();
     }
     
@@ -2088,13 +2088,13 @@
                 _editingItem = CloneItem(item);
                 _gridEditContext = new EditContext(_editingItem!);
                 _currentEditContext = new SbRowEditContext<TItem>(item, _editingItem, key, rowIndex);
-                StateHasChanged();
+                await InvokeAsync(StateHasChanged);
             }
         }
         catch
         {
             ClearEditState();
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     
@@ -2115,13 +2115,13 @@
                 _editingItem = CloneItem(item);
                 _gridEditContext = new EditContext(_editingItem!);
                 _currentEditContext = new SbRowEditContext<TItem>(item, _editingItem, key, rowIndex);
-                StateHasChanged();
+                await InvokeAsync(StateHasChanged);
             }
         }
         catch
         {
             ClearEditState();
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     
@@ -2163,7 +2163,7 @@
         }
         
         ClearEditState();
-        StateHasChanged();
+        await InvokeAsync(StateHasChanged);
     }
     
     private TItem CloneItem(TItem item)
@@ -2240,7 +2240,7 @@
         catch (Exception)
         {
             // Prevent unhandled exception from terminating the circuit
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     
@@ -2255,7 +2255,7 @@
         }
         catch (Exception)
         {
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     
@@ -2401,7 +2401,7 @@
         
         if (handled)
         {
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     
@@ -2894,7 +2894,7 @@
         await PageIndexChanged.InvokeAsync(0);
         await OnFiltersChanged.InvokeAsync(ActiveFilters);
         await RefreshDataAsync();
-        StateHasChanged();
+        await InvokeAsync(StateHasChanged);
         AnnounceToScreenReader(L["AllFiltersCleared"]);
     }
     
@@ -2907,7 +2907,7 @@
         _activeFilters[field] = filter;
         await OnFiltersChanged.InvokeAsync(ActiveFilters);
         await RefreshDataAsync();
-        StateHasChanged();
+        await InvokeAsync(StateHasChanged);
     }
     
     /// <summary>
@@ -2923,7 +2923,7 @@
         await PageIndexChanged.InvokeAsync(0);
         await OnFiltersChanged.InvokeAsync(ActiveFilters);
         await RefreshDataAsync();
-        StateHasChanged();
+        await InvokeAsync(StateHasChanged);
     }
     
     /// <summary>
@@ -2935,7 +2935,7 @@
         {
             await OnFiltersChanged.InvokeAsync(ActiveFilters);
             await RefreshDataAsync();
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         }
     }
     
@@ -3290,7 +3290,7 @@
         InvokeAsync(async () =>
         {
             await OnColumnResized.InvokeAsync((field, width));
-            StateHasChanged();
+            await InvokeAsync(StateHasChanged);
         });
     }
 }
