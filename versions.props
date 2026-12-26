@@ -1,7 +1,7 @@
 <Project>
 
   <PropertyGroup>
-    <SufiBlazorVersion>0.1.0-beta.15.2.0</SufiBlazorVersion>
+    <SufiBlazorVersion>0.1.0-beta.15.3.0</SufiBlazorVersion>
     <SufiVersion>0.1.0-beta.15.1.0</SufiVersion>
     <LangVersion>latest</LangVersion>
     <AbpVersion>10.6.1</AbpVersion>
