@@ -21,6 +21,10 @@
   --sb-color-primary-light: var(--sb-color-primary-100);
   --sb-color-primary-text: var(--sb-color-primary);
   --sb-color-on-primary: #FFFFFF;
+  --sb-color-primary-fill: var(--sb-color-primary);
+  --sb-color-primary-fill-hover: var(--sb-color-primary-hover);
+  --sb-color-primary-fill-active: var(--sb-color-primary-active);
+  --sb-color-on-primary-fill: var(--sb-color-on-primary);
   --sb-color-secondary: var(--persian-blue-vivid-purplish);
   --sb-color-secondary-hover: color-mix(in srgb, var(--sb-color-secondary) 88%, black);
   --sb-color-secondary-active: color-mix(in srgb, var(--sb-color-secondary) 76%, black);
@@ -289,6 +293,10 @@ html.sufi-theme-dark .sb-theme-root,
     --sb-color-primary-light: var(--sb-color-primary-100);
     --sb-color-primary-text: var(--sb-color-primary);
     --sb-color-on-primary: #101F2C;
+    --sb-color-primary-fill: var(--persian-blue-strong);
+    --sb-color-primary-fill-hover: color-mix(in srgb, var(--sb-color-primary-fill) 88%, black);
+    --sb-color-primary-fill-active: color-mix(in srgb, var(--sb-color-primary-fill) 76%, black);
+    --sb-color-on-primary-fill: #FFFFFF;
     --sb-color-secondary: var(--persian-pink-moderate-purplish);
     --sb-color-secondary-hover: color-mix(in srgb, var(--sb-color-secondary) 88%, white);
     --sb-color-secondary-active: color-mix(in srgb, var(--sb-color-secondary) 76%, white);
@@ -1362,16 +1370,21 @@ samp,
 
 /* Solid variant */
 .sb-button--solid.sb-button--primary {
-    background-color: var(--sb-color-primary);
-    color: var(--sb-color-on-primary);
+    background-color: var(--sb-color-primary-fill);
+    color: var(--sb-color-on-primary-fill);
 }
 
 .sb-button--solid.sb-button--primary:hover:not(:disabled) {
-    background-color: var(--sb-color-primary-hover);
+    background-color: var(--sb-color-primary-fill-hover);
 }
 
 .sb-button--solid.sb-button--primary:active:not(:disabled) {
-    background-color: var(--sb-color-primary-active);
+    background-color: var(--sb-color-primary-fill-active);
+}
+
+a.sb-button.sb-button--solid.sb-button--primary,
+a.sb-button.sb-button--solid.sb-button--primary:hover:not(:disabled) {
+    color: var(--sb-color-on-primary-fill);
 }
 
 .sb-button--solid.sb-button--secondary {
@@ -1653,12 +1666,12 @@ samp,
 }
 
 .sb-icon-button--solid.sb-icon-button--primary {
-    background-color: var(--sb-color-primary);
-    color: var(--sb-color-on-primary);
+    background-color: var(--sb-color-primary-fill);
+    color: var(--sb-color-on-primary-fill);
 }
 
 .sb-icon-button--solid.sb-icon-button--primary:hover:not(:disabled) {
-    background-color: var(--sb-color-primary-hover);
+    background-color: var(--sb-color-primary-fill-hover);
 }
 
 .sb-icon-button--solid.sb-icon-button--secondary {
